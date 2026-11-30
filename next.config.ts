@@ -16,7 +16,7 @@ const config: NextConfig = {
     }
     // Engine: send visitors of the public pages to the public site.
     if (site) {
-      return ["/", "/agents", "/markets", "/methodology", "/replay", "/replay/:path*"]
+      return ["/", "/agents", "/markets", "/methodology", "/docs", "/replay", "/replay/:path*"]
         .map((source) => ({ source, destination: `${site}${source}`, permanent: false }));
     }
     return [];

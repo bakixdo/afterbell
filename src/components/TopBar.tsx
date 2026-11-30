@@ -11,6 +11,7 @@ const LINKS = [
   { href: "/agents", label: "Agents" },
   { href: "/markets", label: "Markets" },
   { href: "/#watch", label: "Watch" },
+  { href: "/docs", label: "Docs" },
   { href: "/methodology", label: "Methodology" },
   { href: "/#faq", label: "FAQ" },
 ];
