@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { integrationStatus } from "@/server/status";
-import { hermesStatus } from "@/server/hermes";
+import { getPublicState } from "@/server/publicState";
 import { MAINNET } from "@/lib/config/networks";
 import { ago, short } from "@/lib/format";
 
@@ -8,8 +7,10 @@ export const dynamic = "force-dynamic";
 export const metadata = { title: "Methodology and integration status · AFTERBELL" };
 
 export default async function Methodology() {
-  const s = await integrationStatus();
-  const h = hermesStatus();
+  const state = await getPublicState();
+  if (!state) return <div className="section"><p className="muted">The AFTERBELL engine is offline and no snapshot is available yet.</p></div>;
+  const s = state.integration;
+  const h = state.hermes;
   const row = (k: string, ok: boolean, v: React.ReactNode) => (
     <tr><td>{k}</td><td>{ok ? <span className="tag ok">working</span> : <span className="tag warn">not available</span>}</td><td className="silver">{v}</td></tr>
   );
@@ -17,7 +18,7 @@ export default async function Methodology() {
     <div className="ws">
       <h1>Methodology and integration status</h1>
       <section id="status" className="panel" aria-labelledby="st-h">
-        <div className="panel-h"><h2 id="st-h">Integration status, checked {s.checkedAt.slice(11, 19)} UTC</h2></div>
+        <div className="panel-h"><h2 id="st-h">Integration status, checked {s.checkedAt.slice(11, 19)} UTC{state.source !== "live" ? ` (engine offline; last known state)` : ""}</h2></div>
         <div className="scroll-x">
           <table className="table">
             <tbody>

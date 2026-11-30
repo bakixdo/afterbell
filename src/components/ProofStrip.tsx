@@ -11,6 +11,7 @@ export interface ProofFacts {
   contract: { address: string; network: string; chainId: number; explorer: string; token: string; price: string; verifiedUrl: string | null; match: string | null } | null;
   run: { id: string; sixAgents: boolean; model: string | null; passed: number; total: number; block: number; exitUsdg: string | null } | null;
   githubUrl: string;
+  engine: { online: boolean; asOf: string | null };
 }
 
 export function ProofStrip({ f }: { f: ProofFacts }) {
@@ -18,7 +19,10 @@ export function ProofStrip({ f }: { f: ProofFacts }) {
     <section className="proofstrip" aria-labelledby="proof-h">
       <div className="proofstrip-h">
         <h2 id="proof-h">Verify it yourself</h2>
-        <p>Every claim below links to a public source. No screenshots, no trust required.</p>
+        <p>
+          {f.engine.online ? "Every claim below links to a public source. No screenshots, no trust required."
+            : `The live engine is offline right now. Showing the last verified state${f.engine.asOf ? ` from ${f.engine.asOf.slice(0, 16).replace("T", " ")} UTC` : ""}; every link still points to a public source.`}
+        </p>
       </div>
       <div className="proofstrip-grid">
         {f.contract && (

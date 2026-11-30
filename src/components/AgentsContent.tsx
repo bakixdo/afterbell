@@ -4,9 +4,8 @@ import { join } from "node:path";
 import { SPECIALISTS, SPECIALIST_META, type Specialist } from "@/lib/agents/types";
 import { SPECIALIST_COLOR, SPECIALIST_ICON, IconLock, IconClock, IconBolt, IconVerifier, IconChain, IconAgents } from "./icons";
 import { AgentGantt } from "./AgentGantt";
-import { hermesStatus, hermesProfile } from "@/server/hermes";
-import { latestPublicRun } from "@/server/publicRuns";
-import { db } from "@/server/db";
+import { hermesProfile } from "@/server/hermes";
+import { getPublicState } from "@/server/publicState";
 import { SITE } from "@/lib/site";
 
 const IO: Record<Specialist, { in: string; out: string[]; tool: string }> = {
@@ -18,16 +17,14 @@ const IO: Record<Specialist, { in: string; out: string[]; tool: string }> = {
   verifier: { in: "All five outputs", out: ["accepted claims", "inconsistencies", "disclosed gaps"], tool: "identity · provenance · timestamps · arithmetic checks" },
 };
 
-export function AgentsContent({ inApp = false }: { inApp?: boolean }) {
-  const hs = hermesStatus();
-  const pub = latestPublicRun();
+export async function AgentsContent({ inApp = false }: { inApp?: boolean }) {
+  // engine-backed: local on the engine, fetched from it on the public site
+  const state = await getPublicState();
+  const hs = { version: state?.hermes.version ?? null, mcpConfigured: state?.hermes.mcpConfigured ?? false, providerKeyPresent: state?.hermes.providerKeyPresent ?? false };
+  const pub = state?.latestRun ?? null;
   let prompt = "";
   try { prompt = readFileSync(join(/*turbopackIgnore: true*/ process.cwd(), "hermes/prompts/specialist.md"), "utf8").split("\n").slice(0, 14).join("\n"); } catch { prompt = ""; }
-  const recent = (() => {
-    try {
-      return db().prepare("SELECT r.id, r.mode, r.finished_at, r.input_json, (SELECT GROUP_CONCAT(t.specialist || ':' || CAST((julianday(t.finished_at)-julianday(t.started_at))*86400 AS INTEGER), ',') FROM tasks t WHERE t.run_id=r.id) AS durs FROM runs r WHERE r.status='succeeded' AND r.is_public=1 ORDER BY r.finished_at DESC LIMIT 6").all() as { id: string; mode: string; finished_at: string; input_json: string; durs: string }[];
-    } catch { return []; }
-  })();
+  const recent = state?.recentRuns ?? [];
   const findings = (s: Specialist) => pub?.report.claims.find((c) => c.specialist === s)?.text;
   const dur = (s: Specialist) => {
     const t = pub?.tasks.find((x) => x.specialist === s);

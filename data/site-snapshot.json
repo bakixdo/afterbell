@@ -1,0 +1,1446 @@
+{
+ "v": 1,
+ "generatedAt": "2026-11-30T09:45:12.011Z",
+ "source": "snapshot",
+ "engineOnline": false,
+ "latestRun": {
+  "run": {
+   "id": "run_Agqyw-aVDaB-OA",
+   "kind": "live",
+   "mode": "hermes",
+   "status": "succeeded",
+   "pinned_block": 126398703,
+   "pinned_timestamp": 1796028987,
+   "created_at": "2026-11-30T08:56:26.958Z",
+   "started_at": "2026-11-30T08:56:26.959Z",
+   "finished_at": "2026-11-30T08:59:42.035Z",
+   "model": "claude-opus-5-5"
+  },
+  "tasks": [
+   {
+    "id": "task_Va0LWWt6iVM",
+    "run_id": "run_Agqyw-aVDaB-OA",
+    "specialist": "pair",
+    "executor": "hermes",
+    "status": "succeeded",
+    "attempt": 1,
+    "started_at": "2026-11-30T08:56:29.031Z",
+    "finished_at": "2026-11-30T08:56:54.344Z"
+   },
+   {
+    "id": "task_RTsT-XOpgME",
+    "run_id": "run_Agqyw-aVDaB-OA",
+    "specialist": "stock",
+    "executor": "hermes",
+    "status": "succeeded",
+    "attempt": 1,
+    "started_at": "2026-11-30T08:56:56.038Z",
+    "finished_at": "2026-11-30T08:58:29.303Z"
+   },
+   {
+    "id": "task_gVgw4__m7b8",
+    "run_id": "run_Agqyw-aVDaB-OA",
+    "specialist": "flow",
+    "executor": "hermes",
+    "status": "succeeded",
+    "attempt": 1,
+    "started_at": "2026-11-30T08:56:56.043Z",
+    "finished_at": "2026-11-30T08:58:31.307Z"
+   },
+   {
+    "id": "task_vMcKF96V3SQ",
+    "run_id": "run_Agqyw-aVDaB-OA",
+    "specialist": "exit",
+    "executor": "hermes",
+    "status": "succeeded",
+    "attempt": 1,
+    "started_at": "2026-11-30T08:56:56.044Z",
+    "finished_at": "2026-11-30T08:58:26.554Z"
+   },
+   {
+    "id": "task_NpMAuFsqfKc",
+    "run_id": "run_Agqyw-aVDaB-OA",
+    "specialist": "replay",
+    "executor": "hermes",
+    "status": "succeeded",
+    "attempt": 1,
+    "started_at": "2026-11-30T08:56:56.044Z",
+    "finished_at": "2026-11-30T08:58:22.135Z"
+   },
+   {
+    "id": "task_f_bkE9avd5o",
+    "run_id": "run_Agqyw-aVDaB-OA",
+    "specialist": "verifier",
+    "executor": "hermes",
+    "status": "succeeded",
+    "attempt": 1,
+    "started_at": "2026-11-30T08:58:33.306Z",
+    "finished_at": "2026-11-30T08:59:15.000Z"
+   }
+  ],
+  "report": {
+   "schema": "afterbell.report.v1",
+   "runId": "run_Agqyw-aVDaB-OA",
+   "mode": "hermes",
+   "generatedAt": "2026-11-30T08:59:16.913Z",
+   "network": {
+    "chainId": 4663,
+    "name": "Robinhood Chain",
+    "explorer": "https://robinhoodchain.blockscout.com"
+   },
+   "pinned": {
+    "block": 126398703,
+    "timestamp": 1796028987
+   },
+   "status": "ok",
+   "market": {
+    "kind": "v2-stock-pair",
+    "venue": "Uniswap V2",
+    "pair": "0x9b8537bE0FD5cf9B2AD495C5A85130D5bAe4769D",
+    "factory": "0x8bcEaA40B9AcdfAedF85AdF4FF01F5Ad6517937f",
+    "traded": {
+     "address": "0x4D3f37a965b21aB4122e92Dd41D2693E742c883b",
+     "symbol": "RIPE",
+     "name": "Ripe DAO Governance Token",
+     "decimals": 18
+    },
+    "stock": {
+     "address": "0xd0601CE157Db5bdC3162BbaC2a2C8aF5320D9EEC",
+     "symbol": "NVDA",
+     "name": "NVIDIA • Robinhood Token",
+     "decimals": 18,
+     "registryId": "0x00000000000000000000000000000000915f477416294f5099a5e0e09f327ce5",
+     "registryOrigin": "live"
+    },
+    "quote": {
+     "address": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+     "symbol": "USDG",
+     "name": "Global Dollar",
+     "decimals": 6
+    },
+    "tradedIsToken0": true,
+    "reserveTraded": "87549337270364368488751",
+    "reserveStock": "126006126964747742135",
+    "pairPriceWad": "1439258490051426",
+    "sizeBase": "10000000000000000000000",
+    "block": 126398703,
+    "blockTimestamp": 1796028987,
+    "resolvedFrom": "pair-address",
+    "curatedReplayId": "ripe-nvda-2026-11-15"
+   },
+   "headline": {
+    "netExitUsdg": "1949750684",
+    "exitStatus": "simulation-verified",
+    "exitRoute": "Pair → stock → USDG (V3 0.05%)",
+    "quotedAt": "2026-11-30T08:58:44.000Z",
+    "expiresAt": "2026-11-30T08:59:44.000Z",
+    "pairPriceWad": "1439258490051426",
+    "usdMarkWad": "2175954331999275459853",
+    "usdMarkStale": false,
+    "referenceFeed": "Robinhood NVDA / USD",
+    "netAfterGasUsdg": "1949738908",
+    "gasUsdWad": "11777126301762804",
+    "exitVsMarkPpm": "-103956",
+    "requote": {
+     "block": 126399977,
+     "pinnedNetExitUsdg": "1950200099",
+     "driftPpm": "-230"
+    }
+   },
+   "stock": {
+    "symbol": "NVDA",
+    "address": "0xd0601CE157Db5bdC3162BbaC2a2C8aF5320D9EEC",
+    "feeds": [
+     {
+      "name": "Robinhood NVDA (24/7)",
+      "proxy": "0x321A36e441DfBadA01Aa6f9884F14a344E133D1F",
+      "kind": "continuous",
+      "answer": "15163045525",
+      "decimals": 8,
+      "updatedAt": 1796020304,
+      "ageSec": 8683,
+      "heartbeatSec": 86400,
+      "fresh": true
+     },
+     {
+      "name": "Robinhood NVDA / USD",
+      "proxy": "0x379EC4f7C378F34a1B47E4F3cbeBCbAC3E8E9F15",
+      "kind": "market-hours",
+      "answer": "15118579095",
+      "decimals": 8,
+      "updatedAt": 1796019681,
+      "ageSec": 9306,
+      "heartbeatSec": 86400,
+      "fresh": true
+     }
+    ],
+    "referenceUsdWad": "151185790950000000000",
+    "referenceFeed": "Robinhood NVDA / USD",
+    "session": {
+     "key": "overnight",
+     "label": "Overnight session",
+     "note": "Calendar interpretation (America/New_York); feed freshness is the measured fact."
+    },
+    "registryMultiplier": "1.000775159164630595",
+    "uiMultiplierOnchain": "1000775159164630595",
+    "oraclePaused": false,
+    "tradingCapabilities": {
+     "market": {
+      "whole": "TRADING_STATUS_TRADABLE",
+      "fractional": "TRADING_STATUS_TRADABLE"
+     },
+     "extended": {
+      "whole": "TRADING_STATUS_TRADABLE",
+      "fractional": "TRADING_STATUS_TRADABLE"
+     },
+     "overnight": {
+      "whole": "TRADING_STATUS_TRADABLE",
+      "fractional": "TRADING_STATUS_TRADABLE"
+     }
+    },
+    "rest": {
+     "bid": "151.33",
+     "ask": "151.37",
+     "generatedAt": "2026-11-30T08:58:16.125680430Z",
+     "isTradingHalt": false,
+     "note": "Raw underlying-equity bid/ask (not multiplier-adjusted), per RHJ API docs."
+    },
+    "limitations": [
+     "No Chainlink L2 sequencer-uptime feed is listed for Robinhood Chain in the Chainlink directory; freshness is judged from feed updatedAt vs the analysis block time."
+    ]
+   },
+   "flow": {
+    "window": {
+     "fromBlock": 125595183,
+     "toBlock": 126398703,
+     "fromTs": 1795938655,
+     "toTs": 1796028987,
+     "hours": 24
+    },
+    "swaps": 3,
+    "sells": 3,
+    "buys": 0,
+    "netTradedIntoPool": "1413959722534283076970",
+    "netStockIntoPool": "-2062222126832352776",
+    "reserveStart": {
+     "traded": "86135377547830085411781",
+     "stock": "128068349091580094911"
+    },
+    "reserveEnd": {
+     "traded": "87549337270364368488751",
+     "stock": "126006126964747742135"
+    },
+    "pairReturnPpm": "-31992",
+    "largest": [
+     {
+      "kind": "swap",
+      "tx": "0x1e96460417a7d9da7706683f03b0a01a05fad8a7aec8e0bd9790798f8cfe99b8",
+      "block": 126140108,
+      "ts": 1795999689,
+      "logIndex": 5,
+      "tradedDelta": "635824818749092378226",
+      "stockDelta": "-927825886229450171",
+      "actor": "0x0847db17ca254E048B3c329177534D18893E9137"
+     },
+     {
+      "kind": "swap",
+      "tx": "0x9f9066940ef251e6e3722e0c63bfd474197c66233d239a25a2198b9929954b0f",
+      "block": 126156483,
+      "ts": 1796001459,
+      "logIndex": 68,
+      "tradedDelta": "414346549523490252667",
+      "stockDelta": "-597390013865370529",
+      "actor": "0x95586Ad4B87dac3CE26B6b3a2493db89AaBf0a64"
+     },
+     {
+      "kind": "swap",
+      "tx": "0xd6bcbe33c1af5454c1fde4c093fd172f4d7eff87972e63c4304e7320ad59603e",
+      "block": 125893647,
+      "ts": 1795971876,
+      "logIndex": 9,
+      "tradedDelta": "363788354261700446077",
+      "stockDelta": "-537006226737532076",
+      "actor": "0x6e2A35A7AD683cF634D91492d73bb7FF774c6919"
+     }
+    ],
+    "liquidity": [],
+    "stockLeg": null
+   },
+   "exit": {
+    "sizeBase": "10000000000000000000000",
+    "block": 126398703,
+    "blockTimestamp": 1796028987,
+    "quotedAt": "2026-11-30T08:56:27.000Z",
+    "expiresAt": "2026-11-30T08:57:27.000Z",
+    "ttlSec": 60,
+    "routes": [
+     {
+      "id": "v2-stock-v3-100",
+      "label": "Pair → stock → USDG (V3 0.01%)",
+      "ok": false,
+      "error": "The contract function \"quoteExactInputSingle\" reverted with the following reason:\nUnexpected error",
+      "amountOut": "0",
+      "legs": [
+       {
+        "venue": "uniswap-v2",
+        "pool": "0x9b8537bE0FD5cf9B2AD495C5A85130D5bAe4769D",
+        "tokenIn": "0x4D3f37a965b21aB4122e92Dd41D2693E742c883b",
+        "tokenOut": "0xd0601CE157Db5bdC3162BbaC2a2C8aF5320D9EEC",
+        "feePips": 3000,
+        "amountIn": "10000000000000000000000",
+        "amountOut": "12882379238853917367",
+        "feeIn": "30000000000000000000"
+       },
+       {
+        "venue": "uniswap-v3",
+        "pool": "0xb75d2D02B0Ec3DE50d32e40A4F1A8DAE8acC4333",
+        "tokenIn": "0xd0601CE157Db5bdC3162BbaC2a2C8aF5320D9EEC",
+        "tokenOut": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+        "feePips": 100,
+        "amountIn": "0",
+        "amountOut": "0",
+        "feeIn": "0"
+       }
+      ]
+     },
+     {
+      "id": "v2-stock-v3-500",
+      "label": "Pair → stock → USDG (V3 0.05%)",
+      "ok": true,
+      "amountOut": "1950200099",
+      "legs": [
+       {
+        "venue": "uniswap-v2",
+        "pool": "0x9b8537bE0FD5cf9B2AD495C5A85130D5bAe4769D",
+        "tokenIn": "0x4D3f37a965b21aB4122e92Dd41D2693E742c883b",
+        "tokenOut": "0xd0601CE157Db5bdC3162BbaC2a2C8aF5320D9EEC",
+        "feePips": 3000,
+        "amountIn": "10000000000000000000000",
+        "amountOut": "12882379238853917367",
+        "feeIn": "30000000000000000000"
+       },
+       {
+        "venue": "uniswap-v3",
+        "pool": "0xd4EB21209C4D6093f80B5b84f5C45cc093EA14a3",
+        "tokenIn": "0xd0601CE157Db5bdC3162BbaC2a2C8aF5320D9EEC",
+        "tokenOut": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+        "feePips": 500,
+        "amountIn": "12882379238853917367",
+        "amountOut": "1950200099",
+        "feeIn": "6441189619426958"
+       }
+      ]
+     },
+     {
+      "id": "v2-stock-v3-3000",
+      "label": "Pair → stock → USDG (V3 0.3%)",
+      "ok": true,
+      "amountOut": "1942179133",
+      "legs": [
+       {
+        "venue": "uniswap-v2",
+        "pool": "0x9b8537bE0FD5cf9B2AD495C5A85130D5bAe4769D",
+        "tokenIn": "0x4D3f37a965b21aB4122e92Dd41D2693E742c883b",
+        "tokenOut": "0xd0601CE157Db5bdC3162BbaC2a2C8aF5320D9EEC",
+        "feePips": 3000,
+        "amountIn": "10000000000000000000000",
+        "amountOut": "12882379238853917367",
+        "feeIn": "30000000000000000000"
+       },
+       {
+        "venue": "uniswap-v3",
+        "pool": "0xB944cec30Bd4175855215D767ADC81F39e5f7E2B",
+        "tokenIn": "0xd0601CE157Db5bdC3162BbaC2a2C8aF5320D9EEC",
+        "tokenOut": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+        "feePips": 3000,
+        "amountIn": "12882379238853917367",
+        "amountOut": "1942179133",
+        "feeIn": "38647137716561752"
+       }
+      ]
+     },
+     {
+      "id": "v2-stock-v3-10000",
+      "label": "Pair → stock → USDG (V3 1%)",
+      "ok": true,
+      "amountOut": "1910792755",
+      "legs": [
+       {
+        "venue": "uniswap-v2",
+        "pool": "0x9b8537bE0FD5cf9B2AD495C5A85130D5bAe4769D",
+        "tokenIn": "0x4D3f37a965b21aB4122e92Dd41D2693E742c883b",
+        "tokenOut": "0xd0601CE157Db5bdC3162BbaC2a2C8aF5320D9EEC",
+        "feePips": 3000,
+        "amountIn": "10000000000000000000000",
+        "amountOut": "12882379238853917367",
+        "feeIn": "30000000000000000000"
+       },
+       {
+        "venue": "uniswap-v3",
+        "pool": "0xc277560DF3689A401bA7deDd7626168b234Ceb5e",
+        "tokenIn": "0xd0601CE157Db5bdC3162BbaC2a2C8aF5320D9EEC",
+        "tokenOut": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+        "feePips": 10000,
+        "amountIn": "12882379238853917367",
+        "amountOut": "1910792755",
+        "feeIn": "128823792388539173"
+       }
+      ]
+     },
+     {
+      "id": "v2-stock-v2",
+      "label": "Pair → stock → USDG (V2)",
+      "ok": true,
+      "amountOut": "158858",
+      "legs": [
+       {
+        "venue": "uniswap-v2",
+        "pool": "0x9b8537bE0FD5cf9B2AD495C5A85130D5bAe4769D",
+        "tokenIn": "0x4D3f37a965b21aB4122e92Dd41D2693E742c883b",
+        "tokenOut": "0xd0601CE157Db5bdC3162BbaC2a2C8aF5320D9EEC",
+        "feePips": 3000,
+        "amountIn": "10000000000000000000000",
+        "amountOut": "12882379238853917367",
+        "feeIn": "30000000000000000000"
+       },
+       {
+        "venue": "uniswap-v2",
+        "pool": "0xeE6F200063a53Fe9450578d99c0F8eAD4952c97a",
+        "tokenIn": "0xd0601CE157Db5bdC3162BbaC2a2C8aF5320D9EEC",
+        "tokenOut": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+        "feePips": 3000,
+        "amountIn": "12882379238853917367",
+        "amountOut": "158858",
+        "feeIn": "38647137716561752"
+       }
+      ]
+     },
+     {
+      "id": "v2-weth-v3-100",
+      "label": "Token → WETH (V2) → USDG (V3 0.01%)",
+      "ok": true,
+      "amountOut": "6209039",
+      "legs": [
+       {
+        "venue": "uniswap-v2",
+        "pool": "0xba6F6CBa1a4104000847d4fdccB676E99166CEcE",
+        "tokenIn": "0x4D3f37a965b21aB4122e92Dd41D2693E742c883b",
+        "tokenOut": "0x0Bd7D308f8E1639FAb988df18A8011f41EAcAD73",
+        "feePips": 3000,
+        "amountIn": "10000000000000000000000",
+        "amountOut": "3745540276968304",
+        "feeIn": "30000000000000000000"
+       },
+       {
+        "venue": "uniswap-v3",
+        "pool": "0x52e65B17fB6E5BA00Ed806f37Afcd2DaA50271Ca",
+        "tokenIn": "0x0Bd7D308f8E1639FAb988df18A8011f41EAcAD73",
+        "tokenOut": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+        "feePips": 100,
+        "amountIn": "3745540276968304",
+        "amountOut": "6209039",
+        "feeIn": "374554027696"
+       }
+      ]
+     },
+     {
+      "id": "v2-weth-v3-500",
+      "label": "Token → WETH (V2) → USDG (V3 0.05%)",
+      "ok": true,
+      "amountOut": "6203562",
+      "legs": [
+       {
+        "venue": "uniswap-v2",
+        "pool": "0xba6F6CBa1a4104000847d4fdccB676E99166CEcE",
+        "tokenIn": "0x4D3f37a965b21aB4122e92Dd41D2693E742c883b",
+        "tokenOut": "0x0Bd7D308f8E1639FAb988df18A8011f41EAcAD73",
+        "feePips": 3000,
+        "amountIn": "10000000000000000000000",
+        "amountOut": "3745540276968304",
+        "feeIn": "30000000000000000000"
+       },
+       {
+        "venue": "uniswap-v3",
+        "pool": "0x69BfaF19C9f377BB306a89aEd9F6B07e2c1a8d9a",
+        "tokenIn": "0x0Bd7D308f8E1639FAb988df18A8011f41EAcAD73",
+        "tokenOut": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+        "feePips": 500,
+        "amountIn": "3745540276968304",
+        "amountOut": "6203562",
+        "feeIn": "1872770138484"
+       }
+      ]
+     },
+     {
+      "id": "v2-weth-v3-3000",
+      "label": "Token → WETH (V2) → USDG (V3 0.3%)",
+      "ok": true,
+      "amountOut": "6199125",
+      "legs": [
+       {
+        "venue": "uniswap-v2",
+        "pool": "0xba6F6CBa1a4104000847d4fdccB676E99166CEcE",
+        "tokenIn": "0x4D3f37a965b21aB4122e92Dd41D2693E742c883b",
+        "tokenOut": "0x0Bd7D308f8E1639FAb988df18A8011f41EAcAD73",
+        "feePips": 3000,
+        "amountIn": "10000000000000000000000",
+        "amountOut": "3745540276968304",
+        "feeIn": "30000000000000000000"
+       },
+       {
+        "venue": "uniswap-v3",
+        "pool": "0xa9188730Fe85Be88ad499D7d52B099e800fB0334",
+        "tokenIn": "0x0Bd7D308f8E1639FAb988df18A8011f41EAcAD73",
+        "tokenOut": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+        "feePips": 3000,
+        "amountIn": "3745540276968304",
+        "amountOut": "6199125",
+        "feeIn": "11236620830904"
+       }
+      ]
+     },
+     {
+      "id": "v2-weth-v3-10000",
+      "label": "Token → WETH (V2) → USDG (V3 1%)",
+      "ok": true,
+      "amountOut": "6199749",
+      "legs": [
+       {
+        "venue": "uniswap-v2",
+        "pool": "0xba6F6CBa1a4104000847d4fdccB676E99166CEcE",
+        "tokenIn": "0x4D3f37a965b21aB4122e92Dd41D2693E742c883b",
+        "tokenOut": "0x0Bd7D308f8E1639FAb988df18A8011f41EAcAD73",
+        "feePips": 3000,
+        "amountIn": "10000000000000000000000",
+        "amountOut": "3745540276968304",
+        "feeIn": "30000000000000000000"
+       },
+       {
+        "venue": "uniswap-v3",
+        "pool": "0x5f009E071F07e92B6C624e83F52F17bBDa34680D",
+        "tokenIn": "0x0Bd7D308f8E1639FAb988df18A8011f41EAcAD73",
+        "tokenOut": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+        "feePips": 10000,
+        "amountIn": "3745540276968304",
+        "amountOut": "6199749",
+        "feeIn": "37455402769683"
+       }
+      ]
+     }
+    ],
+    "best": {
+     "id": "v2-stock-v3-500",
+     "label": "Pair → stock → USDG (V3 0.05%)",
+     "ok": true,
+     "amountOut": "1950200099",
+     "legs": [
+      {
+       "venue": "uniswap-v2",
+       "pool": "0x9b8537bE0FD5cf9B2AD495C5A85130D5bAe4769D",
+       "tokenIn": "0x4D3f37a965b21aB4122e92Dd41D2693E742c883b",
+       "tokenOut": "0xd0601CE157Db5bdC3162BbaC2a2C8aF5320D9EEC",
+       "feePips": 3000,
+       "amountIn": "10000000000000000000000",
+       "amountOut": "12882379238853917367",
+       "feeIn": "30000000000000000000"
+      },
+      {
+       "venue": "uniswap-v3",
+       "pool": "0xd4EB21209C4D6093f80B5b84f5C45cc093EA14a3",
+       "tokenIn": "0xd0601CE157Db5bdC3162BbaC2a2C8aF5320D9EEC",
+       "tokenOut": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+       "feePips": 500,
+       "amountIn": "12882379238853917367",
+       "amountOut": "1950200099",
+       "feeIn": "6441189619426958"
+      }
+     ]
+    },
+    "status": "simulation-verified",
+    "simulation": {
+     "status": "simulation-verified",
+     "outputs": [
+      "12882379238853917367",
+      "1950200099"
+     ],
+     "gasUsed": "300626",
+     "overrides": [
+      {
+       "address": "0x00000000000000000000000000000000afbe11ab",
+       "kind": "code",
+       "note": "ExitSimulator runtime bytecode (never deployed)"
+      },
+      {
+       "address": "0x4D3f37a965b21aB4122e92Dd41D2693E742c883b",
+       "kind": "storage",
+       "slot": "0x1ef4fdc6b91fa92c51456d3133788bf3c973729f691975b810d74bd23b97b7f2",
+       "note": "balanceOf(0x00000000000000000000000000000000afbe11ab) set to the entered size"
+      }
+     ]
+    },
+    "netUsdg": "1950200099",
+    "marginalUsdg": "2180385227",
+    "gas": {
+     "l2GasUnits": "351626",
+     "l1GasUnits": "0",
+     "gasPriceWei": "20000000",
+     "costWei": "7032520000000",
+     "costUsdWad": "11681085564738233",
+     "ethUsdAnswer": "166100993168",
+     "method": "simulated swap gas + 21,000 intrinsic + 30,000 router overhead (assumed) + NodeInterface L1 component"
+    },
+    "netAfterGasUsdg": "1950188419",
+    "assumptions": [
+     "Exit sells the full entered size in one transaction along a single route (no splitting).",
+     "Uniswap V2 fee 0.30%; V3 fee from the pool's fee() tier. Fees are deducted inside the swap output.",
+     "Quote is pinned to block 126398703; it expires 60s after that block's timestamp.",
+     "Gas is itemized separately and not deducted from the USDG output; router overhead of 30,000 gas is an assumption.",
+     "Approval of the traded token to a router is not included (the app never requests it)."
+    ]
+   },
+   "replay": {
+    "source": "live",
+    "replayId": null,
+    "capturedAt": "2026-11-30T08:57:48.969Z",
+    "pinnedBlock": 126399045,
+    "window": {
+     "fromBlock": 125629166,
+     "toBlock": 126399045,
+     "fromTs": 1795942625,
+     "toTs": 1796029024
+    },
+    "points": 28,
+    "exitCoverage": {
+     "reproduced": 28,
+     "unavailable": 0
+    },
+    "pairReturnPpm": "-31992",
+    "usdReturnPpm": "-25242",
+    "exitReturnPpm": "-15015",
+    "coverageEnds": "block 126399045 (2026-11-30T08:57:04.000Z)",
+    "checks": [
+     {
+      "id": "pair-factory",
+      "ok": true,
+      "detail": "factory 0x8bcEaA40B9AcdfAedF85AdF4FF01F5Ad6517937f"
+     },
+     {
+      "id": "stock-registry",
+      "ok": true,
+      "detail": "NVDA 0xd0601CE157Db5bdC3162BbaC2a2C8aF5320D9EEC chain 4663 (live)"
+     },
+     {
+      "id": "decimals",
+      "ok": true,
+      "detail": "RIPE=18 NVDA=18 USDG=6"
+     },
+     {
+      "id": "v3-factory",
+      "ok": true,
+      "detail": "0xd4EB21209C4D6093f80B5b84f5C45cc093EA14a3 fee 500"
+     },
+     {
+      "id": "v3-math-vs-quoter",
+      "ok": true,
+      "detail": "sim 1950316614 vs QuoterV2 1950316614 for 12882379238853917367 NVDA"
+     },
+     {
+      "id": "v2-sync-head",
+      "ok": true,
+      "detail": "sync 0x9f9066940ef251e6e3722e0c63bfd474197c66233d239a25a2198b9929954b0f block 126156483"
+     },
+     {
+      "id": "feed-coverage",
+      "ok": true,
+      "detail": "81 rounds; first 2026-11-25T18:20:35.000Z"
+     }
+    ],
+    "v3Reconstruction": {
+     "checked": 28,
+     "exact": 28
+    },
+    "series": [
+     [
+      1795942625,
+      "1486826351001538",
+      "2232303112123604597610",
+      "1980047379",
+      true
+     ],
+     [
+      1795946152,
+      "1486826351001538",
+      "2232303112123604597610",
+      "1975623714",
+      true
+     ],
+     [
+      1795949733,
+      "1486826351001538",
+      "2232303112123604597610",
+      "1977852624",
+      true
+     ],
+     [
+      1795953370,
+      "1486826351001538",
+      "2232303112123604597610",
+      "1993167286",
+      true
+     ],
+     [
+      1795956871,
+      "1486826351001538",
+      "2232303112123604597610",
+      "2002068826",
+      true
+     ],
+     [
+      1795960395,
+      "1486826351001538",
+      "2232303112123604597610",
+      "2012699932",
+      true
+     ],
+     [
+      1795963910,
+      "1486826351001538",
+      "2232303112123604597610",
+      "2011598829",
+      true
+     ],
+     [
+      1795967488,
+      "1486826351001538",
+      "2232303112123604597610",
+      "2008195536",
+      true
+     ],
+     [
+      1795971030,
+      "1486826351001538",
+      "2232303112123604597610",
+      "2012506017",
+      true
+     ],
+     [
+      1795971876,
+      "1474365001498338",
+      "2213593792599831562788",
+      "1998432629",
+      true
+     ],
+     [
+      1795974537,
+      "1474365001498338",
+      "2213593792599831562788",
+      "1999751073",
+      true
+     ],
+     [
+      1795978111,
+      "1474365001498338",
+      "2213593792599831562788",
+      "2002122097",
+      true
+     ],
+     [
+      1795981663,
+      "1474365001498338",
+      "2213593792599831562788",
+      "2007080974",
+      true
+     ],
+     [
+      1795985263,
+      "1474365001498338",
+      "2213593792599831562788",
+      "1999760208",
+      true
+     ],
+     [
+      1795988875,
+      "1474365001498338",
+      "2213593792599831562788",
+      "1978556954",
+      true
+     ],
+     [
+      1795992812,
+      "1474365001498338",
+      "2213593792599831562788",
+      "1969897819",
+      true
+     ],
+     [
+      1795996395,
+      "1474365001498338",
+      "2213593792599831562788",
+      "1995489653",
+      true
+     ],
+     [
+      1795999689,
+      "1452958403177200",
+      "2181454184622028877183",
+      "1970229880",
+      true
+     ],
+     [
+      1795999959,
+      "1452958403177200",
+      "2181454184622028877183",
+      "1971029885",
+      true
+     ],
+     [
+      1796001459,
+      "1439258490051426",
+      "2181460485789637470679",
+      "1957317024",
+      false
+     ],
+     [
+      1796003332,
+      "1439258490051426",
+      "2154681297045628875186",
+      "1925135241",
+      false
+     ],
+     [
+      1796006826,
+      "1439258490051426",
+      "2143829502480156140809",
+      "1925562441",
+      false
+     ],
+     [
+      1796010395,
+      "1439258490051426",
+      "2165459652870943339532",
+      "1938467795",
+      false
+     ],
+     [
+      1796014088,
+      "1439258490051426",
+      "2165459652870943339532",
+      "1939894706",
+      false
+     ],
+     [
+      1796017790,
+      "1439258490051426",
+      "2165124021677061270127",
+      "1941838442",
+      false
+     ],
+     [
+      1796021611,
+      "1439258490051426",
+      "2175954331999275459853",
+      "1953529467",
+      false
+     ],
+     [
+      1796025402,
+      "1439258490051426",
+      "2175954331999275459853",
+      "1949090987",
+      false
+     ],
+     [
+      1796029024,
+      "1439258490051426",
+      "2175954331999275459853",
+      "1950316614",
+      false
+     ]
+    ]
+   },
+   "verification": {
+    "accepted": [
+     {
+      "claimId": "cl_c1d456d6cf",
+      "check": "cited and consistent"
+     },
+     {
+      "claimId": "cl_f0ebf68906",
+      "check": "cited and consistent"
+     },
+     {
+      "claimId": "cl_3c06f38322",
+      "check": "cited and consistent"
+     },
+     {
+      "claimId": "cl_ecce713842",
+      "check": "cited and consistent"
+     },
+     {
+      "claimId": "cl_ee03e2cc49",
+      "check": "cited and consistent"
+     },
+     {
+      "claimId": "cl_605a236a90",
+      "check": "cited and consistent"
+     },
+     {
+      "claimId": "cl_cc90bc8e91",
+      "check": "cited and consistent"
+     },
+     {
+      "claimId": "cl_4a4ab8c8f6",
+      "check": "cited and consistent"
+     },
+     {
+      "claimId": "cl_b0c91e8574",
+      "check": "cited and consistent"
+     },
+     {
+      "claimId": "cl_7fd565aae8",
+      "check": "cited and consistent"
+     },
+     {
+      "claimId": "cl_f92d62195b",
+      "check": "cited and consistent"
+     }
+    ],
+    "inconsistencies": [],
+    "gaps": [],
+    "checks": [
+     {
+      "id": "identity.pair",
+      "label": "Pool confirmed by official Uniswap V2 factory",
+      "ok": true,
+      "detail": "factory returned 0x9b8537bE0FD5cf9B2AD495C5A85130D5bAe4769D"
+     },
+     {
+      "id": "identity.stock",
+      "label": "Stock Token matched by contract address + chain ID",
+      "ok": true,
+      "detail": "NVDA on 4663"
+     },
+     {
+      "id": "identity.usdg",
+      "label": "Quote asset is the documented USDG contract",
+      "ok": true,
+      "detail": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168 decimals 6"
+     },
+     {
+      "id": "provenance.claims",
+      "label": "Every factual claim cites existing evidence",
+      "ok": true,
+      "detail": "11 factual claims cited"
+     },
+     {
+      "id": "provenance.chain",
+      "label": "All on-chain evidence is from chain 4663",
+      "ok": true,
+      "detail": "ok"
+     },
+     {
+      "id": "provenance.block",
+      "label": "No evidence from after the pinned block",
+      "ok": true,
+      "detail": "pinned block 126398703"
+     },
+     {
+      "id": "time.feed.continuous",
+      "label": "Robinhood NVDA (24/7) updatedAt is not after the analysis block",
+      "ok": true,
+      "detail": "updatedAt 1796020304 vs block 1796028987"
+     },
+     {
+      "id": "time.feed.market-hours",
+      "label": "Robinhood NVDA / USD updatedAt is not after the analysis block",
+      "ok": true,
+      "detail": "updatedAt 1796019681 vs block 1796028987"
+     },
+     {
+      "id": "time.quote",
+      "label": "Headline quote within 60s TTL when the report was assembled (re-quoted at block 126399977)",
+      "ok": true,
+      "detail": "quote age 21s; pinned-block quote was 158s old"
+     },
+     {
+      "id": "sim.requote",
+      "label": "Re-quoted route output reproduced by fixed-block simulation",
+      "ok": true,
+      "detail": "simulation-verified"
+     },
+     {
+      "id": "sim.status",
+      "label": "Best route output reproduced by fixed-block simulation",
+      "ok": true,
+      "detail": "simulation-verified"
+     },
+     {
+      "id": "math.pairPrice",
+      "label": "Pair price recomputed from reserves",
+      "ok": true,
+      "detail": "1439258490051426"
+     },
+     {
+      "id": "math.v2leg",
+      "label": "V2 leg output recomputed with x·y=k (0.30% fee)",
+      "ok": true,
+      "detail": "12882379238853917367 vs 12882379238853917367"
+     },
+     {
+      "id": "math.size",
+      "label": "Route input equals the entered size in base units",
+      "ok": true,
+      "detail": "10000000000000000000000 vs 10000000000000000000000"
+     },
+     {
+      "id": "math.usdMark",
+      "label": "USD mark = size × pair price × reference USD",
+      "ok": true,
+      "detail": "2,175.95 USD"
+     },
+     {
+      "id": "replay.v3",
+      "label": "Historical V3 swaps re-derived exactly from reconstructed state",
+      "ok": true,
+      "detail": "28/28"
+     },
+     {
+      "id": "replay.pair-factory",
+      "label": "Replay capture check: pair-factory",
+      "ok": true,
+      "detail": "factory 0x8bcEaA40B9AcdfAedF85AdF4FF01F5Ad6517937f"
+     },
+     {
+      "id": "replay.stock-registry",
+      "label": "Replay capture check: stock-registry",
+      "ok": true,
+      "detail": "NVDA 0xd0601CE157Db5bdC3162BbaC2a2C8aF5320D9EEC chain 4663 (live)"
+     },
+     {
+      "id": "replay.decimals",
+      "label": "Replay capture check: decimals",
+      "ok": true,
+      "detail": "RIPE=18 NVDA=18 USDG=6"
+     },
+     {
+      "id": "replay.v3-factory",
+      "label": "Replay capture check: v3-factory",
+      "ok": true,
+      "detail": "0xd4EB21209C4D6093f80B5b84f5C45cc093EA14a3 fee 500"
+     },
+     {
+      "id": "replay.v3-math-vs-quoter",
+      "label": "Replay capture check: v3-math-vs-quoter",
+      "ok": true,
+      "detail": "sim 1950316614 vs QuoterV2 1950316614 for 12882379238853917367 NVDA"
+     },
+     {
+      "id": "replay.v2-sync-head",
+      "label": "Replay capture check: v2-sync-head",
+      "ok": true,
+      "detail": "sync 0x9f9066940ef251e6e3722e0c63bfd474197c66233d239a25a2198b9929954b0f block 126156483"
+     },
+     {
+      "id": "replay.feed-coverage",
+      "label": "Replay capture check: feed-coverage",
+      "ok": true,
+      "detail": "81 rounds; first 2026-11-25T18:20:35.000Z"
+     }
+    ],
+    "requote": {
+     "block": 126399977,
+     "blockTimestamp": 1796029124,
+     "quotedAt": "2026-11-30T08:58:44.000Z",
+     "expiresAt": "2026-11-30T08:59:44.000Z",
+     "ttlSec": 60,
+     "status": "simulation-verified",
+     "route": "Pair → stock → USDG (V3 0.05%)",
+     "netUsdg": "1949750684",
+     "netAfterGasUsdg": "1949738908",
+     "gasUsdWad": "11777126301762804",
+     "pinnedNetUsdg": "1950200099",
+     "driftPpm": "-230",
+     "evidenceIds": [
+      "ev_53187ba73417",
+      "ev_1f280efb5047",
+      "ev_86eabc539b4b",
+      "ev_603b2961bb23",
+      "ev_7f2f64a349d6",
+      "ev_3a3e7883a70c",
+      "ev_499c7b7dc15f",
+      "ev_ae23f06435d1",
+      "ev_86a95654183e",
+      "ev_69e7167ba3a6",
+      "ev_a3929fdfccee"
+     ]
+    }
+   },
+   "claims": [
+    {
+     "id": "cl_c1d456d6cf",
+     "specialist": "pair",
+     "kind": "fact",
+     "text": "RIPE/NVDA is a Uniswap V2 pool at 0x9b8537bE0FD5cf9B2AD495C5A85130D5bAe4769D, confirmed by the official factory.",
+     "evidenceIds": [
+      "ev_647e5ab9a5cd",
+      "ev_f555cddbfdfc"
+     ]
+    },
+    {
+     "id": "cl_f0ebf68906",
+     "specialist": "pair",
+     "kind": "fact",
+     "text": "NVDA (0xd0601CE157Db5bdC3162BbaC2a2C8aF5320D9EEC) is a registered Robinhood Stock Token on chain 4663.",
+     "evidenceIds": [
+      "ev_68958e1222f7",
+      "ev_2ab0d481e257"
+     ]
+    },
+    {
+     "id": "cl_3c06f38322",
+     "specialist": "pair",
+     "kind": "fact",
+     "text": "At block 126398703, 1 RIPE = 0.00143926 NVDA from pool reserves.",
+     "evidenceIds": [
+      "ev_647e5ab9a5cd"
+     ]
+    },
+    {
+     "id": "cl_ecce713842",
+     "specialist": "stock",
+     "kind": "fact",
+     "text": "Robinhood NVDA / USD reads 151.19 USD, updated 155 min before block 126398703.",
+     "evidenceIds": [
+      "ev_2c9f77b294f3"
+     ]
+    },
+    {
+     "id": "cl_3d75610ebf",
+     "specialist": "stock",
+     "kind": "interpretation",
+     "text": "At the analysis time the US equity calendar puts NVDA in: Overnight session.",
+     "evidenceIds": []
+    },
+    {
+     "id": "cl_ee03e2cc49",
+     "specialist": "flow",
+     "kind": "fact",
+     "text": "3 swaps hit the pool in the last 24h: 3 sold RIPE into it, 0 bought it out; net 1,413.96 RIPE into the pool.",
+     "evidenceIds": [
+      "ev_4a47de8b588d"
+     ]
+    },
+    {
+     "id": "cl_605a236a90",
+     "specialist": "flow",
+     "kind": "fact",
+     "text": "The pair-denominated price moved −3.20% over the window (reserves at the last Sync before the window vs block 126398703).",
+     "evidenceIds": [
+      "ev_fee798726fa2",
+      "ev_4a47de8b588d"
+     ]
+    },
+    {
+     "id": "cl_cc90bc8e91",
+     "specialist": "exit",
+     "kind": "fact",
+     "text": "Selling 10,000.00 RIPE via Pair → stock → USDG (V3 0.05%) returns 1,950.20 USDG at block 126398703 (simulation-verified).",
+     "evidenceIds": [
+      "ev_3a0307e744e2",
+      "ev_95cf2f4e9e78"
+     ]
+    },
+    {
+     "id": "cl_4a4ab8c8f6",
+     "specialist": "exit",
+     "kind": "fact",
+     "text": "8 supported routes quoted; the next best returns 1,942.18 USDG.",
+     "evidenceIds": [
+      "ev_1b42082bafc2",
+      "ev_3a0307e744e2",
+      "ev_1f29f2ec2e92",
+      "ev_df87a253c751",
+      "ev_37570357cf2d",
+      "ev_74900d310306",
+      "ev_f4474a4a2f91",
+      "ev_04114601751b",
+      "ev_afe9ec75fdff"
+     ]
+    },
+    {
+     "id": "cl_4c52a080ce",
+     "specialist": "exit",
+     "kind": "interpretation",
+     "text": "Fees and price impact cost about −10.56% versus marginal pool prices.",
+     "evidenceIds": [
+      "ev_3a0307e744e2"
+     ]
+    },
+    {
+     "id": "cl_b0c91e8574",
+     "specialist": "replay",
+     "kind": "fact",
+     "text": "Over the last 24h the pair-denominated price moved −3.20%, the USD mark −2.52%, and estimated exit proceeds −1.50%.",
+     "evidenceIds": [
+      "ev_938653d8ae80"
+     ]
+    },
+    {
+     "id": "cl_7fd565aae8",
+     "specialist": "replay",
+     "kind": "fact",
+     "text": "Historical coverage ends at block 126399045 (2026-11-30T08:57:04.000Z); exit proceeds were reproduced for 28 of 28 points.",
+     "evidenceIds": [
+      "ev_938653d8ae80"
+     ]
+    },
+    {
+     "id": "cl_f92d62195b",
+     "specialist": "replay",
+     "kind": "fact",
+     "text": "A recorded 7-day mainnet replay exists for this pair (ripe-nvda-2026-11-15).",
+     "evidenceIds": [
+      "ev_938653d8ae80"
+     ]
+    },
+    {
+     "id": "cl_e383f38025",
+     "specialist": "verifier",
+     "kind": "fact",
+     "text": "Verifier: 23 of 23 checks passed, 0 inconsistencies, 0 disclosed gaps.",
+     "evidenceIds": [
+      "ev_504f4684390a"
+     ]
+    },
+    {
+     "id": "cl_15ac22fc12",
+     "specialist": "verifier",
+     "kind": "fact",
+     "text": "Exit re-quoted at block 126399977 just before publishing: 1,949.75 USDG (simulation-verified).",
+     "evidenceIds": [
+      "ev_53187ba73417",
+      "ev_1f280efb5047",
+      "ev_86eabc539b4b",
+      "ev_603b2961bb23",
+      "ev_7f2f64a349d6",
+      "ev_3a3e7883a70c",
+      "ev_499c7b7dc15f",
+      "ev_ae23f06435d1",
+      "ev_86a95654183e",
+      "ev_69e7167ba3a6",
+      "ev_a3929fdfccee"
+     ]
+    }
+   ],
+   "specialists": [
+    {
+     "specialist": "pair",
+     "status": "ok"
+    },
+    {
+     "specialist": "stock",
+     "status": "ok"
+    },
+    {
+     "specialist": "flow",
+     "status": "ok"
+    },
+    {
+     "specialist": "exit",
+     "status": "ok"
+    },
+    {
+     "specialist": "replay",
+     "status": "ok"
+    },
+    {
+     "specialist": "verifier",
+     "status": "ok"
+    }
+   ]
+  }
+ },
+ "sixHermes": {
+  "ok": true,
+  "version": "Hermes Agent v0.23.1 (2026.9.24) · stable · local 3b4215785882",
+  "detail": "Six Hermes specialist processes recorded (Hermes Agent v0.23.1 (2026.9.24) · stable · local 3b4215785882), each with MCP tool calls and Hermes-authored findings.",
+  "executions": [
+   {
+    "specialist": "pair",
+    "startedAt": "2026-11-30T08:56:29.031Z",
+    "finishedAt": "2026-11-30T08:56:54.344Z",
+    "mcpCalls": 1
+   },
+   {
+    "specialist": "stock",
+    "startedAt": "2026-11-30T08:56:56.038Z",
+    "finishedAt": "2026-11-30T08:58:29.303Z",
+    "mcpCalls": 1
+   },
+   {
+    "specialist": "flow",
+    "startedAt": "2026-11-30T08:56:56.043Z",
+    "finishedAt": "2026-11-30T08:58:31.307Z",
+    "mcpCalls": 1
+   },
+   {
+    "specialist": "exit",
+    "startedAt": "2026-11-30T08:56:56.044Z",
+    "finishedAt": "2026-11-30T08:58:26.554Z",
+    "mcpCalls": 1
+   },
+   {
+    "specialist": "replay",
+    "startedAt": "2026-11-30T08:56:56.044Z",
+    "finishedAt": "2026-11-30T08:58:22.135Z",
+    "mcpCalls": 1
+   },
+   {
+    "specialist": "verifier",
+    "startedAt": "2026-11-30T08:58:33.306Z",
+    "finishedAt": "2026-11-30T08:59:15.000Z",
+    "mcpCalls": 1
+   }
+  ]
+ },
+ "runsTotal": 38,
+ "recentRuns": [
+  {
+   "id": "run_Agqyw-aVDaB-OA",
+   "mode": "hermes",
+   "finished_at": "2026-11-30T08:59:42.035Z",
+   "input_json": "{\"address\":\"0x9b8537be0fd5cf9b2ad495c5a85130d5bae4769d\",\"size\":\"10000\"}",
+   "durs": "pair:25,stock:93,flow:95,exit:90,replay:86,verifier:41"
+  },
+  {
+   "id": "run_X3HugkyJCvi8FA",
+   "mode": "hermes",
+   "finished_at": "2026-11-30T08:56:01.530Z",
+   "input_json": "{\"address\":\"0x9b8537be0fd5cf9b2ad495c5a85130d5bae4769d\",\"size\":\"10000\"}",
+   "durs": "pair:23,stock:76,flow:76,exit:76,replay:84,verifier:41"
+  },
+  {
+   "id": "run_HEF1LPVn5Lmzbw",
+   "mode": "hermes",
+   "finished_at": "2026-11-30T08:52:38.067Z",
+   "input_json": "{\"address\":\"0x9b8537be0fd5cf9b2ad495c5a85130d5bae4769d\",\"size\":\"10000\"}",
+   "durs": "pair:28,stock:86,flow:86,exit:86,replay:95,verifier:41"
+  },
+  {
+   "id": "run_ff2XQdffImnzXA",
+   "mode": "hermes",
+   "finished_at": "2026-11-30T08:32:01.126Z",
+   "input_json": "{\"address\":\"0x9b8537be0fd5cf9b2ad495c5a85130d5bae4769d\",\"size\":\"10000\"}",
+   "durs": "pair:28,stock:95,flow:98,exit:93,replay:86,verifier:23"
+  },
+  {
+   "id": "run_ydZPqC-nUoiTYA",
+   "mode": "deterministic",
+   "finished_at": "2026-11-15T16:53:24.454Z",
+   "input_json": "{\"address\":\"0x9b8537be0fd5cf9b2ad495c5a85130d5bae4769d\",\"size\":\"10000\"}",
+   "durs": "pair:1,stock:1,flow:1,exit:18,replay:27,verifier:0"
+  }
+ ],
+ "hermes": {
+  "available": true,
+  "binary": null,
+  "version": "Hermes Agent v0.23.1 (2026.9.24) · stable · local 3b4215785882",
+  "home": "~/.hermes/profiles/afterbell",
+  "configPresent": true,
+  "mcpConfigured": true,
+  "providerKeyPresent": true,
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "reasons": [],
+  "checkedAt": "2026-11-30T09:45:09.003Z"
+ },
+ "integration": {
+  "analysisNetwork": {
+   "chainId": 4663,
+   "name": "Robinhood Chain",
+   "explorer": "https://robinhoodchain.blockscout.com"
+  },
+  "rpc": {
+   "ok": true,
+   "block": 126426165,
+   "ageSec": 1,
+   "latencyMs": 1618,
+   "endpoint": "rpc.mainnet.chain.robinhood.com"
+  },
+  "rhj": {
+   "ok": true,
+   "status": 200
+  },
+  "worker": {
+   "alive": true,
+   "lastBeatSecAgo": 1,
+   "pid": 61458
+  },
+  "payment": {
+   "chainId": 4663,
+   "networkName": "Robinhood Chain",
+   "networkKey": "robinhood-mainnet",
+   "isTestnet": false,
+   "explorer": "https://robinhoodchain.blockscout.com",
+   "walletRpcUrl": "https://rpc.mainnet.chain.robinhood.com",
+   "token": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+   "tokenSymbol": "USDG",
+   "tokenDecimals": 6,
+   "permitName": "Global Dollar",
+   "permitVersion": "1",
+   "faucet": false,
+   "redeemer": "0x99b1922119b3A129F5237bFA10F446De7E5D992F",
+   "treasury": "0xe6f85037966FFdD75CA31fC8c3Be12935fCBD903",
+   "packageId": "1",
+   "price": "1",
+   "priceBase": "1000000",
+   "confirmations": 2,
+   "cadenceSec": 60,
+   "watchDays": 7,
+   "configured": true,
+   "missing": [],
+   "deployedBy": "0xe6f85037966FFdD75CA31fC8c3Be12935fCBD903",
+   "deployTxs": {
+    "redeemer": "0x24286afa04f81d811b9a873f89baa844dfe66ea724ee6730c00b4e5412f95393",
+    "setPackagePrice": "0xa05b24cc95af9509221f3cc423d41a1b7aac8f591b6c90ae5745f408dec7e73e"
+   },
+   "sourceVerification": {
+    "service": "sourcify",
+    "match": "exact_match",
+    "url": "https://repo.sourcify.dev/4663/0x99b1922119b3a129f5237bfa10f446de7e5d992f",
+    "verifiedAt": "2026-11-30"
+   }
+  },
+  "replays": [
+   {
+    "id": "ripe-nvda-2026-11-15",
+    "label": "Recorded mainnet replay",
+    "capturedAt": "2026-11-15T16:38:46.315Z",
+    "pinnedBlock": 115097564,
+    "window": {
+     "fromBlock": 109368321,
+     "toBlock": 115097564,
+     "fromTs": 1794155817,
+     "toTs": 1794760616
+    },
+    "pair": "0x9b8537bE0FD5cf9B2AD495C5A85130D5bAe4769D",
+    "traded": "RIPE",
+    "stock": "NVDA"
+   }
+  ],
+  "delivery": {
+   "inApp": {
+    "configured": true
+   },
+   "webhook": {
+    "configured": false,
+    "note": "Set ALERT_WEBHOOK_URL to enable"
+   },
+   "email": {
+    "configured": false,
+    "note": "Not implemented in this build"
+   }
+  },
+  "checkedAt": "2026-11-30T09:45:12.011Z"
+ }
+}

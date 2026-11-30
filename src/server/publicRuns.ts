@@ -16,7 +16,7 @@ export function latestPublicRun(): { run: RunRow; tasks: TaskRow[]; report: Repo
   }
 }
 
-export function runVerifyFacts(run: RunRow, tasks: TaskRow[], report: Report): VerifyFacts {
+export function runVerifyFacts(run: Pick<RunRow, "id" | "mode">, tasks: Pick<TaskRow, "specialist" | "started_at" | "finished_at" | "executor">[], report: Report): VerifyFacts {
   const m = report.market;
   const ex = report.exit;
   const contracts = m
