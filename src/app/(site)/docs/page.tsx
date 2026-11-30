@@ -54,7 +54,7 @@ export default async function DocsPage() {
         <header className="docs-hero">
           <p className="docs-kicker">Documentation</p>
           <h1>AFTERBELL docs</h1>
-          <p className="docs-lede">Everything about how AFTERBELL works: the six agents, the exit engine, the Verifier, replay, watches, payments and the trust model. If something here doesn&apos;t match what the product does, that&apos;s a bug. Tell us on {ext(SITE.xUrl, "X")}.</p>
+          <p className="docs-lede">Everything about how AFTERBELL works: the six agents, the exit engine, the Verifier, replay, watches, payments and the trust model.</p>
         </header>
 
         <section id="overview">
