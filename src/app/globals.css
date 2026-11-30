@@ -474,3 +474,22 @@ a.ptile-v:hover { color: var(--brass); }
 .faq-i summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; border-radius: 4px; }
 .faq-i p { margin: 0 0 22px; color: var(--muted); font-size: 16px; line-height: 1.65; max-width: 68ch; }
 @media (prefers-reduced-motion: reduce) { .faq-i summary::after { transition: none; } }
+
+/* ---------------- $AFTERBELL contract address (copy) ---------------- */
+.ca-chip { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px 0 14px; border-radius: 999px; border: 1px solid var(--line-2); background: rgba(10, 10, 12, 0.6); color: var(--text); font: inherit; font-size: 13px; cursor: pointer; transition: border-color 150ms ease, background 150ms ease; flex: none; max-width: 100%; }
+.ca-chip:hover { border-color: var(--brass); }
+.ca-chip:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.ca-chip .ca-ticker { color: var(--brass); font-weight: 600; letter-spacing: 0.01em; }
+.ca-chip .ca-addr { font-family: var(--font-mono); color: var(--muted); font-size: 12.5px; }
+.ca-chip .ca-icon { display: inline-grid; place-items: center; color: var(--muted); }
+.ca-chip.copied { border-color: color-mix(in srgb, var(--up) 55%, transparent); }
+.ca-chip.copied .ca-icon { color: var(--up); }
+.ca-chip.full { height: auto; min-height: 40px; padding: 8px 14px; }
+.ca-chip.full .ca-addr { color: var(--text); overflow-wrap: anywhere; text-align: left; }
+.nav-right .ca-chip .ca-addr { display: none; } /* header: ticker + copy only; the full address is in the footer */
+@media (max-width: 420px) { .nav-right .ca-chip { padding: 0 10px; } }
+.footer-ca { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 18px var(--gutter); border-top: 1px solid var(--line); }
+.footer-ca-k { color: var(--muted); font-size: 13px; }
+@media (max-width: 520px) { .nav-right { gap: 8px; } .nav-right .icon-btn { display: none; } }
+@media (max-width: 420px) { .nav-right .pill .chev { display: none; } .nav-right .pill.sm { padding-left: 12px; padding-right: 12px; } .nav-right .ca-chip { gap: 6px; } }
+@media (max-width: 380px) { .topbar .brand-word { display: none; } }

@@ -1,0 +1,111 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>How AFTERBELL works</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=block" rel="stylesheet">
+<style>
+  html,body{margin:0;background:#000}
+  .c{position:relative;width:1600px;height:900px;overflow:hidden;background:#000;font-family:Geist,system-ui,sans-serif;color:#f3f3f4}
+  .base{position:absolute;inset:0;background:radial-gradient(45% 50% at 78% 45%,rgba(216,182,110,.10),transparent 70%),linear-gradient(180deg,#000,#040404 70%,#080705)}
+  .grid{position:absolute;inset:0;opacity:.55;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:40px 40px;
+    -webkit-mask-image:radial-gradient(70% 70% at 55% 55%,#000,transparent 85%);mask-image:radial-gradient(70% 70% at 55% 55%,#000,transparent 85%)}
+  .grain{position:absolute;inset:0;opacity:.10;mix-blend-mode:overlay}
+  .mono{font-family:"IBM Plex Mono",monospace}
+
+  .brand{position:absolute;left:80px;top:52px;display:flex;align-items:center;gap:12px;font-weight:600;letter-spacing:.14em;font-size:18px}
+  h1{position:absolute;left:80px;top:96px;margin:0;font-weight:500;font-size:50px;letter-spacing:-.035em}
+  .sub{position:absolute;left:80px;top:160px;margin:0;font-size:22px;color:#a1a1a8}
+
+  svg.edges{position:absolute;inset:0}
+  .node{position:absolute;box-sizing:border-box;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:rgba(12,12,14,.92);padding:14px 16px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+  .node .t{font-size:19px;font-weight:500;letter-spacing:-.01em;display:flex;align-items:center;gap:9px}
+  .node .d{font-size:14px;color:#a1a1a8;line-height:1.3}
+  .node .n{font-family:"IBM Plex Mono",monospace;font-size:12px;color:#66666e;letter-spacing:.08em}
+  .agent .t i{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+  .agent{border-color:rgba(255,255,255,.18)}
+  .exitnode{border-color:rgba(216,182,110,.6);background:linear-gradient(180deg,rgba(216,182,110,.16),rgba(12,12,14,.95));box-shadow:0 0 50px rgba(216,182,110,.18)}
+  .exitnode .t{color:#f3d79a;font-size:22px}
+
+  .layer{position:absolute;box-sizing:border-box;border-radius:12px;display:flex;align-items:center;gap:12px;font-size:17px}
+  .hermes{left:540px;top:198px;width:720px;height:40px;border:1px dashed rgba(143,183,255,.45);color:#8fb7ff;padding:0 16px;background:rgba(143,183,255,.05)}
+  .code{left:300px;top:610px;width:1220px;height:52px;border:1px solid rgba(216,182,110,.35);background:rgba(216,182,110,.07);color:#f3d79a;padding:0 20px}
+  .code b{font-weight:500;color:#f3f3f4}
+  .tag{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.85}
+  .chips{position:absolute;left:300px;top:712px;width:1220px;display:flex;gap:12px}
+  .chip{flex:1;box-sizing:border-box;text-align:center;border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:11px 8px;font-size:15px;color:#d4d4d8;background:rgba(10,10,12,.85)}
+  .lbl{position:absolute;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.08em;color:#66666e;text-transform:uppercase}
+  .foot{position:absolute;left:80px;right:80px;top:820px;display:flex;justify-content:space-between;align-items:center;font-size:19px;color:#a1a1a8;border-top:1px solid rgba(255,255,255,.08);padding-top:22px}
+  .foot b{color:#f3f3f4;font-weight:500}
+  .foot .u{font-family:"IBM Plex Mono",monospace;color:#d8b66e}
+</style></head><body>
+<div class="c" id="cap">
+  <div class="base"></div><div class="grid"></div>
+  <svg class="grain" width="1600" height="900"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+
+  <div class="brand"><svg viewBox="0 0 64 64" width="26" height="26"><g fill="#f3f3f4"><rect x="6" y="44" width="6" height="13" rx="3"/><rect x="15" y="32" width="6" height="25" rx="3"/><rect x="24" y="20" width="6" height="37" rx="3"/><rect x="34" y="20" width="6" height="37" rx="3"/><rect x="43" y="32" width="6" height="25" rx="3"/><rect x="52" y="44" width="6" height="13" rx="3"/></g><path d="M3 40 C16 38 20 8 32 8 S48 38 61 40" fill="none" stroke="#d8b66e" stroke-width="3.4" stroke-linecap="round"/></svg>AFTERBELL</div>
+  <h1>How AFTERBELL works</h1>
+  <p class="sub">One pinned block. Six agents. One verified exit.</p>
+
+  <!-- edges (drawn under the nodes) -->
+  <svg class="edges" width="1600" height="900" viewBox="0 0 1600 900">
+    <defs>
+      <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8a8a92"/></marker>
+      <marker id="arg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d8b66e"/></marker>
+    </defs>
+    <g fill="none" stroke="#5a5a62" stroke-width="1.6">
+      <path d="M262 410 H300" marker-end="url(#ar)"/>
+      <path d="M470 410 H540" marker-end="url(#ar)"/>
+      <!-- pair fans out to the four parallel specialists -->
+      <path d="M700 410 C 735 410, 735 304, 776 304" marker-end="url(#ar)"/>
+      <path d="M700 410 C 735 410, 735 380, 776 380" marker-end="url(#ar)"/>
+      <path d="M700 410 C 735 410, 735 456, 776 456" marker-end="url(#ar)"/>
+      <path d="M700 410 C 735 410, 735 532, 776 532" marker-end="url(#ar)"/>
+      <!-- and back into the verifier -->
+      <path d="M1000 304 C 1040 304, 1040 410, 1080 410" marker-end="url(#ar)"/>
+      <path d="M1000 380 C 1040 380, 1040 410, 1080 410"/>
+      <path d="M1000 456 C 1040 456, 1040 410, 1080 410"/>
+      <path d="M1000 532 C 1040 532, 1040 410, 1080 410"/>
+    </g>
+    <path d="M1250 410 H1296" stroke="#d8b66e" stroke-width="2" fill="none" marker-end="url(#arg)"/>
+    <!-- tool calls: agents ↔ deterministic code (dashed, both ways) -->
+    <g fill="none" stroke="#d8b66e" stroke-opacity=".45" stroke-width="1.3" stroke-dasharray="4 5">
+      <path d="M620 462 V606" marker-start="url(#arg)" marker-end="url(#arg)"/>
+      <path d="M888 568 V606" marker-start="url(#arg)" marker-end="url(#arg)"/>
+      <path d="M1165 462 V606" marker-start="url(#arg)" marker-end="url(#arg)"/>
+    </g>
+    <!-- code reads the chain -->
+    <g fill="none" stroke="#5a5a62" stroke-width="1.3">
+      <path d="M910 664 V706" marker-end="url(#ar)"/>
+    </g>
+  </svg>
+
+  <div class="layer hermes"><span class="tag">Hermes Agent</span><span>six separate agent processes · Claude Opus 5.5 · tools over MCP</span></div>
+
+  <div class="node" style="left:80px;top:358px;width:182px;height:104px"><span class="n">INPUT</span><span class="t">Token + size</span><span class="d mono" style="font-size:13px">0x… token or pool</span></div>
+  <div class="node" style="left:300px;top:358px;width:170px;height:104px"><span class="n">STEP 1</span><span class="t">Pin one block</span><span class="d">every read at the same block</span></div>
+
+  <div class="node agent" style="left:540px;top:358px;width:160px;height:104px"><span class="t"><i style="background:#8fb7ff"></i>Pair</span><span class="d">resolves the pool by address</span></div>
+
+  <div class="node agent" style="left:776px;top:274px;width:224px;height:60px;padding:8px 14px"><span class="t"><i style="background:#7ee2b8"></i>Stock <span class="d" style="font-size:13px;margin-left:4px">Chainlink price</span></span></div>
+  <div class="node agent" style="left:776px;top:350px;width:224px;height:60px;padding:8px 14px"><span class="t"><i style="background:#c9a7ff"></i>Flow <span class="d" style="font-size:13px;margin-left:4px">swaps &amp; liquidity</span></span></div>
+  <div class="node agent" style="left:776px;top:426px;width:224px;height:60px;padding:8px 14px"><span class="t"><i style="background:#d8b66e"></i>Exit <span class="d" style="font-size:13px;margin-left:4px">quote + simulate</span></span></div>
+  <div class="node agent" style="left:776px;top:502px;width:224px;height:60px;padding:8px 14px"><span class="t"><i style="background:#7fd6e8"></i>Replay <span class="d" style="font-size:13px;margin-left:4px">the past week</span></span></div>
+  <div class="lbl" style="left:778px;top:250px">four specialists in parallel</div>
+
+  <div class="node agent" style="left:1080px;top:358px;width:170px;height:104px"><span class="t"><i style="background:#f0f0f2"></i>Verifier</span><span class="d">identity · time · math · simulation</span></div>
+
+  <div class="node exitnode" style="left:1296px;top:350px;width:224px;height:120px"><span class="n" style="color:#b8924a">OUTPUT</span><span class="t">Real exit</span><span class="d">USDG you'd actually get, every claim cited</span></div>
+
+  <div class="lbl" style="left:640px;top:572px">tool calls</div>
+  <div class="layer code"><span class="tag" style="color:#d8b66e">Deterministic code</span><span><b>Agents never do the math.</b> Prices, routes and arithmetic are exact integer code that returns cited evidence.</span></div>
+
+  <div class="lbl" style="left:924px;top:678px">reads at the pinned block</div>
+  <div class="chips">
+    <span class="chip">Uniswap V2 pairs</span>
+    <span class="chip">Uniswap V3 · QuoterV2</span>
+    <span class="chip">Chainlink Robinhood feeds</span>
+    <span class="chip">eth_call + state overrides</span>
+    <span class="chip">Robinhood Chain · 4663</span>
+  </div>
+
+  <div class="foot"><span><b>Don't trust it, check it:</b> every report links its block, contracts and transactions.</span><span class="u">afterbellagents.xyz</span></div>
+</div>
+</body></html>
