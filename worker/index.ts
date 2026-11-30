@@ -4,6 +4,7 @@
  * (expired leases are re-claimed; stale re-deliveries are no-ops).
  *   npm run worker
  */
+import "../scripts/load-env";
 import { randomBytes } from "node:crypto";
 import { db, nowSec, nowIso } from "@/server/db";
 import { claimJob, finishJob, performCheck } from "@/server/watches";

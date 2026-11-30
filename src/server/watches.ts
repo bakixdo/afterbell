@@ -78,7 +78,7 @@ export async function createOrder(owner: string, cfg: WatchConfig, chainNow?: nu
   })();
   return {
     orderId, watchId, deadline,
-    payment: { payer: (payer ?? owner).toLowerCase(), chainId: pc.network.chainId, network: pc.network.name, isTestnet: pc.network.isTestnet, token: pc.token, tokenSymbol: "BELL", redeemer: pc.redeemer, recipient: pc.treasury, packageId: pc.packageId.toString(), amount: pc.priceBase.toString(), amountDisplay: pc.priceDecimal, deadline },
+    payment: { payer: (payer ?? owner).toLowerCase(), chainId: pc.network.chainId, network: pc.network.name, isTestnet: pc.network.isTestnet, token: pc.token, tokenSymbol: pc.tokenMeta.symbol, tokenDecimals: pc.tokenMeta.decimals, permitName: pc.tokenMeta.permitName, permitVersion: pc.tokenMeta.permitVersion, redeemer: pc.redeemer, recipient: pc.treasury, packageId: pc.packageId.toString(), amount: pc.priceBase.toString(), amountDisplay: pc.priceDecimal, deadline },
   };
 }
 

@@ -87,6 +87,16 @@ function InjectedBridge({ children }: { children: React.ReactNode }) {
   return <WalletContext.Provider value={value}>{children}</WalletContext.Provider>;
 }
 
+/** Login methods shown in the Privy modal. Each one must also be enabled in the Privy dashboard,
+ *  or the modal errors when it is picked. Set NEXT_PUBLIC_PRIVY_LOGIN_METHODS, e.g. "email,wallet,twitter,google". */
+const KNOWN_METHODS = ["email", "wallet", "twitter", "google", "sms", "discord", "github", "apple", "farcaster", "passkey"] as const;
+type LoginMethod = (typeof KNOWN_METHODS)[number];
+const LOGIN_METHODS: LoginMethod[] = (() => {
+  const want = (process.env.NEXT_PUBLIC_PRIVY_LOGIN_METHODS || "email,wallet").split(",").map((m) => m.trim().toLowerCase());
+  const ok = want.filter((m): m is LoginMethod => (KNOWN_METHODS as readonly string[]).includes(m));
+  return ok.length ? ok : ["email", "wallet"];
+})();
+
 export function AppProviders({ privyAppId, paymentChain, hasSession, children }: { privyAppId: string | null; paymentChain: PaymentChainInfo; hasSession: boolean; children: React.ReactNode }) {
   if (!privyAppId) return <InjectedBridge>{children}</InjectedBridge>;
   const chain = {
@@ -99,7 +109,7 @@ export function AppProviders({ privyAppId, paymentChain, hasSession, children }:
       appId={privyAppId}
       config={{
         appearance: { theme: "dark", accentColor: "#d8b66e", logo: "/logos/afterbell.svg", landingHeader: "Log in to AFTERBELL", loginMessage: "Six Hermes agents, one verified exit." },
-        loginMethods: ["email", "twitter", "google", "wallet"],
+        loginMethods: LOGIN_METHODS,
         embeddedWallets: { ethereum: { createOnLogin: "users-without-wallets" } },
         defaultChain: chain,
         supportedChains: [chain],

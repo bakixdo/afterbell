@@ -170,4 +170,10 @@ export interface VerifierData {
   inconsistencies: { check: string; detail: string }[];
   gaps: { check: string; detail: string }[];
   checks: { id: string; label: string; ok: boolean; detail: string }[];
+  /** Fresh deterministic exit quote taken just before verification, when the pinned quote outlived its TTL. */
+  requote?: {
+    block: number; blockTimestamp: number; quotedAt: string; expiresAt: string; ttlSec: number;
+    status: ExitData["status"]; route: string | null; netUsdg: string | null; netAfterGasUsdg: string | null; gasUsdWad: string | null;
+    pinnedNetUsdg: string | null; driftPpm: string | null; evidenceIds: string[];
+  };
 }

@@ -1,3 +1,4 @@
+import "./load-env";
 import { openDb, dbPath } from "@/server/db";
 
 const db = openDb();

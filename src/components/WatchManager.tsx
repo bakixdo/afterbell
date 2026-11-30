@@ -1,14 +1,14 @@
 "use client";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import { createPublicClient, createWalletClient, custom, http, parseAbi, parseSignature, toHex, type Address, type EIP1193Provider, type Hex } from "viem";
+import { createPublicClient, createWalletClient, custom, formatUnits, http, parseAbi, parseSignature, toHex, type Address, type EIP1193Provider, type Hex } from "viem";
 import { createSiweMessage } from "viem/siwe";
 import { addrUrl, ago, short, usdg, utc } from "@/lib/format";
 import { useWallet } from "./app/wallet";
 
-interface PayCfg { chainId: number; networkName: string; networkKey: string; isTestnet: boolean; explorer: string; walletRpcUrl: string; token: string | null; tokenSymbol: string; redeemer: string | null; treasury: string | null; packageId: string; price: string; priceBase: string; confirmations: number; cadenceSec: number; watchDays: number; configured: boolean; missing: string[]; deployedBy: string | null }
+interface PayCfg { chainId: number; networkName: string; networkKey: string; isTestnet: boolean; explorer: string; walletRpcUrl: string; token: string | null; tokenSymbol: string; tokenDecimals: number; permitName: string; permitVersion: string; faucet: boolean; redeemer: string | null; treasury: string | null; packageId: string; price: string; priceBase: string; confirmations: number; cadenceSec: number; watchDays: number; configured: boolean; missing: string[]; deployedBy: string | null }
 interface Prepared { config: { market: { pair: string; traded: { symbol: string }; stock: { symbol: string } }; size: string; thresholdUsdg: string; routeLabel: string; route: { legs: { venue: string; pool: string; feePips: number }[] }; quoteAtSetup: { block: number; usdgOut: string } }; payment: PayCfg }
-interface Order { orderId: Hex; watchId: string; deadline: number; payment: { chainId: number; network: string; isTestnet: boolean; token: Address; redeemer: Address; recipient: Address; packageId: string; amount: string; amountDisplay: string; deadline: number } }
+interface Order { orderId: Hex; watchId: string; deadline: number; payment: { chainId: number; network: string; isTestnet: boolean; token: Address; tokenSymbol: string; tokenDecimals: number; permitName: string; permitVersion: string; redeemer: Address; recipient: Address; packageId: string; amount: string; amountDisplay: string; deadline: number } }
 
 const tokenAbi = parseAbi([
   "function balanceOf(address) view returns (uint256)",
@@ -30,13 +30,13 @@ async function fetchState() {
 }
 
 const REVERTS: Record<string, string> = {
-  OrderExpired: "This order expired before the payment landed. Review the watch again to get a fresh order; no BELL was taken.",
+  OrderExpired: "This order expired before the payment landed. Review the watch again to get a fresh order; no funds were taken.",
   OrderAlreadyPaid: "This order is already paid.",
-  PriceMismatch: "The watch price changed. Review the watch again; no BELL was taken.",
+  PriceMismatch: "The watch price changed. Review the watch again; no funds were taken.",
   PackageUnavailable: "This watch package is not on sale right now.",
   FaucetCooldown: "You already claimed test BELL in the last 24 hours.",
   FaucetDisabled: "The test BELL faucet is turned off.",
-  ERC20InsufficientBalance: "Not enough BELL in this wallet for the payment.",
+  ERC20InsufficientBalance: "Not enough of the payment token in this wallet.",
 };
 function friendly(e: unknown): string {
   const m = String((e as Error)?.message ?? e);
@@ -178,15 +178,15 @@ export function WatchManager() {
       setStep(`Switching wallet to ${o.payment.network} (${o.payment.chainId})…`);
       await ensureChain(o.payment.chainId);
       const b = await readBalance(o.payment.token, a, o.payment.chainId);
-      if (b !== null && b < BigInt(o.payment.amount)) throw new Error(`You hold ${(Number(b) / 1e18).toFixed(2)} BELL; this watch costs ${o.payment.amountDisplay} BELL. Use "Get test BELL" first.`);
+      if (b !== null && b < BigInt(o.payment.amount)) throw new Error(`You hold ${formatUnits(b, o.payment.tokenDecimals)} ${o.payment.tokenSymbol}; this watch costs ${o.payment.amountDisplay} ${o.payment.tokenSymbol}.${cfg?.faucet ? ` Use "Get test ${o.payment.tokenSymbol}" first.` : ""}`);
       const eth = await providerFor(a);
       const wc = createWalletClient({ account: a, transport: custom(eth) });
       const pub = createPublicClient({ transport: custom(eth) });
       const nonce = await pub.readContract({ address: o.payment.token, abi: tokenAbi, functionName: "nonces", args: [a] });
-      setStep("Sign the permit: it lets the watch contract take exactly this amount of BELL, once.");
+      setStep(`Sign the permit: it lets the watch contract take exactly ${o.payment.amountDisplay} ${o.payment.tokenSymbol}, once.`);
       const sig = await wc.signTypedData({
         account: a,
-        domain: { name: "AFTERBELL", version: "1", chainId: o.payment.chainId, verifyingContract: o.payment.token },
+        domain: { name: o.payment.permitName, version: o.payment.permitVersion, chainId: o.payment.chainId, verifyingContract: o.payment.token },
         types: { Permit: [{ name: "owner", type: "address" }, { name: "spender", type: "address" }, { name: "value", type: "uint256" }, { name: "nonce", type: "uint256" }, { name: "deadline", type: "uint256" }] },
         primaryType: "Permit",
         message: { owner: a, spender: o.payment.redeemer, value: BigInt(o.payment.amount), nonce, deadline: BigInt(o.deadline) },
@@ -271,7 +271,7 @@ export function WatchManager() {
       {cfg && (
         <div className={`notice ${cfg.isTestnet ? "warn" : ""}`} role="note">
           <strong>Payment network: {cfg.networkName} (chain {cfg.chainId}){cfg.networkKey === "local" ? "" : cfg.isTestnet ? ", testnet" : ""}.</strong>{" "}
-          {cfg.configured ? <>Price {cfg.price} BELL per watch. Token <a className="addr" href={exp ? addrUrl(cfg.token!, exp) : undefined}>{short(cfg.token!, 6)}</a>, recipient <a className="addr" href={exp ? addrUrl(cfg.treasury!, exp) : undefined}>{short(cfg.treasury!, 6)}</a>.</> : <>Payments are not configured on this server (missing {cfg.missing.join(", ")}). You can still sign in and review a watch.</>}
+          {cfg.configured ? <>Price {cfg.price} {cfg.tokenSymbol} per watch. Token <a className="addr" href={exp ? addrUrl(cfg.token!, exp) : undefined}>{short(cfg.token!, 6)}</a>, recipient <a className="addr" href={exp ? addrUrl(cfg.treasury!, exp) : undefined}>{short(cfg.treasury!, 6)}</a>.</> : <>Payments are not configured on this server (missing {cfg.missing.join(", ")}). You can still sign in and review a watch.</>}
           {cfg.networkKey === "local" && <> This server is configured for a local development chain, not Robinhood testnet.</>}
         </div>
       )}
@@ -289,12 +289,12 @@ export function WatchManager() {
               <div style={{ fontWeight: 500 }}>{account ? <>Paying from <span className="addr">{short(account, 6)}</span></> : "No wallet connected yet"}</div>
               <div className="dim" style={{ fontSize: 13 }}>
                 {account ? (linked.includes(account.toLowerCase()) ? "Linked to your account" : "Not linked to your account yet") : "Connect a wallet to pay for a watch."}
-                {walletChain !== null && cfg ? ` · wallet on chain ${walletChain}` : ""}{bal !== null ? ` · ${(Number(bal) / 1e18).toFixed(2)} BELL` : ""}
+                {walletChain !== null && cfg ? ` · wallet on chain ${walletChain}` : ""}{bal !== null && cfg ? ` · ${Number(formatUnits(bal, cfg.tokenDecimals)).toFixed(2)} ${cfg.tokenSymbol}` : ""}
               </div>
             </div>
             {!account && <button className="pill solid sm" onClick={connect} disabled={!!step}>Connect wallet</button>}
             {account && !linked.includes(account.toLowerCase()) && <button className="pill solid sm" onClick={linkWallet} disabled={!!step}>Link wallet</button>}
-            {cfg?.isTestnet && cfg.configured && account && <button className="pill sm" onClick={faucet} disabled={!!step}>Get test BELL</button>}
+            {cfg?.faucet && cfg.configured && account && <button className="pill sm" onClick={faucet} disabled={!!step}>Get test {cfg.tokenSymbol}</button>}
           </section>
 
           <form onSubmit={review} className="panel panel-b" style={{ display: "grid", gap: 14 }} aria-labelledby="new-watch-h">
@@ -321,15 +321,15 @@ export function WatchManager() {
                 <div className="notice warn">
                   <strong>You will sign on {prep.payment.networkName} (chain {prep.payment.chainId}){prep.payment.networkKey === "local" ? ", a local development chain" : prep.payment.isTestnet ? ", a testnet" : ""}:</strong>
                   <dl className="kv" style={{ marginTop: 8 }}>
-                    <dt>Amount</dt><dd className="num">{prep.payment.price} BELL ({prep.payment.priceBase} base units)</dd>
+                    <dt>Amount</dt><dd className="num">{prep.payment.price} {prep.payment.tokenSymbol} ({prep.payment.priceBase} base units)</dd>
                     <dt>Token contract</dt><dd className="addr">{prep.payment.token ?? "not configured"}</dd>
                     <dt>Paid to (via)</dt><dd className="addr">{prep.payment.redeemer ?? "not configured"}</dd>
                     <dt>Recipient</dt><dd className="addr">{prep.payment.treasury ?? "not configured"}</dd>
-                    <dt>Wallet asks</dt><dd>1 permit signature for exactly {prep.payment.price} BELL, then 1 transaction. No approval on {prep.config.market.traded.symbol} or any asset you hold.</dd>
+                    <dt>Wallet asks</dt><dd>1 permit signature for exactly {prep.payment.price} {prep.payment.tokenSymbol}, then 1 transaction. No approval on {prep.config.market.traded.symbol} or any asset you hold.</dd>
                   </dl>
                 </div>
                 <div className="ctas" style={{ justifyContent: "flex-start" }}>
-                  <button className="btn brass" onClick={createOrderAndPay} disabled={!!step || !prep.payment.configured}>Pay {prep.payment.price} BELL and start watch</button>
+                  <button className="btn brass" onClick={createOrderAndPay} disabled={!!step || !prep.payment.configured}>Pay {prep.payment.price} {prep.payment.tokenSymbol} and start watch</button>
                   <button className="btn" onClick={() => setPrep(null)} disabled={!!step}>Cancel</button>
                 </div>
                 {order && tx && <p className="dim" style={{ margin: 0, fontSize: 13 }}>Order {short(order.orderId, 6)}, transaction <a className="addr" href={exp ? `${exp}/tx/${tx}` : undefined} target="_blank" rel="noreferrer">{short(tx, 6)}</a>. <button className="linkish" onClick={() => claim(order, tx)}>Retry verification</button></p>}

@@ -268,19 +268,19 @@ export default async function Home() {
       {/* ---------------- watch ---------------- */}
       <section className="section" id="watch" aria-labelledby="watch-h">
         <div className="sec-head">
-          <h2 id="watch-h">Seven-day watch.<span className="l2">Paid in BELL, checked every few minutes.</span></h2>
+          <h2 id="watch-h">Seven-day watch.<span className="l2">Paid in {pc.tokenSymbol}, checked every few minutes.</span></h2>
           <p>Set a floor like &ldquo;alert me if this exits below 800 USDG.&rdquo; AFTERBELL re-quotes your route on schedule and sends the Hermes specialists in when the floor is crossed.</p>
         </div>
         <div className="grid-2" style={{ gridTemplateColumns: "1fr 1fr" }}>
           <div className="window" style={{ padding: 28 }}>
             <div className="muted" style={{ fontSize: 14 }}>Watch package</div>
-            <div style={{ display: "flex", alignItems: "baseline", gap: 8, margin: "8px 0 4px" }}><span className="num" style={{ fontSize: 44, letterSpacing: "-0.03em" }}>{pc.price}</span><span className="muted">BELL / 7 days</span></div>
+            <div style={{ display: "flex", alignItems: "baseline", gap: 8, margin: "8px 0 4px" }}><span className="num" style={{ fontSize: 44, letterSpacing: "-0.03em" }}>{pc.price}</span><span className="muted">{pc.tokenSymbol} / 7 days</span></div>
             <p className="dim" style={{ margin: "0 0 20px", fontSize: 14 }}>On {pc.networkName} (chain {pc.chainId})</p>
             <ul style={{ listStyle: "none", padding: 0, margin: "0 0 26px", display: "grid", gap: 10, fontSize: 14.5 }}>
               <li>✓ Deterministic exit quote every {Math.round(pc.cadenceSec / 60)} minutes</li>
               <li>✓ Hermes investigation when your floor is crossed</li>
               <li>✓ Alerts with block, route and quote age</li>
-              <li>✓ One permit signature and one transaction, BELL only</li>
+              <li>✓ One permit signature and one transaction, {pc.tokenSymbol} only</li>
             </ul>
             <Link className="pill solid" href="/app/watch">Start a watch</Link>
           </div>

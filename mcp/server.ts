@@ -9,6 +9,7 @@
  * No wallet signing, no job/watch management, no secrets are reachable from here.
  * NEVER write to stdout except via the MCP transport.
  */
+import "../scripts/load-env";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";

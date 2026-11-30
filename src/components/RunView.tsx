@@ -115,7 +115,7 @@ export function RunView({ id }: { id: string }) {
                 <span className={`tag ${expired ? "bad" : ""}`}>{expired ? `Quote expired ${ago((now - expiresAt!) / 1000)} ago` : expiresAt ? `Quote valid ${Math.max(0, Math.round((expiresAt - now) / 1000))}s` : ""}</span>
               </div>
             )}
-            <div className="note">{h?.exitRoute ?? (done ? "No supported route" : "Exit specialist working")}{h?.gasUsdWad ? `. Gas ≈ ${usdWad(h.gasUsdWad, 4)} itemized separately` : ""}</div>
+            <div className="note">{h?.exitRoute ?? (done ? "No supported route" : "Exit specialist working")}{h?.gasUsdWad ? `. Gas ≈ ${usdWad(h.gasUsdWad, 4)} itemized separately` : ""}{h?.requote ? `. Re-quoted at block ${h.requote.block.toLocaleString("en-US")} so it is current; the agents analysed block ${report?.pinned.block.toLocaleString("en-US") ?? "—"}${h.requote.pinnedNetExitUsdg ? ` (${usdg(h.requote.pinnedNetExitUsdg)} USDG there)` : ""}` : ""}</div>
           </div>
           <div className={`figure ${h?.usdMarkStale ? "stale" : ""}`}>
             <p className="label">USD mark</p>

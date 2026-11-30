@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<!-- Made with the Bang Motion skill (MIT, https://github.com/bangtutorial/bang-motion) -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AFTERBELL intro</title>
+<!--
+  STYLE BRIEF
+  Product + feel      : AFTERBELL — calm, precise, after-hours
+  Concept             : #8 "living number" (chosen) / #12 logo as stage / #9 single feature demo
+  Structure           : living number · 6 beats · horizon → paper value → six agent bars → real exit → bars become logo → wordmark
+  Palette (brand)     : base #000 (site --bg) · brass #d8b66e (logo curve) · white #f3f3f4 (logo bars)
+                        mint #7ee2b8 (site --up, "verified" only) · lilac #b9acff (site --down, the loss — never red)
+  Fonts               : Geist (brand font) + IBM Plex Mono (every number)
+  Emphasis            : none drawn — the number itself, brass on one word
+  Background          : after-hours horizon rim (rises + brightens on verify), living grain, breathing grid
+  Signature motion    : the brass bell curve drawing itself
+  Special moment      : the six agent bars slide together into the AFTERBELL mark
+  Data                : real six-agent Hermes run run_Agqyw-aVDaB-OA (Claude Opus 5.5), chain 4663, 10,000 RIPE / NVDA —
+                        paper $2,175.95, exit 1,949.75 USDG re-quoted at block 126,399,977, −10.40%, 23/23 checks.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=block" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<style>
+:root{
+  --bg:#000; --text:#f3f3f4; --muted:#a1a1a8; --dim:#66666e;
+  --brass:#d8b66e; --brass-lit:#f3d79a; --mint:#7ee2b8; --lilac:#b9acff;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:Geist,system-ui,sans-serif;color:var(--text)}
+#filters{position:fixed;width:0;height:0;opacity:0;pointer-events:none}
+#stage{position:fixed;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%);overflow:hidden;background:var(--bg)}
+#world{position:absolute;inset:0;will-change:transform;transform-origin:50% 50%}
+
+/* ---------- background: >= 2 layers, all oversized so camera moves never show an edge ---------- */
+.base{position:absolute;inset:-400px;background:
+   radial-gradient(50% 40% at 50% 62%,rgba(216,182,110,.10),rgba(0,0,0,0) 70%),
+   linear-gradient(180deg,#000 0%,#030303 55%,#090704 100%)}
+.grid{position:absolute;inset:-400px;opacity:0;
+   background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+   background-size:80px 80px;background-position:39px 39px;
+   -webkit-mask-image:radial-gradient(42% 46% at 50% 58%,#000 0%,transparent 80%);mask-image:radial-gradient(42% 46% at 50% 58%,#000 0%,transparent 80%)}
+.horizon{position:absolute;left:50%;top:0;width:0;height:0}
+.horizon .planet,.horizon .rim{position:absolute;left:-2400px;width:4800px;height:2600px;border-radius:50%}
+.horizon .planet{background:radial-gradient(closest-side,#000 96%,#0d0a05 100%)}
+.horizon .rim{background:radial-gradient(closest-side,rgba(216,182,110,0) 98.4%,rgba(216,182,110,.6) 99.3%,rgba(243,215,154,1) 99.75%,rgba(216,182,110,0) 100%);filter:blur(1.5px)}
+.horizon .glow{position:absolute;left:-1100px;top:-170px;width:2200px;height:300px;
+   background:radial-gradient(50% 50% at 50% 62%,rgba(216,182,110,.38),rgba(216,182,110,0) 72%);filter:blur(30px)}
+
+/* ---------- agent bars (become the logo) ---------- */
+.bar{position:absolute;border-radius:999px;transform-origin:50% 100%;
+   background:linear-gradient(180deg,#ffffff 0%,#e9e9ec 55%,#9a9aa1 100%);
+   box-shadow:0 0 30px rgba(255,255,255,.10)}
+.bar.on{box-shadow:0 0 44px rgba(243,215,154,.35),0 0 0 1px rgba(243,215,154,.5)}
+.blabel{position:absolute;width:360px;margin-left:-180px;text-align:center;opacity:0}
+.blabel b{display:block;font-weight:500;font-size:46px;letter-spacing:-.02em}
+.blabel span{display:block;margin-top:6px;font-size:34px;color:var(--muted);letter-spacing:-.01em}
+#curve{position:absolute;left:0;top:0;overflow:visible}
+
+/* ---------- type ---------- */
+.mono{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums}
+.t{position:absolute;left:50%;white-space:nowrap;opacity:0;transform:translateX(-50%)}
+#pos{top:250px;font-size:40px;color:var(--muted);letter-spacing:.02em}
+#numwrap{position:absolute;left:50%;top:330px;width:0;height:0}
+#num{position:absolute;left:0;top:0;transform:translate(-50%,0);font-size:210px;font-weight:500;letter-spacing:-.04em;white-space:nowrap;opacity:0;
+   text-shadow:0 6px 40px rgba(0,0,0,.6)}
+#num .cur{font-size:.62em;vertical-align:.42em;margin-right:.06em;color:var(--muted)}
+#num .usdg{font-size:.3em;margin-left:.3em;color:var(--brass);letter-spacing:.02em;opacity:0;display:inline-block}
+#sub{top:575px;font-size:52px;font-weight:500;letter-spacing:-.02em}
+#sub2{top:575px;font-size:52px;font-weight:500;letter-spacing:-.02em}
+#sub2 em{font-style:normal;color:var(--brass)}
+#res{top:575px;font-size:38px;letter-spacing:.01em}
+#res .loss{color:var(--lilac)}
+#res .ok{color:var(--mint)}
+#res i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--dim);vertical-align:middle;margin:0 22px}
+#word{top:648px;font-size:76px;font-weight:600;letter-spacing:.16em;padding-left:.16em}
+#tag{top:760px;font-size:44px;color:var(--muted);letter-spacing:-.01em}
+#handle{top:760px;font-size:42px;color:var(--brass);letter-spacing:.01em}
+.wd{display:inline-block;white-space:pre}
+
+/* ---------- screen layer (outside the camera) ---------- */
+.grain{position:absolute;inset:-60px;pointer-events:none;opacity:.12;mix-blend-mode:overlay;z-index:20;
+   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
+.vignette{position:absolute;inset:0;pointer-events:none;z-index:15;
+   background:radial-gradient(ellipse 80% 72% at 50% 50%,transparent 50%,rgba(0,0,0,.55) 88%,rgba(0,0,0,.85) 100%)}
+.frame{position:absolute;z-index:16;pointer-events:none;opacity:0}
+.frame .v{position:absolute;top:-2000px;bottom:-2000px;width:1px;background:rgba(255,255,255,.08)}
+.frame .h{position:absolute;left:-3000px;right:-3000px;height:1px;background:rgba(255,255,255,.08)}
+.xh{position:absolute;width:21px;height:21px;margin:-10px 0 0 -10px}
+.xh:before,.xh:after{content:"";position:absolute;background:rgba(255,255,255,.5)}
+.xh:before{left:10px;top:0;width:1px;height:21px}.xh:after{top:10px;left:0;height:1px;width:21px}
+
+#ui{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);display:none;align-items:center;gap:14px;padding:11px 18px;border-radius:16px;background:rgba(14,14,16,.92);border:1px solid rgba(255,255,255,.1);font-size:13px;color:#a1a1a8;z-index:50}
+#ui.on{display:flex}
+#ui button{background:#222226;color:#fff;border:none;padding:8px 16px;border-radius:9px;font:inherit;cursor:pointer}
+#scrub{width:340px;accent-color:var(--brass)}
+#clock{font-variant-numeric:tabular-nums;min-width:5.2ch;text-align:right}
+</style>
+</head>
+<body>
+<svg id="filters"><defs></defs></svg>
+
+<div id="stage">
+  <div id="world">
+    <div class="base"></div>
+    <div class="grid" id="grid"></div>
+    <div class="horizon" id="horizon"><div class="glow" id="hglow"></div><div class="planet"></div><div class="rim" id="rim"></div></div>
+
+    <div class="t mono" id="pos">10,000 RIPE · paired with NVDA</div>
+    <div id="numwrap"><div id="num" class="mono"><span class="cur">$</span><span id="digits">2,175.95</span><span class="usdg" id="usdg">USDG</span></div></div>
+    <div class="t" id="sub">on paper</div>
+    <div class="t" id="sub2">That's not your <em>exit</em></div>
+    <div class="t mono" id="res"><span class="loss">−10.40% vs paper</span><i></i><span class="ok">✓ 23/23 checks</span><i></i><span style="color:var(--muted)">block 126,399,977</span></div>
+
+    <div id="bars"></div>
+    <svg id="curve" width="1920" height="1080" viewBox="0 0 1920 1080">
+      <defs><linearGradient id="brassg" x1="0" x2="1"><stop offset="0" stop-color="#b8924a"/><stop offset=".5" stop-color="#f3d79a"/><stop offset="1" stop-color="#b8924a"/></linearGradient>
+      <filter id="cglow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+      <path id="cpath" fill="none" stroke="url(#brassg)" stroke-linecap="round" filter="url(#cglow)"/>
+    </svg>
+
+    <div class="t" id="word">AFTERBELL</div>
+    <div class="t" id="tag">Six agents. One verified exit.</div>
+    <div class="t mono" id="handle">@afterbellagents</div>
+  </div>
+
+  <div class="frame" id="frame" style="left:0;top:0">
+    <div class="v" style="left:150px"></div><div class="v" style="left:1770px"></div>
+    <div class="h" style="top:110px"></div>
+    <span class="xh" style="left:150px;top:110px"></span><span class="xh" style="left:1770px;top:110px"></span>
+  </div>
+  <div class="grain" id="grain"></div>
+  <div class="vignette"></div>
+</div>
+
+<div id="ui"><button id="btn-play">Pause</button><button id="btn-restart">Restart</button><input id="scrub" type="range" min="0" max="1000" value="0"><span id="clock">0.00s</span></div>
+<audio id="score" src="afterbell-score.wav" preload="auto"></audio>
+
+<script>
+/* ============ helpers ============ */
+const $=(s,r=document)=>r.querySelector(s);
+const defs=$('#filters defs'); let fc=0;
+function makeBlur(){const id='mb'+(fc++),NS='http://www.w3.org/2000/svg';
+  const f=document.createElementNS(NS,'filter');f.id=id;f.setAttribute('x','-70%');f.setAttribute('y','-70%');f.setAttribute('width','240%');f.setAttribute('height','240%');
+  const g=document.createElementNS(NS,'feGaussianBlur');g.setAttribute('stdDeviation','0 0');f.appendChild(g);defs.appendChild(f);return{url:`url(#${id})`,node:g};}
+function blurTween(tl,el,at,from,to,dur,{ease='power3.out',ax=1,ay=.08}={}){const b=makeBlur(),o={v:from};
+  tl.set(el,{filter:b.url},at);
+  tl.to(o,{v:to,duration:dur,ease,onUpdate(){b.node.setAttribute('stdDeviation',`${(o.v*ax).toFixed(2)} ${(o.v*ay).toFixed(2)}`);}},at);
+  tl.set(el,{filter:'none'},at+dur);}
+const VERT={ax:.08,ay:1};
+function splitWords(el){const html=el.innerHTML;el.innerHTML='';const tmp=document.createElement('div');tmp.innerHTML=html;const out=[];
+  tmp.childNodes.forEach(n=>{const text=n.textContent;const wrapTag=n.nodeType===1?n.tagName.toLowerCase():null;
+    text.split(/(\s+)/).forEach(w=>{if(!w)return;const s=document.createElement('span');s.className='wd';
+      if(wrapTag){const inner=document.createElement(wrapTag);inner.textContent=w;s.appendChild(inner);}else s.textContent=w;
+      el.appendChild(s);if(w.trim())out.push(s);});});return out;}
+
+/* ============ data (real run) ============ */
+const PAPER=2175.95, EXIT=1949.75;
+const fmt=v=>v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const LOGO=[[6,44,13],[15,32,25],[24,20,37],[34,20,37],[43,32,25],[52,44,13]];   // src/components/Mark.tsx
+const AGENTS=[['Pair','finds the pool'],['Stock','reads the stock'],['Flow','tracks what moved'],['Exit','simulates the sell'],['Replay','rebuilds the week'],['Verifier','checks every number']];
+
+/* geometry: agent row (wide) and logo (compact) share the same bar profile */
+const ROW={k:7.6,w:62,gap:250,bottom:790};
+const rowGeom=i=>{const h=LOGO[i][2]*ROW.k;return{left:960+(i-2.5)*ROW.gap-ROW.w/2,top:ROW.bottom-h,width:ROW.w,height:h};};
+const LS=7.4, LC={x:960,y:400};                       // logo scale + centre on stage
+const L=(u,v)=>({x:LC.x+(u-32)*LS,y:LC.y+(v-32)*LS});
+const logoGeom=i=>{const [u,v,h]=LOGO[i];const p=L(u,v);return{left:p.x,top:p.y,width:6*LS,height:h*LS};};
+
+const barsEl=$('#bars'); const bars=[],labels=[];
+LOGO.forEach((_,i)=>{const b=document.createElement('div');b.className='bar';barsEl.appendChild(b);bars.push(b);
+  const g=rowGeom(i);gsap.set(b,{left:g.left,top:ROW.bottom,width:g.width,height:0});
+  const lb=document.createElement('div');lb.className='blabel';lb.innerHTML=`<b>${AGENTS[i][0]}</b><span>${AGENTS[i][1]}</span>`;
+  gsap.set(lb,{left:g.left+g.width/2,top:ROW.bottom+30});barsEl.appendChild(lb);labels.push(lb);});
+/* the logo curve "M3 40 C16 38 20 8 32 8 S48 38 61 40" mapped to stage coords */
+{const P=(u,v)=>{const p=L(u,v);return`${p.x.toFixed(1)} ${p.y.toFixed(1)}`;};
+ const d=`M${P(3,40)} C${P(16,38)} ${P(20,8)} ${P(32,8)} S${P(48,38)} ${P(61,40)}`;
+ const cp=$('#cpath');cp.setAttribute('d',d);cp.setAttribute('stroke-width',(3.4*LS).toFixed(1));}
+const cpath=$('#cpath');const CLEN=cpath.getTotalLength();
+gsap.set(cpath,{strokeDasharray:CLEN,strokeDashoffset:CLEN,opacity:0});
+
+/* ============ timeline — the only clock ============ */
+const Q=new URLSearchParams(location.search);
+const DURATION=16.6;
+const tl=gsap.timeline({paused:true});
+const rig=$('#world');
+const S={horizonY:930,rimO:0,rimSX:.15,glowO:0,grid:0,grainSeed:0,cx:0,cy:0,zoom:1};
+
+/* horizon + camera are pure functions of S (written by tweens) */
+function applyWorld(t){
+  gsap.set('#horizon',{y:S.horizonY});
+  gsap.set('#rim',{opacity:S.rimO,scaleX:S.rimSX});
+  gsap.set('#hglow',{opacity:S.glowO,scaleX:.4+.6*S.rimSX});
+  $('#grid').style.opacity=(S.grid*(.75+.25*Math.sin(t*1.7))).toFixed(3);     // grid breathes
+  const breathe=1+.006*Math.sin(t*.9);
+  rig.style.transform=`translate(${S.cx.toFixed(2)}px,${S.cy.toFixed(2)}px) scale(${(S.zoom*breathe).toFixed(4)})`;
+  const f=Math.floor(t*12);                                                    // grain lives at 12fps, deterministic
+  const gx=((f*73)%60)-30, gy=((f*151)%60)-30;
+  $('#grain').style.transform=`translate(${gx}px,${gy}px)`;
+}
+
+/* ---- 0.0–1.3  horizon ignites, the position types in ---- */
+tl.set(S,{horizonY:930,rimO:0,rimSX:.15,glowO:0,grid:0,cx:0,cy:0,zoom:1.04},0);
+tl.to(S,{rimO:1,duration:.5,ease:'sine.out'},.1);
+tl.to(S,{rimSX:1,duration:1.4,ease:'expo.out'},.1);
+tl.to(S,{glowO:.75,duration:1.2,ease:'sine.out'},.25);
+tl.to(S,{horizonY:790,duration:3.9,ease:'sine.inOut'},.1);                    // the horizon rises to meet the agents
+tl.to(S,{grid:.55,duration:1.6,ease:'sine.inOut'},.4);
+tl.fromTo('#frame',{opacity:0},{opacity:1,duration:1,ease:'sine.out',immediateRender:false},.3);
+{const el=$('#pos'),full=el.textContent,o={i:0};
+ tl.set(el,{opacity:1},.45);
+ tl.fromTo(o,{i:0},{i:full.length,duration:.75,ease:'none',immediateRender:false,onUpdate(){el.textContent=full.slice(0,Math.round(o.i));}},.45);}
+
+/* ---- 1.3–3.2  the paper value rises out of the horizon ---- */
+tl.fromTo('#num',{opacity:0,y:260,scaleY:1.35},{opacity:1,y:0,scaleY:1,duration:1.05,ease:'power4.out',immediateRender:false},1.3);
+blurTween(tl,'#num',1.3,34,0,1.05,{ease:'power4.out',...VERT});
+tl.to(S,{zoom:1.11,cy:24,duration:2.6,ease:'sine.inOut'},1.3);               // camera eases onto the number
+{const w=splitWords($('#sub'));tl.set('#sub',{opacity:1},1.85);
+ tl.fromTo(w,{opacity:0,y:28},{opacity:1,y:0,duration:.6,ease:'power3.out',stagger:.08,immediateRender:false},1.85);
+ tl.to(w,{opacity:0,y:-18,duration:.3,ease:'power2.in',stagger:.03},3.05);}
+tl.to('#pos',{opacity:.0,y:-20,duration:.35,ease:'power2.in'},2.9);
+
+/* ---- 3.2–4.1  "That's not your exit" — the number dims ---- */
+{const w=splitWords($('#sub2'));tl.set('#sub2',{opacity:1},3.25);
+ tl.fromTo(w,{opacity:0,filter:'blur(12px)'},{opacity:1,filter:'blur(0px)',duration:.45,ease:'power2.out',stagger:.09,immediateRender:false},3.25);
+ tl.to(w,{opacity:0,x:-40,duration:.3,ease:'power2.in',stagger:.02},4.05);}
+tl.to('#num',{opacity:.38,duration:.5,ease:'sine.inOut'},3.3);
+
+/* ---- 4.1–10.1  six agents: a bar rises per role, camera tracks along the row ---- */
+const A0=4.25, STEP=.96;
+tl.to('#numwrap',{y:-215,scale:.46,duration:.8,ease:'power3.inOut'},4.0);
+tl.to(S,{zoom:1.12,cy:-20,duration:.8,ease:'power3.inOut'},4.0);
+tl.fromTo(S,{cx:250},{cx:-250,duration:STEP*5+.4,ease:'sine.inOut',immediateRender:false},A0);
+AGENTS.forEach((_,i)=>{const at=A0+i*STEP, g=rowGeom(i), b=bars[i], lb=labels[i];
+  tl.to(b,{top:g.top,height:g.height,duration:.62,ease:'back.out(1.5)'},at);
+  tl.set(b,{attr:{class:'bar on'}},at);
+  tl.set(b,{attr:{class:'bar'}},at+STEP);
+  tl.fromTo(lb,{opacity:0,y:30},{opacity:1,y:0,duration:.5,ease:'power3.out',immediateRender:false},at+.08);
+  blurTween(tl,lb,at+.08,22,0,.5,{...VERT});
+  tl.to(lb,{opacity:.3,duration:.35,ease:'sine.out'},at+STEP);
+  tl.to(lb.querySelector('span'),{opacity:0,duration:.25,ease:'sine.out'},at+STEP);
+});
+/* signature: a brass sweep travels the row on every beat (the curve, as a scanning line) */
+tl.to(S,{glowO:.95,duration:.3,yoyo:true,repeat:11,ease:'sine.inOut'},A0);
+
+/* ---- 10.1–12.3  the real exit lands ---- */
+const R0=A0+6*STEP+.1;                                       // ≈10.11
+tl.to(labels,{opacity:0,y:20,duration:.35,ease:'power2.in',stagger:.02},R0-.1);
+tl.to(S,{cx:0,cy:0,zoom:1.06,duration:.9,ease:'power3.inOut'},R0-.1);
+tl.to('#numwrap',{y:0,scale:1,duration:.9,ease:'power3.inOut'},R0-.1);
+tl.to('#num',{opacity:1,duration:.4},R0);
+{const o={v:PAPER},d=$('#digits');
+ tl.fromTo(o,{v:PAPER},{v:EXIT,duration:1.1,ease:'power3.inOut',immediateRender:false,onUpdate(){d.textContent=fmt(o.v);}},R0+.25);}
+tl.to('#num .cur',{opacity:0,fontSize:0,marginRight:0,duration:.3},R0+1.2);
+tl.fromTo('#usdg',{opacity:0,x:-20},{opacity:1,x:0,duration:.45,ease:'power3.out',immediateRender:false},R0+1.25);
+tl.to('#digits',{color:'#f3d79a',duration:.45},R0+1.25);
+tl.to(S,{glowO:1.6,rimO:1,duration:.6,ease:'sine.out'},R0+1.3);              // the horizon brightens on verify
+bars.forEach((b,i)=>{const h=LOGO[i][2]*ROW.k*.22;tl.to(b,{top:ROW.bottom-h,height:h,opacity:.5,duration:.6,ease:'power3.inOut'},R0+.05+i*.03);});
+tl.fromTo('#res',{opacity:0,y:24},{opacity:1,y:0,duration:.6,ease:'power3.out',immediateRender:false},R0+1.45);
+blurTween(tl,'#res',R0+1.45,20,0,.6,{...VERT});
+
+/* ---- 12.3–13.9  special moment: the six bars become the mark ---- */
+const M0=R0+2.25;                                            // ≈12.36
+tl.to(['#num','#res'],{opacity:0,y:-60,duration:.4,ease:'power2.in'},M0);
+blurTween(tl,'#num',M0,0,26,.45,{ease:'power2.in',...VERT});
+tl.to(bars,{opacity:1,duration:.3},M0);
+bars.forEach((b,i)=>{const g=logoGeom(i);
+  tl.to(b,{left:g.left,top:g.top,width:g.width,height:g.height,duration:.85,ease:'expo.inOut'},M0+.1+Math.abs(i-2.5)*.025);});
+tl.to(S,{zoom:1,cy:0,glowO:.9,duration:1.2,ease:'power3.inOut'},M0);
+tl.set(cpath,{opacity:1},M0+.75);
+tl.to(cpath,{strokeDashoffset:0,duration:.75,ease:'power2.inOut'},M0+.75);
+tl.to(S,{horizonY:930,duration:1.6,ease:'sine.inOut'},M0+.2);          // after the bell, the horizon settles
+tl.to('#frame',{opacity:.6,duration:.6},M0);
+
+/* ---- 13.9–15.5  wordmark, line, handle ---- */
+const W0=M0+1.45;                                            // ≈13.81
+tl.fromTo('#word',{opacity:0,letterSpacing:'.42em'},{opacity:1,letterSpacing:'.16em',duration:.9,ease:'expo.out',immediateRender:false},W0);
+blurTween(tl,'#word',W0,30,0,.9,{ease:'expo.out'});
+{const w=splitWords($('#tag'));tl.set('#tag',{opacity:1},W0+.3);
+ tl.fromTo(w,{opacity:0,y:22},{opacity:1,y:0,duration:.5,ease:'power3.out',stagger:.07,immediateRender:false},W0+.3);
+ tl.to(w,{opacity:0,duration:.25,stagger:.02},W0+1.05);}
+{const el=$('#handle'),full=el.textContent,o={i:0};tl.set(el,{opacity:1},W0+1.25);
+ tl.fromTo(o,{i:0},{i:full.length,duration:.45,ease:'none',immediateRender:false,onUpdate(){el.textContent=full.slice(0,Math.round(o.i));}},W0+1.25);}
+tl.to({},{duration:.01},DURATION);
+
+/* ============ glue ============ */
+const stage=$('#stage');
+const fit=()=>{const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${s})`;};
+addEventListener('resize',fit);fit();
+const clock=$('#clock'),scrub=$('#scrub'),btn=$('#btn-play'),audio=$('#score');let scrubbing=false;
+(function frame(){const t=tl.time();applyWorld(t);clock.textContent=t.toFixed(2)+'s';if(!scrubbing)scrub.value=String(t/DURATION*1000);requestAnimationFrame(frame);})();
+const syncAudio=()=>{try{audio.currentTime=tl.time();}catch(e){}};
+const play=()=>{if(tl.progress()>=1)tl.progress(0);tl.play();syncAudio();audio.play().catch(()=>{});btn.textContent='Pause';};
+const pause=()=>{tl.pause();audio.pause();btn.textContent='Play';};
+const toggle=()=>(tl.paused()||tl.progress()>=1)?play():pause();
+btn.onclick=toggle;$('#btn-restart').onclick=()=>{tl.pause(0);play();};
+scrub.addEventListener('pointerdown',()=>{scrubbing=true;pause();});addEventListener('pointerup',()=>scrubbing=false);
+scrub.addEventListener('input',()=>{tl.time(scrub.value/1000*DURATION);syncAudio();});
+addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();toggle();}if(/^[rR]$/.test(e.key)){tl.pause(0);play();}if(/^[hH]$/.test(e.key))$('#ui').classList.toggle('on');});
+if(Q.has('debug'))$('#ui').classList.add('on');
+tl.eventCallback('onComplete',()=>{tl.play(0);syncAudio();audio.play().catch(()=>{});});   // loop with the score
+
+const seek=t=>{tl.pause();tl.time(t,false);applyWorld(t);};
+window.OPENER={tl,DURATION,seek,W:1920,H:1080,ready:false};
+document.fonts.ready.then(()=>{window.OPENER.ready=true;if(Q.has('clean'))return;
+  /* sound first: if the browser blocks autoplay with sound, hold frame 0 and start on the first gesture */
+  audio.play().then(()=>{tl.play(0);}).catch(()=>{tl.pause(0);const go=()=>{removeEventListener('pointerdown',go);removeEventListener('keydown',go);tl.play(0);syncAudio();audio.play().catch(()=>{});};
+    addEventListener('pointerdown',go);addEventListener('keydown',go);});});
+</script>
+</body>
+</html>

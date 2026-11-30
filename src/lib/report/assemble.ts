@@ -36,6 +36,8 @@ export interface Report {
     netAfterGasUsdg: string | null;
     gasUsdWad: string | null;
     exitVsMarkPpm: string | null;
+    /** Set when the headline exit was re-quoted at a newer block than the pinned analysis. */
+    requote?: { block: number; pinnedNetExitUsdg: string | null; driftPpm: string | null } | null;
   };
   stock: StockData | null;
   flow: FlowData | null;
@@ -61,7 +63,9 @@ export function assembleReport(runId: string, mode: Report["mode"], pinned: { bl
     usdMark = (stockUnitsWad * BigInt(stock.referenceUsdWad)) / WAD;
   }
   const market = stock?.feeds.find((f) => f.kind === "market-hours");
-  const exitWad = exit?.netUsdg && pair ? BigInt(exit.netUsdg) * 10n ** BigInt(18 - pair.quote.decimals) : null;
+  const rq = verification?.requote?.netUsdg ? verification.requote : null;
+  const headNet = rq ? rq.netUsdg : exit?.netUsdg ?? null;
+  const exitWad = headNet && pair ? BigInt(headNet) * 10n ** BigInt(18 - pair.quote.decimals) : null;
   const claims = (Object.values(r).filter(Boolean) as SpecialistResult<unknown>[]).flatMap((x) => x.claims);
   return {
     schema: "afterbell.report.v1", runId, mode, generatedAt: new Date().toISOString(),
@@ -69,11 +73,12 @@ export function assembleReport(runId: string, mode: Report["mode"], pinned: { bl
     pinned, status: r.pair?.status === "ok" ? (verification?.inconsistencies.length ? "partial" : "ok") : "unsupported", reason: r.pair?.status === "ok" ? undefined : r.pair?.reason,
     market: pair,
     headline: {
-      netExitUsdg: exit?.netUsdg ?? null, exitStatus: exit?.status ?? "unavailable", exitRoute: exit?.best?.label ?? null,
-      quotedAt: exit?.quotedAt ?? null, expiresAt: exit?.expiresAt ?? null,
+      netExitUsdg: headNet, exitStatus: rq ? rq.status : exit?.status ?? "unavailable", exitRoute: rq ? rq.route : exit?.best?.label ?? null,
+      quotedAt: rq ? rq.quotedAt : exit?.quotedAt ?? null, expiresAt: rq ? rq.expiresAt : exit?.expiresAt ?? null,
       pairPriceWad: pair?.pairPriceWad ?? null, usdMarkWad: usdMark?.toString() ?? null, usdMarkStale: market ? !market.fresh : true,
-      referenceFeed: stock?.referenceFeed ?? null, netAfterGasUsdg: exit?.netAfterGasUsdg ?? null, gasUsdWad: exit?.gas?.costUsdWad ?? null,
+      referenceFeed: stock?.referenceFeed ?? null, netAfterGasUsdg: rq ? rq.netAfterGasUsdg : exit?.netAfterGasUsdg ?? null, gasUsdWad: rq ? rq.gasUsdWad : exit?.gas?.costUsdWad ?? null,
       exitVsMarkPpm: usdMark && exitWad !== null ? returnPpm(usdMark, exitWad)?.toString() ?? null : null,
+      requote: rq ? { block: rq.block, pinnedNetExitUsdg: rq.pinnedNetUsdg, driftPpm: rq.driftPpm } : null,
     },
     stock, flow, exit, replay, verification, claims,
     specialists: (Object.entries(r) as [Specialist, SpecialistResult<unknown>][]).map(([s, x]) => ({ specialist: s, status: x.status, reason: x.reason })),
@@ -94,7 +99,7 @@ export function deterministicBrief(rep: Report): Brief {
   const m = rep.market, h = rep.headline;
   const sizeTxt = `${formatUnitsFixed(BigInt(m.sizeBase), m.traded.decimals, 2)} ${m.traded.symbol}`;
   const exitS: BriefSentence[] = [];
-  if (h.netExitUsdg) exitS.push({ text: `Selling ${sizeTxt} now returns about ${formatUnitsFixed(BigInt(h.netExitUsdg), m.quote.decimals, 2)} USDG via ${h.exitRoute} (${h.exitStatus}).`, kind: "fact", claimIds: cite("exit") });
+  if (h.netExitUsdg) exitS.push({ text: `Selling ${sizeTxt} now returns about ${formatUnitsFixed(BigInt(h.netExitUsdg), m.quote.decimals, 2)} USDG via ${h.exitRoute} (${h.exitStatus}${h.requote ? `, re-quoted at block ${h.requote.block}` : ""}).`, kind: "fact", claimIds: h.requote ? cite("verifier", 1) : cite("exit") });
   else exitS.push({ text: "No supported route returned a USDG estimate at the pinned block.", kind: "fact", claimIds: [] });
   if (h.usdMarkWad) exitS.push({ text: `The position marks at $${formatUnitsFixed(BigInt(h.usdMarkWad), 18, 2)} using ${h.referenceFeed}${h.usdMarkStale ? ", which is stale because the stock session is closed" : ""}.`, kind: "fact", claimIds: cite("stock") });
   if (h.exitVsMarkPpm) exitS.push({ text: `The executable exit sits ${pct(h.exitVsMarkPpm)} versus the USD mark — the gap is fees, price impact and the mark's age.`, kind: "interpretation", claimIds: [] });

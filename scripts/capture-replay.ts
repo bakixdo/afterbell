@@ -6,6 +6,7 @@
  *
  *   npm run replay:capture -- --pair 0x9b85... --days 7 --size 10000
  */
+import "./load-env";
 import { writeFileSync, mkdirSync } from "node:fs";
 import { getAddress } from "viem";
 import { captureReplay } from "@/lib/replay/capture";

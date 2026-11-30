@@ -25,7 +25,7 @@ export default async function Methodology() {
               {row("RHJ Stock Token API", s.rhj.ok, s.rhj.ok ? "api.robinhood.com/rhj live; bundled snapshot as fallback" : "unreachable; bundled snapshot in use")}
               {row("Hermes Agent", h.available, h.available ? `${h.version}; MCP server registered in ${h.home}` : h.reasons.join(" "))}
               {row("Watch worker", s.worker.alive, s.worker.alive ? `heartbeat ${s.worker.lastBeatSecAgo}s ago, pid ${s.worker.pid}` : "No heartbeat. Start it with npm run worker.")}
-              {row(`Watch payments (${s.payment.networkName}, ${s.payment.chainId})`, s.payment.configured, s.payment.configured ? <>token {short(s.payment.token!, 4)}, redeemer {short(s.payment.redeemer!, 4)}, price {s.payment.price} BELL, {s.payment.confirmations} confirmations{s.payment.networkKey === "local" ? ". Local dev chain, not Robinhood testnet." : ""}</> : `missing ${s.payment.missing.join(", ")}`)}
+              {row(`Watch payments (${s.payment.networkName}, ${s.payment.chainId})`, s.payment.configured, s.payment.configured ? <>token {short(s.payment.token!, 4)}, redeemer {short(s.payment.redeemer!, 4)}, price {s.payment.price} {s.payment.tokenSymbol}, {s.payment.confirmations} confirmations{s.payment.networkKey === "local" ? ". Local dev chain, not Robinhood testnet." : ""}</> : `missing ${s.payment.missing.join(", ")}`)}
               {row("In-app alert inbox", true, "Always on")}
               {row("Webhook delivery", s.delivery.webhook.configured, s.delivery.webhook.note)}
               {row("Email delivery", false, s.delivery.email.note)}
@@ -60,7 +60,7 @@ npm run replay:verify -- data/replays/<id>.json --size 10000
 npm run replay:capture -- --pair <v2-pool> --days 7`}</pre>
         <p>See <Link href="/replay">the recorded replay</Link> for its capture checks and sources.</p>
         <h2>Who controls the token</h2>
-        <p>The testnet BELL token and the WatchRedeemer are owned by the deployer key that ran <code>scripts/deploy-testnet.ts</code>{s.payment.deployedBy ? <> (<code>{short(s.payment.deployedBy, 4)}</code>)</> : null}. That key controls issuance, the faucet, package pricing and the treasury that receives payments. Its addresses are listed in the integration status above.</p>
+        <p>{s.payment.faucet ? <>The test BELL token and the WatchRedeemer are</> : <>Payments are in {s.payment.tokenSymbol}; AFTERBELL does not issue or control that token. The WatchRedeemer is</>} owned by the deployer key that ran <code>{s.payment.networkKey === "robinhood-mainnet" ? "scripts/deploy-mainnet.ts" : "scripts/deploy-testnet.ts"}</code>{s.payment.deployedBy ? <> (<code>{short(s.payment.deployedBy, 4)}</code>)</> : null}. That key controls {s.payment.faucet ? "issuance, the faucet, " : ""}package pricing and the treasury that receives payments. Its addresses are listed in the integration status above.</p>
       </div>
     </div>
   );

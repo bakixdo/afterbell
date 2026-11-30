@@ -1,0 +1,22 @@
+{
+  "network": "robinhood-mainnet",
+  "chainId": 4663,
+  "token": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+  "tokenSymbol": "USDG",
+  "tokenDecimals": 6,
+  "permitName": "Global Dollar",
+  "permitVersion": "1",
+  "faucet": false,
+  "redeemer": "0x99b1922119b3a129f5237bfa10f446de7e5d992f",
+  "treasury": "0xe6f85037966FFdD75CA31fC8c3Be12935fCBD903",
+  "owner": "0xe6f85037966FFdD75CA31fC8c3Be12935fCBD903",
+  "deployer": "0xe6f85037966FFdD75CA31fC8c3Be12935fCBD903",
+  "packageId": "1",
+  "price": "1",
+  "txs": {
+    "redeemer": "0x24286afa04f81d811b9a873f89baa844dfe66ea724ee6730c00b4e5412f95393",
+    "setPackagePrice": "0xa05b24cc95af9509221f3cc423d41a1b7aac8f591b6c90ae5745f408dec7e73e"
+  },
+  "deployedAt": "2026-11-30T08:44:14.346Z",
+  "explorer": "https://robinhoodchain.blockscout.com"
+}

@@ -3,6 +3,7 @@
  * reconstruction reproduces logged on-chain swaps.
  *   npm run replay:verify -- data/replays/ripe-nvda-2026-11-15.json --size 10000
  */
+import "./load-env";
 import { readFileSync } from "node:fs";
 import { deriveReplay, verifyV3Reconstruction } from "@/lib/replay/engine";
 import { formatPpmAsPercent, formatUnitsFixed, parseUnitsStrict } from "@/lib/math/units";

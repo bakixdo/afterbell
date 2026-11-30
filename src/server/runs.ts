@@ -6,7 +6,9 @@ import { createHash, randomBytes } from "node:crypto";
 import { db, newId, nowIso } from "./db";
 import { ANALYSIS_NETWORK } from "@/lib/config/networks";
 import { SPECIALISTS, SPECIALIST_META, type Claim, type RunInput, type Specialist, type SpecialistResult } from "@/lib/agents/types";
-import { runPair, runStock, runFlow, runExit, runReplay, runVerifier, type VerifierInput } from "@/lib/agents/specialists";
+import { runPair, runStock, runFlow, runExit, runReplay, runVerifier, QUOTE_TTL_SEC, type VerifierInput } from "@/lib/agents/specialists";
+import { latestBlockNumber } from "@/lib/chain/rpc";
+import type { ExitData } from "@/lib/agents/types";
 import type { PairData } from "@/lib/agents/types";
 import { jsonSafe } from "@/lib/math/units";
 import { redact, redactDeep } from "@/lib/redact";
@@ -149,7 +151,17 @@ export async function executeSpecialistTool(runId: string, taskId: string, meta:
         result = pair ? await runReplay(pair, block) : skipped();
         break;
       case "verifier": {
+        // Specialists (Hermes runs take minutes) analyse the pinned block. If that block's quote has
+        // outlived its TTL, re-run the same deterministic route search at a fresh block so the
+        // published exit is still current; the verifier checks it and discloses any drift.
+        const exitUp = up.exit as SpecialistResult<ExitData> | undefined;
+        let requote: SpecialistResult<ExitData> | null = null;
+        if (pair && exitUp?.status === "ok" && exitUp.data && Math.floor(Date.now() / 1000) - exitUp.data.blockTimestamp > QUOTE_TTL_SEC - 15) {
+          const fresh = BigInt((await latestBlockNumber()) - 2);
+          if (fresh > BigInt(run.pinned_block!)) requote = await runExit(pair, fresh);
+        }
         const vi: VerifierInput = {
+          requote,
           block: run.pinned_block!, blockTimestamp: run.pinned_timestamp!, reportTime: Math.floor(Date.now() / 1000),
           pair: pairRes ?? { status: "unsupported", data: null, claims: [], evidence: [] },
           stock: (up.stock as VerifierInput["stock"]) ?? null, flow: (up.flow as VerifierInput["flow"]) ?? null,

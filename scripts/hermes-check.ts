@@ -4,6 +4,7 @@
  *   npm run hermes:check -- --init       # create the isolated Hermes profile ($HERMES_HOME)
  *   npm run hermes:check -- --smoke      # start the AFTERBELL MCP server over stdio and call its tools
  */
+import "./load-env";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";

@@ -77,7 +77,7 @@ export default async function Dashboard() {
       )}
 
       <section className="panel panel-b" style={{ display: "flex", gap: 16, alignItems: "center", justifyContent: "space-between", flexWrap: "wrap" }}>
-        <div><div style={{ fontWeight: 500 }}>Seven-day watch · {pc.price} BELL</div><div className="muted" style={{ fontSize: 14 }}>Get alerted when your exit falls below a floor. Checked every {Math.round(pc.cadenceSec / 60)} minutes on {pc.networkName}.</div></div>
+        <div><div style={{ fontWeight: 500 }}>Seven-day watch · {pc.price} {pc.tokenSymbol}</div><div className="muted" style={{ fontSize: 14 }}>Get alerted when your exit falls below a floor. Checked every {Math.round(pc.cadenceSec / 60)} minutes on {pc.networkName}.</div></div>
         <Link className="pill solid sm" href="/app/watch">Set up a watch</Link>
       </section>
     </div>

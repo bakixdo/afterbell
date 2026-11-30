@@ -3,6 +3,7 @@
  * token with a registered Robinhood Stock Token. Output: data/markets/v2-stock-pairs.json
  *   npm run markets:index
  */
+import "./load-env";
 import { writeFileSync, mkdirSync } from "node:fs";
 import { getAddress } from "viem";
 import { getLogsChunked, latestBlockNumber } from "@/lib/chain/rpc";

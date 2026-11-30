@@ -24,7 +24,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "e2e": "playwright test",
-    "markets:index": "tsx scripts/index-markets.ts"
+    "markets:index": "tsx scripts/index-markets.ts",
+    "contracts:deploy:mainnet": "tsx scripts/deploy-mainnet.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.2",

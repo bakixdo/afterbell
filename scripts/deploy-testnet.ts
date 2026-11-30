@@ -10,6 +10,7 @@
  *   - redeemer owner (pricing, treasury)  = deployer
  *   - treasury (payment recipient)        = TREASURY_ADDRESS or deployer
  */
+import "./load-env";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { createPublicClient, createWalletClient, http, parseEther, getAddress, type Hex, type Abi } from "viem";
 import { privateKeyToAccount } from "viem/accounts";

@@ -9,6 +9,7 @@ const plex = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variabl
 export const metadata: Metadata = {
   title: "AFTERBELL — six agents, one verified exit",
   description: "Six Hermes agents track the stock, the pool, and the USDG you could actually exit for on Robinhood Chain.",
+  twitter: { card: "summary_large_image", site: "@afterbellagents", creator: "@afterbellagents" },
 };
 export const viewport: Viewport = { themeColor: "#000000", width: "device-width", initialScale: 1 };
 

@@ -4,6 +4,7 @@
  *   BASE_URL=http://localhost:3107 PAYER_KEY=0x.. OTHER_KEY=0x.. npx tsx scripts/e2e-watch.ts
  * On the local chain, Hardhat's public test keys #1/#2 are used by default.
  */
+import "./load-env";
 import { createPublicClient, createWalletClient, http, parseAbi, parseSignature, encodeFunctionData, keccak256, type Hex, type Address } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
 import { createSiweMessage } from "viem/siwe";

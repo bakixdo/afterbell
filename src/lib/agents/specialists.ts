@@ -265,7 +265,8 @@ export async function runExit(pair: PairData, block: bigint): Promise<Specialist
     legs: q.route.legs.map((l, i) => ({ venue: l.venue, pool: l.pool, tokenIn: l.tokenIn, tokenOut: l.tokenOut, feePips: l.feePips, amountIn: (q.legs[i]?.amountIn ?? 0n).toString(), amountOut: (q.legs[i]?.amountOut ?? 0n).toString(), feeIn: (q.legs[i]?.feeIn ?? 0n).toString() })),
   }));
   const okQuotes = quotes.filter((q) => q.ok && q.amountOut > 0n).sort((a, b) => (b.amountOut > a.amountOut ? 1 : b.amountOut < a.amountOut ? -1 : 0));
-  const blockTs = pair.blockTimestamp;
+  // A re-quote runs at a newer block than the pair was resolved at; use that block's own timestamp.
+  const blockTs = BigInt(pair.block) === block ? pair.blockTimestamp : await blockTimestamp(Number(block));
   const quotedAt = new Date(blockTs * 1000).toISOString();
   const expiresAt = new Date((blockTs + QUOTE_TTL_SEC) * 1000).toISOString();
   const assumptions = [
@@ -411,6 +412,8 @@ export interface VerifierInput {
   flow: SpecialistResult<FlowData> | null;
   exit: SpecialistResult<ExitData> | null;
   replay: SpecialistResult<ReplayData> | null;
+  /** Same route search re-run at a newer block (deterministic code), when the pinned quote is past its TTL. */
+  requote?: SpecialistResult<ExitData> | null;
 }
 
 export function runVerifier(i: VerifierInput): SpecialistResult<VerifierData> {
@@ -451,7 +454,23 @@ export function runVerifier(i: VerifierInput): SpecialistResult<VerifierData> {
       if (!f.fresh) gaps.push({ check: `${f.name} freshness`, detail: `Last update ${Math.round(f.ageSec / 3600)}h before the analysis block; USD mark uses a stale value.` });
     }
   }
-  if (i.exit?.data) {
+  let requote: VerifierData["requote"];
+  const rq = i.requote?.data;
+  if (rq && i.exit?.data) {
+    // Specialists analysed the pinned block; the headline quote is refreshed so it is still valid when published.
+    const age = i.reportTime - rq.blockTimestamp;
+    add("time.quote", `Headline quote within ${rq.ttlSec}s TTL when the report was assembled (re-quoted at block ${rq.block})`, age <= rq.ttlSec, `quote age ${age}s; pinned-block quote was ${i.reportTime - i.exit.data.blockTimestamp}s old`, true);
+    if (rq.best) add("sim.requote", "Re-quoted route output reproduced by fixed-block simulation", rq.status === "simulation-verified", rq.simulation?.reason ?? rq.status, rq.status !== "simulation-verified");
+    const a = i.exit.data.netUsdg ? BigInt(i.exit.data.netUsdg) : null, b = rq.netUsdg ? BigInt(rq.netUsdg) : null;
+    const driftPpm = a && b && a > 0n ? ((b - a) * 1_000_000n) / a : null;
+    if (driftPpm !== null && (driftPpm > 20_000n || driftPpm < -20_000n))
+      gaps.push({ check: "Quote drift", detail: `Exit moved ${formatPpmAsPercent(driftPpm)} between the pinned block ${i.block} and the re-quote at block ${rq.block}.` });
+    requote = {
+      block: rq.block, blockTimestamp: rq.blockTimestamp, quotedAt: rq.quotedAt, expiresAt: rq.expiresAt, ttlSec: rq.ttlSec, status: rq.status,
+      route: rq.best?.label ?? null, netUsdg: rq.netUsdg, netAfterGasUsdg: rq.netAfterGasUsdg, gasUsdWad: rq.gas?.costUsdWad ?? null,
+      pinnedNetUsdg: i.exit.data.netUsdg, driftPpm: driftPpm?.toString() ?? null, evidenceIds: (i.requote?.evidence ?? []).map((e) => e.id),
+    };
+  } else if (i.exit?.data) {
     const age = i.reportTime - i.exit.data.blockTimestamp;
     add("time.quote", `Quote within ${i.exit.data.ttlSec}s TTL when the report was assembled`, age <= i.exit.data.ttlSec, `quote age ${age}s`, true);
   }
@@ -490,9 +509,12 @@ export function runVerifier(i: VerifierInput): SpecialistResult<VerifierData> {
   const verifyEv = makeEvidence({ kind: "computation", chainId: CHAIN, block: i.block, source: "afterbell verifier", summary: `${checks.filter((c) => c.ok).length}/${checks.length} checks passed; ${inconsistencies.length} inconsistencies; ${gaps.length} gaps`, data: { passed: checks.filter((c) => c.ok).length, total: checks.length } });
   return {
     status: inconsistencies.length ? "partial" : "ok",
-    data: { accepted, inconsistencies, gaps, checks },
-    claims: [claim("verifier", "fact", `Verifier: ${checks.filter((c) => c.ok).length} of ${checks.length} checks passed, ${inconsistencies.length} inconsistencies, ${gaps.length} disclosed gaps.`, [verifyEv])],
-    evidence: [verifyEv],
+    data: { accepted, inconsistencies, gaps, checks, ...(requote ? { requote } : {}) },
+    claims: [
+      claim("verifier", "fact", `Verifier: ${checks.filter((c) => c.ok).length} of ${checks.length} checks passed, ${inconsistencies.length} inconsistencies, ${gaps.length} disclosed gaps.`, [verifyEv]),
+      ...(i.requote && requote?.netUsdg ? [claim("verifier", "fact", `Exit re-quoted at block ${requote.block} just before publishing: ${formatUnitsFixed(BigInt(requote.netUsdg), 6, 2)} USDG (${requote.status}).`, i.requote.evidence)] : []),
+    ],
+    evidence: [verifyEv, ...(i.requote?.evidence ?? [])],
   };
 }
 

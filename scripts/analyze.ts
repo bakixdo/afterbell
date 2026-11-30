@@ -1,4 +1,5 @@
 /** CLI: run a full analysis and print the report headline.  npm run analyze -- <address> <size> [--public] */
+import "./load-env";
 import { createRun, getRun, getTasks } from "@/server/runs";
 import { executeRun, sixHermesExecutions } from "@/server/orchestrator";
 import { hermesStatus } from "@/server/hermes";
