@@ -93,7 +93,7 @@ export async function getPublicState(): Promise<PublicState | null> {
   if (!isSiteMode()) return computePublicState();
   if (cache && Date.now() - cache.at < FRESH_MS) return cache.v;
   try {
-    const r = await fetch(`${ENGINE}/api/public/state`, { cache: "no-store", signal: AbortSignal.timeout(4000), headers: { accept: "application/json" } });
+    const r = await fetch(`${ENGINE}/api/public/state`, { cache: "no-store", signal: AbortSignal.timeout(8000), headers: { accept: "application/json" } });
     if (!r.ok) throw new Error(`engine ${r.status}`);
     const v = (await r.json()) as PublicState;
     if (v?.v !== 1) throw new Error("bad engine payload");

@@ -1,0 +1,51 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>AFTERBELL thread 1</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=block" rel="stylesheet">
+<style>
+  html,body{margin:0;background:#000}
+  .c{position:relative;width:1600px;height:900px;overflow:hidden;background:#000;font-family:Geist,system-ui,sans-serif;color:#f3f3f4}
+  .base{position:absolute;inset:0;background:radial-gradient(55% 60% at 70% 105%,rgba(216,182,110,.16),rgba(0,0,0,0) 65%),linear-gradient(180deg,#000,#060505 70%,#0b0905)}
+  .grid{position:absolute;inset:0;opacity:.5;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:64px 64px;
+    -webkit-mask-image:radial-gradient(55% 70% at 72% 55%,#000,transparent 78%);mask-image:radial-gradient(55% 70% at 72% 55%,#000,transparent 78%)}
+  .planet,.rim{position:absolute;left:50%;top:770px;width:3400px;height:1800px;margin-left:-1700px;border-radius:50%}
+  .planet{background:radial-gradient(closest-side,#000 96%,#0c0a06 100%)}
+  .rim{background:radial-gradient(closest-side,rgba(216,182,110,0) 98.2%,rgba(216,182,110,.55) 99.2%,rgba(243,215,154,1) 99.7%,rgba(216,182,110,0) 100%);filter:blur(1.5px)}
+  .glow{position:absolute;left:50%;top:650px;width:1900px;height:260px;margin-left:-950px;background:radial-gradient(50% 50% at 50% 70%,rgba(216,182,110,.34),transparent 70%);filter:blur(28px)}
+  .grain{position:absolute;inset:0;opacity:.12;mix-blend-mode:overlay}
+  .frame{position:absolute;top:0;bottom:0;width:1px;background:rgba(255,255,255,.08)} .hl{position:absolute;left:0;right:0;height:1px;background:rgba(255,255,255,.08)}
+  .xh{position:absolute;width:17px;height:17px;margin:-8px 0 0 -8px}.xh:before,.xh:after{content:"";position:absolute;background:rgba(255,255,255,.5)}.xh:before{left:8px;top:0;width:1px;height:17px}.xh:after{top:8px;left:0;height:1px;width:17px}
+  .brand{position:absolute;left:120px;top:56px;display:flex;align-items:center;gap:12px;font-weight:600;letter-spacing:.14em;font-size:20px}
+  h1{position:absolute;left:120px;top:210px;margin:0;font-weight:500;font-size:74px;line-height:1.04;letter-spacing:-.04em;width:700px}
+  h1 span{display:block;color:#d8b66e}
+  .sub{position:absolute;left:120px;top:560px;width:620px;margin:0;font-size:30px;line-height:1.4;color:#a1a1a8;letter-spacing:-.01em}
+  /* the gap, drawn: two bars on the horizon */
+  .chart{position:absolute;left:860px;top:120px;width:560px;height:560px}
+  .bar{position:absolute;bottom:0;width:150px;border-radius:999px}
+  .paper{left:40px;height:500px;background:linear-gradient(180deg,rgba(243,243,244,.22),rgba(243,243,244,.06));border:1.5px dashed rgba(243,243,244,.45)}
+  .real{left:280px;height:330px;background:linear-gradient(180deg,#f3d79a,#b8924a);box-shadow:0 0 60px rgba(216,182,110,.35)}
+  .lbl{position:absolute;bottom:-50px;width:150px;text-align:center;font-size:22px;color:#a1a1a8}
+  .lbl.r{color:#f3d79a}
+  .gapline{position:absolute;left:300px;width:210px;border-top:1.5px dashed rgba(185,172,255,.7)}
+  .bracket{position:absolute;left:450px;top:60px;height:170px;width:22px;border:2px solid #b9acff;border-left:0;border-radius:0 10px 10px 0}
+  .gaptxt{position:absolute;left:484px;top:110px;width:150px;font-size:24px;line-height:1.25;color:#b9acff}
+</style></head><body>
+<div class="c" id="cap">
+  <div class="base"></div><div class="grid"></div><div class="glow"></div><div class="planet"></div><div class="rim"></div>
+  <svg class="grain" width="1600" height="900"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+  <div class="frame" style="left:80px"></div><div class="frame" style="left:1520px"></div><div class="hl" style="top:130px"></div>
+  <span class="xh" style="left:80px;top:130px"></span><span class="xh" style="left:1520px;top:130px"></span>
+  <div class="brand"><svg viewBox="0 0 64 64" width="30" height="30"><g fill="#f3f3f4"><rect x="6" y="44" width="6" height="13" rx="3"/><rect x="15" y="32" width="6" height="25" rx="3"/><rect x="24" y="20" width="6" height="37" rx="3"/><rect x="34" y="20" width="6" height="37" rx="3"/><rect x="43" y="32" width="6" height="25" rx="3"/><rect x="52" y="44" width="6" height="13" rx="3"/></g><path d="M3 40 C16 38 20 8 32 8 S48 38 61 40" fill="none" stroke="#d8b66e" stroke-width="3.4" stroke-linecap="round"/></svg>AFTERBELL</div>
+
+  <h1>Your wallet shows a number.<span>The market pays another.</span></h1>
+  <p class="sub">Fees, price impact and stale marks sit between the two. Nobody shows you the gap. Until now.</p>
+
+  <div class="chart">
+    <div class="bar paper"></div><div class="lbl" style="left:40px">On paper</div>
+    <div class="bar real"></div><div class="lbl r" style="left:280px">Real exit</div>
+    <div class="gapline" style="top:60px;left:190px;width:260px"></div>
+    <div class="gapline" style="top:230px;left:430px;width:20px"></div>
+    <div class="bracket"></div>
+    <div class="gaptxt">the gap nobody shows you</div>
+  </div>
+</div>
+</body></html>
