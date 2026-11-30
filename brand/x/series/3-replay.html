@@ -1,0 +1,36 @@
+<!doctype html><html><head><meta charset="utf-8"><title>AFTERBELL replay</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=block" rel="stylesheet">
+<link rel="stylesheet" href="series.css">
+<style>
+ .tl{position:absolute;left:80px;right:80px;top:290px;height:190px}
+ .axis{position:absolute;left:0;right:0;top:120px;height:2px;background:linear-gradient(90deg,rgba(216,182,110,.2),#d8b66e,rgba(216,182,110,.2))}
+ .day{position:absolute;top:140px;font-family:"IBM Plex Mono",monospace;font-size:15px;color:#66666e;transform:translateX(-50%)}
+ .tick{position:absolute;width:2px;border-radius:2px;bottom:70px}
+ .steps{position:absolute;left:80px;right:80px;top:520px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+ .st{padding:22px}
+ .st .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#d8b66e;letter-spacing:.1em}
+ .st b{display:block;margin-top:8px;font-size:21px;font-weight:500}
+ .st span{display:block;margin-top:6px;font-size:15.5px;color:#a1a1a8;line-height:1.35}
+</style></head><body>
+<div class="c" id="cap"><div class="grid"></div>
+ <div class="top"><div class="brand"><svg viewBox="0 0 64 64" width="26" height="26"><g fill="#f3f3f4"><rect x="6" y="44" width="6" height="13" rx="3"/><rect x="15" y="32" width="6" height="25" rx="3"/><rect x="24" y="20" width="6" height="37" rx="3"/><rect x="34" y="20" width="6" height="37" rx="3"/><rect x="43" y="32" width="6" height="25" rx="3"/><rect x="52" y="44" width="6" height="13" rx="3"/></g><path d="M3 40 C16 38 20 8 32 8 S48 38 61 40" fill="none" stroke="#d8b66e" stroke-width="3.4" stroke-linecap="round"/></svg>AFTERBELL</div><div class="kicker">Under the hood · 3/4</div></div>
+ <h1>A week, <span>rebuilt from the chain</span></h1>
+ <p class="sub">Replay reconstructs a token's past week from on-chain logs and contract storage, no archive node needed.</p>
+ <div class="tl" id="tl"><div class="axis"></div></div>
+ <div class="steps">
+  <div class="card st"><div class="n">01</div><b>Read the logs</b><span>Every swap, mint and burn in the pools</span></div>
+  <div class="card st"><div class="n">02</div><b>Rebuild V3 state</b><span>Liquidity and ticks rolled back from the pinned block</span></div>
+  <div class="card st"><div class="n">03</div><b>Re-derive every swap</b><span>Each logged swap reproduced exactly, to the wei</span></div>
+  <div class="card st"><div class="n">04</div><b>Exit at every point</b><span>What you could have sold for, all week long</span></div>
+ </div>
+ <div class="foot"><span>Ships as a data file anyone can re-derive offline with one command.</span><span class="u">afterbellagents.xyz</span></div>
+</div>
+<script>
+ // decorative, deterministic swap ticks along the week
+ const tl=document.getElementById('tl'),W=1440;
+ for(let d=0;d<7;d++){const e=document.createElement('div');e.className='day';e.style.left=((d+.5)/7*W)+'px';e.textContent='day '+(d+1);tl.appendChild(e);}
+ let s=7;const r=()=>((s=(s*9301+49297)%233280)/233280);
+ for(let i=0;i<150;i++){const t=document.createElement('div');t.className='tick';const x=r()*W,h=14+Math.pow(r(),2)*90;
+  t.style.left=x+'px';t.style.height=h+'px';t.style.background=r()>.5?'rgba(126,226,184,.7)':'rgba(185,172,255,.7)';tl.appendChild(t);}
+</script>
+</body></html>

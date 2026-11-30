@@ -18,7 +18,7 @@ export function SiteFooter() {
         <div><h3>Data</h3><ul><li><a href="https://docs.robinhood.com/chain/" target="_blank" rel="noreferrer">Robinhood Chain</a></li><li><a href="https://docs.chain.link/data-feeds/tokenized-equity-feeds/robinhood" target="_blank" rel="noreferrer">Chainlink feeds</a></li><li><a href={SITE.explorer} target="_blank" rel="noreferrer">Blockscout explorer</a></li></ul></div>
       </div>
       <div className="footer-ca"><span className="footer-ca-k">Contract address</span><CopyCA full /></div>
-      <div className="footer-base"><span>AFTERBELL reads public Robinhood Chain data. Estimates, not financial advice.</span><span>Market data and watch payments (USDG) on Robinhood Chain mainnet 4663</span></div>
+      <div className="footer-base"><span>© 2026 AFTERBELL. All rights reserved. AFTERBELL reads public Robinhood Chain data.</span><span>Built on Robinhood Chain · Powered by Hermes Agent</span></div>
     </footer>
   );
 }

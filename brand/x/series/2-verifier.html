@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><title>AFTERBELL verifier</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=block" rel="stylesheet">
+<link rel="stylesheet" href="series.css">
+<style>
+ .cols{position:absolute;left:80px;right:80px;top:270px;display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+ .col{padding:22px 20px;display:flex;flex-direction:column;gap:14px}
+ .col h3{margin:0;font-size:22px;font-weight:500;display:flex;align-items:center;gap:10px}
+ .col h3 i{width:10px;height:10px;border-radius:50%;display:inline-block}
+ .col ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+ .col li{font-size:16px;color:#c9c9ce;line-height:1.35;padding-left:20px;position:relative}
+ .col li:before{content:"✓";position:absolute;left:0;color:#7ee2b8;font-size:14px}
+ .verdict{position:absolute;left:80px;right:80px;top:530px;display:flex;align-items:center;gap:18px;padding:22px 28px;border-color:rgba(216,182,110,.45);background:linear-gradient(90deg,rgba(216,182,110,.12),rgba(12,12,14,.9))}
+ .verdict b{font-size:24px;font-weight:500;color:#f3d79a}
+ .verdict span{font-size:18px;color:#a1a1a8}
+</style></head><body>
+<div class="c" id="cap"><div class="grid"></div>
+ <div class="top"><div class="brand"><svg viewBox="0 0 64 64" width="26" height="26"><g fill="#f3f3f4"><rect x="6" y="44" width="6" height="13" rx="3"/><rect x="15" y="32" width="6" height="25" rx="3"/><rect x="24" y="20" width="6" height="37" rx="3"/><rect x="34" y="20" width="6" height="37" rx="3"/><rect x="43" y="32" width="6" height="25" rx="3"/><rect x="52" y="44" width="6" height="13" rx="3"/></g><path d="M3 40 C16 38 20 8 32 8 S48 38 61 40" fill="none" stroke="#d8b66e" stroke-width="3.4" stroke-linecap="round"/></svg>AFTERBELL</div><div class="kicker">Under the hood · 2/4</div></div>
+ <h1>The <span>Verifier</span> checks the agents</h1>
+ <p class="sub">Before any report is published, a separate specialist re-checks it, using code, not opinion.</p>
+ <div class="cols">
+  <div class="card col"><h3><i style="background:#8fb7ff"></i>Identity</h3><ul><li>Pool confirmed by the official factory</li><li>Stock Token and USDG matched by address</li><li>Lookalike tokens flagged</li></ul></div>
+  <div class="card col"><h3><i style="background:#c9a7ff"></i>Provenance</h3><ul><li>Every fact cites evidence</li><li>All evidence from chain 4663</li><li>Nothing from after the pinned block</li></ul></div>
+  <div class="card col"><h3><i style="background:#7fd6e8"></i>Time</h3><ul><li>Feeds not newer than the block</li><li>Stale quotes re-quoted at a fresh block</li><li>Any drift disclosed</li></ul></div>
+  <div class="card col"><h3><i style="background:#d8b66e"></i>Simulation</h3><ul><li>Best route replayed with eth_call</li><li>Output must reproduce at a fixed block</li></ul></div>
+  <div class="card col"><h3><i style="background:#7ee2b8"></i>Arithmetic</h3><ul><li>Pair price recomputed from reserves</li><li>V2 leg recomputed with x·y=k</li><li>Route size equals your size</li></ul></div>
+ </div>
+ <div class="card verdict"><b>If a check fails, the report says so.</b><span>Failures are published as inconsistencies or gaps, never hidden.</span></div>
+ <div class="foot"><span>Agents read and reason. Code does the math. The Verifier holds both to the chain.</span><span class="u">afterbellagents.xyz</span></div>
+</div></body></html>
