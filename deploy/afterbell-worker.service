@@ -1,0 +1,18 @@
+[Unit]
+Description=AFTERBELL worker (watch checks + queued six-agent runs)
+After=network-online.target afterbell-web.service
+Wants=network-online.target
+
+[Service]
+User=__USER__
+WorkingDirectory=__APP_DIR__
+Environment=NODE_ENV=production
+# Hermes lives in ~/.local/bin; the worker starts it for every specialist.
+Environment=PATH=/home/__USER__/.local/bin:/usr/local/bin:/usr/bin:/bin
+Environment=HOME=/home/__USER__
+ExecStart=/usr/bin/npm run worker
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
