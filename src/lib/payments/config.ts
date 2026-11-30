@@ -46,6 +46,7 @@ export interface PaymentConfig {
     missing: string[];
     deployedBy: string | null;
     deployTxs: Record<string, string>;
+    sourceVerification: { service: string; match: string; url: string; verifiedAt: string } | null;
   };
 }
 
@@ -56,6 +57,7 @@ const BELL_META: TokenMeta = { symbol: "BELL", decimals: 18, permitName: "AFTERB
 interface DeploymentFile {
   chainId: number; token: string; redeemer: string; treasury: string; owner: string; packageId: string; price: string; txs?: Record<string, string>;
   tokenSymbol?: string; tokenDecimals?: number; permitName?: string; permitVersion?: string; faucet?: boolean;
+  sourceVerification?: { service: string; match: string; url: string; verifiedAt: string };
 }
 
 function readDeployment(net: NetworkConfig): { d: DeploymentFile; file: string } | null {
@@ -111,7 +113,7 @@ export function paymentConfig(): PaymentConfig {
       chainId: network.chainId, networkName: network.name, networkKey: network.key, isTestnet: network.isTestnet, explorer: network.explorer,
       walletRpcUrl: process.env.PAYMENT_WALLET_RPC_URL || (network.key === "local" ? rpcUrl : network.publicRpc),
       token, tokenSymbol: tokenMeta.symbol, tokenDecimals, permitName: tokenMeta.permitName, permitVersion: tokenMeta.permitVersion, faucet: tokenMeta.faucet && network.isTestnet !== false && network.key !== "robinhood-mainnet", redeemer, treasury, packageId: packageId.toString(), price: priceDecimal, priceBase: cfg.priceBase.toString(),
-      confirmations, cadenceSec: cfg.cadenceSec, watchDays: 7, configured: cfg.configured, missing, deployedBy: dep?.d.owner ?? null, deployTxs: dep?.d.txs ?? {},
+      confirmations, cadenceSec: cfg.cadenceSec, watchDays: 7, configured: cfg.configured, missing, deployedBy: dep?.d.owner ?? null, deployTxs: dep?.d.txs ?? {}, sourceVerification: dep?.d.sourceVerification ?? null,
     },
   };
 }

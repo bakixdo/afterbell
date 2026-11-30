@@ -3,6 +3,10 @@ import { HeroRun, type HeroRunData } from "@/components/HeroRun";
 import { HeroField } from "@/components/HeroField";
 import { ReplayViewer, type ReplayPayload } from "@/components/ReplayViewer";
 import { VerifyPanel } from "@/components/VerifyPanel";
+import { ProofStrip, type ProofFacts } from "@/components/ProofStrip";
+import { Faq } from "@/components/Faq";
+import { sixHermesExecutions } from "@/server/orchestrator";
+import { paymentConfig as fullPaymentConfig } from "@/lib/payments/config";
 import { AgentGantt } from "@/components/AgentGantt";
 import { MarketsTable } from "@/components/MarketsTable";
 import { Mark } from "@/components/Mark";
@@ -36,6 +40,31 @@ export default async function Home() {
   const pub = latestPublicRun();
   const hs = hermesStatus();
   const pc = paymentConfig().public;
+  const pcfg = fullPaymentConfig();
+  const six = pub ? sixHermesExecutions(pub.run.id).ok : false;
+  const model = (() => { try { return pub?.run.hermes_json ? (JSON.parse(pub.run.hermes_json) as { model?: string | null }).model ?? null : null; } catch { return null; } })();
+  const modelName = model === "claude-opus-5-5" ? "Claude Opus 5.5" : model;
+  const checks = pub?.report.verification?.checks ?? [];
+  const proof: ProofFacts = {
+    chain: { id: 4663, name: "Robinhood Chain", explorer: SITE.explorer, block: markets?.block ?? null },
+    contract: pc.configured && pc.redeemer && pcfg.network.key === "robinhood-mainnet"
+      ? { address: pc.redeemer, network: "Robinhood Chain mainnet", chainId: pc.chainId, explorer: pc.explorer, token: pc.tokenSymbol, price: pc.price, verifiedUrl: pc.sourceVerification?.url ?? null, match: pc.sourceVerification?.match ?? null }
+      : null,
+    run: pub ? { id: pub.run.id, sixAgents: six, model: modelName, passed: checks.filter((c) => c.ok).length, total: checks.length, block: pub.report.headline.requote?.block ?? pub.report.pinned.block, exitUsdg: pub.report.headline.netExitUsdg ? usdg(pub.report.headline.netExitUsdg) : null } : null,
+    githubUrl: SITE.githubUrl,
+  };
+  const onMainnet = pcfg.network.key === "robinhood-mainnet" && pc.configured;
+  const faq = [
+    { q: "What does AFTERBELL do?", a: "You paste a Robinhood Chain token (or its Uniswap pool) and your position size. AFTERBELL pins one mainnet block, reads the pool, the paired Stock Token and its Chainlink feed, quotes every supported route into USDG, simulates the best one against the real pools, and reports the USDG you could actually receive, next to the paper value." },
+    { q: "Do six AI agents really run?", a: six ? `Yes. Each of the six specialists (Pair, Stock, Flow, Exit, Replay, Verifier) runs as its own Hermes Agent process${modelName ? ` on ${modelName}` : ""}, calling AFTERBELL tools that read the chain. The latest public run recorded all six processes and passed ${checks.filter((c) => c.ok).length} of ${checks.length} verifier checks. Agents never compute numbers themselves: prices, routes and arithmetic are deterministic code, and every factual sentence must cite on-chain evidence.` : "The six specialists run as separate Hermes Agent processes when an AI model is configured. When they are not available, runs are clearly labelled as deterministic, and the site does not claim that six agents ran." },
+    { q: "How can I check a number myself?", a: "Every report links its pinned block, the contracts it read and the transactions involved on the Robinhood Chain explorer. The recorded week ships as a data file that can be re-derived offline, and it reproduces every logged pool swap exactly." },
+    ...(onMainnet ? [
+      { q: "What can the payment contract do with my funds?", a: `Only one thing: when you pay for a watch, it moves exactly the listed price (${pc.price} ${pc.tokenSymbol}) from your wallet straight to the treasury, once per order, after you sign a permit for that exact amount. It holds no funds, cannot take more than the price, and cannot touch any other token you hold. Its source code is published and verified as an exact match of the deployed bytecode.` },
+      { q: "Has the contract been audited?", a: "Not by a third-party audit firm yet. The source is public and verified on Sourcify as an exact match, it is under 100 lines built on OpenZeppelin, and it has its own test suite. The owner wallet can change the watch price and the treasury address; a price change makes older unpaid orders fail rather than overcharge." },
+    ] : []),
+    { q: "Which networks does AFTERBELL use?", a: `Analysis reads Robinhood Chain mainnet (chain 4663) and never sends transactions there on your behalf. Watch payments happen on ${pc.networkName} (chain ${pc.chainId}) in ${pc.tokenSymbol}. Both are shown wherever they matter.` },
+    { q: "Is this financial advice?", a: "No. AFTERBELL reports what a sale would return at a specific block. Prices and liquidity move, so the number is a verified estimate, not a guarantee or a recommendation." },
+  ];
   const runsTotal = (() => { try { return (db().prepare("SELECT COUNT(*) n FROM runs WHERE status='succeeded'").get() as { n: number }).n; } catch { return 0; } })();
   let story: ReplayPayload["points"][number] | null = null;
   if (view) {
@@ -89,6 +118,8 @@ export default async function Home() {
           </div>
         </div>
       </section>
+
+      <ProofStrip f={proof} />
 
       {/* ---------------- two boxes: how it works / watch it happen ---------------- */}
       <section className="proof" aria-label="The six agents at work">
@@ -306,6 +337,8 @@ export default async function Home() {
         </div>
         {pub ? <VerifyPanel f={runVerifyFacts(pub.run, pub.tasks, pub.report)} /> : null}
       </section>
+
+      <Faq items={faq} />
 
       {/* ---------------- final CTA ---------------- */}
       <section className="section" style={{ textAlign: "center", borderTop: "1px solid var(--line)" }}>

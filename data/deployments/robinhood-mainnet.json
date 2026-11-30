@@ -18,5 +18,11 @@
     "setPackagePrice": "0xa05b24cc95af9509221f3cc423d41a1b7aac8f591b6c90ae5745f408dec7e73e"
   },
   "deployedAt": "2026-11-30T08:44:14.346Z",
-  "explorer": "https://robinhoodchain.blockscout.com"
+  "explorer": "https://robinhoodchain.blockscout.com",
+  "sourceVerification": {
+    "service": "sourcify",
+    "match": "exact_match",
+    "url": "https://repo.sourcify.dev/4663/0x99b1922119b3a129f5237bfa10f446de7e5d992f",
+    "verifiedAt": "2026-11-30"
+  }
 }

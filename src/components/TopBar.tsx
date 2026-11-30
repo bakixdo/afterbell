@@ -11,6 +11,7 @@ const LINKS = [
   { href: "/markets", label: "Markets" },
   { href: "/#watch", label: "Watch" },
   { href: "/methodology", label: "Methodology" },
+  { href: "/#faq", label: "FAQ" },
 ];
 
 export function TopBar() {

@@ -446,3 +446,31 @@ pre { max-width: 100%; overflow-x: auto; }
   radial-gradient(ellipse 58% 50% at 50% 50%, rgba(0,0,0,.88) 0%, rgba(0,0,0,.62) 45%, rgba(0,0,0,0) 78%),
   linear-gradient(180deg, rgba(0,0,0,.1) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 80%, #000 100%); }
 @media (max-width: 760px) { .hero4::after { background: radial-gradient(ellipse 95% 55% at 50% 50%, rgba(0,0,0,.9) 0%, rgba(0,0,0,.6) 55%, rgba(0,0,0,0) 85%), linear-gradient(180deg, transparent 80%, #000 100%); } }
+
+/* ---------------- proof strip: "verify it yourself" ---------------- */
+.proofstrip { padding: 0 var(--gutter) clamp(48px, 6vw, 80px); max-width: calc(var(--frame) + 2 * var(--gutter)); margin: 0 auto; }
+.proofstrip-h { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+.proofstrip-h h2 { font-size: 15px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brass); margin: 0; }
+.proofstrip-h p { margin: 0; color: var(--muted); font-size: 15px; }
+.proofstrip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); border: 1px solid var(--line); border-radius: var(--r-m); background: var(--panel); overflow: hidden; }
+.ptile { padding: 22px 22px 20px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.ptile:last-child { border-right: 0; }
+.ptile-k { margin: 0; color: var(--muted); font-size: 13px; }
+.ptile-v { font-family: var(--font-mono); font-size: clamp(20px, 2.2vw, 26px); letter-spacing: -0.02em; color: var(--text); text-decoration: none; overflow-wrap: anywhere; }
+a.ptile-v:hover { color: var(--brass); }
+.ptile-d { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; flex: 1; }
+.ptile-badge { align-self: flex-start; font-size: 13px; color: var(--text); text-decoration: none; border: 1px solid var(--line-2); border-radius: 999px; padding: 6px 12px; }
+.ptile-badge.ok { color: var(--up); border-color: color-mix(in srgb, var(--up) 45%, transparent); }
+.ptile-badge:hover { border-color: var(--brass); }
+@media (max-width: 760px) { .ptile { border-right: 0; border-bottom: 1px solid var(--line); } .ptile:last-child { border-bottom: 0; } }
+
+/* ---------------- FAQ ---------------- */
+.faq { display: grid; border-top: 1px solid var(--line); max-width: 900px; }
+.faq-i { border-bottom: 1px solid var(--line); }
+.faq-i summary { cursor: pointer; list-style: none; padding: 22px 40px 22px 0; font-size: clamp(17px, 1.6vw, 20px); font-weight: 500; position: relative; }
+.faq-i summary::-webkit-details-marker { display: none; }
+.faq-i summary::after { content: "+"; position: absolute; right: 4px; top: 50%; transform: translateY(-50%); color: var(--brass); font-size: 22px; font-weight: 400; transition: transform .2s ease; }
+.faq-i[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+.faq-i summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; border-radius: 4px; }
+.faq-i p { margin: 0 0 22px; color: var(--muted); font-size: 16px; line-height: 1.65; max-width: 68ch; }
+@media (prefers-reduced-motion: reduce) { .faq-i summary::after { transition: none; } }
