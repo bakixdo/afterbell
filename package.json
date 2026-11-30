@@ -1,0 +1,76 @@
+{
+  "name": "afterbell",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "worker": "tsx worker/index.ts",
+    "mcp": "tsx mcp/server.ts",
+    "db:migrate": "tsx scripts/migrate.ts",
+    "replay:capture": "tsx scripts/capture-replay.ts",
+    "replay:verify": "tsx scripts/verify-replay.ts",
+    "hermes:check": "tsx scripts/hermes-check.ts",
+    "analyze": "tsx scripts/analyze.ts",
+    "contracts:compile": "hardhat build && tsx scripts/export-artifacts.ts",
+    "contracts:test": "hardhat test",
+    "contracts:deploy:testnet": "tsx scripts/deploy-testnet.ts",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "markets:index": "tsx scripts/index-markets.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@palisec/sdk": "^0.6.2",
+    "@privy-io/react-auth": "3.52.1",
+    "@solana-program/memo": "0.10.0",
+    "@solana-program/system": "0.10.0",
+    "@solana-program/token": "0.9.0",
+    "@solana/kit": "5.5.1",
+    "@stripe/stripe-js": "1.54.2",
+    "better-sqlite3": "13.0.3",
+    "jose": "6.2.14",
+    "next": "16.4.6",
+    "react": "19.1.10",
+    "react-dom": "19.1.10",
+    "ringdiff": "^0.1.0",
+    "viem": "^2.57.13",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-ignition": "3.1.9",
+    "@nomicfoundation/hardhat-ignition-viem": "3.1.6",
+    "@nomicfoundation/hardhat-keystore": "3.1.2",
+    "@nomicfoundation/hardhat-network-helpers": "3.0.12",
+    "@nomicfoundation/hardhat-node-test-runner": "3.1.2",
+    "@nomicfoundation/hardhat-toolbox-viem": "5.0.7",
+    "@nomicfoundation/hardhat-verify": "3.1.4",
+    "@nomicfoundation/hardhat-viem": "3.1.0",
+    "@nomicfoundation/hardhat-viem-assertions": "3.1.5",
+    "@nomicfoundation/ignition-core": "3.1.11",
+    "@openzeppelin/contracts": "5.7.0",
+    "@playwright/test": "1.64.1",
+    "@types/better-sqlite3": "9.6.0",
+    "@types/node": "26.6.6",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "eslint": "10.14.0",
+    "eslint-config-next": "16.4.6",
+    "hardhat": "3.21.2",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "vitest": "4.1.12"
+  },
+  "overrides": {
+    "permissionless": {
+      "ox": "0.14.59"
+    }
+  }
+}

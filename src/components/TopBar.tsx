@@ -1,0 +1,36 @@
+"use client";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Mark } from "./Mark";
+import { XLogo } from "./icons";
+import { SITE } from "@/lib/site";
+
+const LINKS = [
+  { href: "/#replay", label: "Replay" },
+  { href: "/agents", label: "Agents" },
+  { href: "/markets", label: "Markets" },
+  { href: "/#watch", label: "Watch" },
+  { href: "/methodology", label: "Methodology" },
+];
+
+export function TopBar() {
+  const path = usePathname();
+  const inApp = path.startsWith("/app");
+  return (
+    <header className="topbar">
+      <div className={inApp ? undefined : "frame"} style={inApp ? undefined : { borderBottom: 0 }}>
+        <div className="nav">
+          <Link href="/" className="brand" aria-label="AFTERBELL home"><Mark size={24} /> AFTERBELL</Link>
+          <nav aria-label="Primary" className="nav-links">
+            {LINKS.map((l) => <Link key={l.href} href={l.href} aria-current={path === l.href ? "page" : undefined}>{l.label}</Link>)}
+          </nav>
+          <div className="nav-right">
+            <a className="icon-btn" href={SITE.xUrl} target="_blank" rel="noreferrer" aria-label="AFTERBELL on X"><XLogo /></a>
+            {inApp ? null : <Link className="pill ghost sm" href="/app">Launch app <span className="chev" aria-hidden="true">»</span></Link>}
+          </div>
+          {!inApp && <><span className="xh bl" /><span className="xh br" /></>}
+        </div>
+      </div>
+    </header>
+  );
+}

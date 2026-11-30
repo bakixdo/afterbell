@@ -1,0 +1,377 @@
+{
+ "source": "https://developers.uniswap.org/deployments.json",
+ "generatedAt": "2026-11-04T20:10:11.000Z",
+ "records": [
+  {
+   "id": "v4-poolmanager-robinhood-chain",
+   "protocol": "v4",
+   "contract": "PoolManager",
+   "address": "0x8366a39CC670B4001A1121B8F6A443A643e40951",
+   "tier": "labs-supported"
+  },
+  {
+   "id": "v4-positionmanager-robinhood-chain",
+   "protocol": "v4",
+   "contract": "PositionManager",
+   "address": "0x58daec3116aae6D93017bAAea7749052E8a04fA7",
+   "tier": "labs-supported"
+  },
+  {
+   "id": "v4-positiondescriptor-robinhood-chain",
+   "protocol": "v4",
+   "contract": "PositionDescriptor",
+   "address": "0x9639443158E8C5efa35Bd45287bf2EFfd3D8dC06",
+   "tier": "labs-supported"
+  },
+  {
+   "id": "v4-v4quoter-robinhood-chain",
+   "protocol": "v4",
+   "contract": "V4Quoter",
+   "address": "0x8Dc178eFB8111BB0973Dd9d722ebeFF267c98F94",
+   "tier": "labs-supported"
+  },
+  {
+   "id": "v4-stateview-robinhood-chain",
+   "protocol": "v4",
+   "contract": "StateView",
+   "address": "0xF3334192D15450CdD385c8B70e03f9A6bD9E673b",
+   "tier": "labs-supported"
+  },
+  {
+   "id": "v4-reserveslens-robinhood-chain",
+   "protocol": "v4",
+   "contract": "ReservesLens",
+   "address": "0x0000001b173C3bbF3984D417d8614E3eed34865B",
+   "tier": "labs-supported"
+  },
+  {
+   "id": "v4-erc7914detector-robinhood-chain",
+   "protocol": "v4",
+   "contract": "ERC7914Detector",
+   "address": "0xc470458fc6A7E43471b31e6a2eB2612215A7102e",
+   "tier": "labs-supported"
+  },
+  {
+   "id": "v3-uniswapv3factory-robinhood-chain",
+   "protocol": "v3",
+   "contract": "UniswapV3Factory",
+   "address": "0x1f7d7550B1b028f7571E69A784071F0205FD2EfA",
+   "tier": "labs-supported"
+  },
+  {
+   "id": "v3-nonfungiblepositionmanager-robinhood-chain",
+   "protocol": "v3",
+   "contract": "NonfungiblePositionManager",
+   "address": "0x73991a25C818Bf1f1128dEAaB1492D45638DE0D3",
+   "tier": "labs-supported"
+  },
+  {
+   "id": "v3-quoterv2-robinhood-chain",
+   "protocol": "v3",
+   "contract": "QuoterV2",
+   "address": "0x33e885eD0Ec9bF04EcfB19341582aADCb4c8A9E7",
+   "tier": "labs-supported"
+  },
+  {
+   "id": "v3-ticklens-robinhood-chain",
+   "protocol": "v3",
+   "contract": "TickLens",
+   "address": "0x7DfD4F31be6814D2906BDE155c3e1B146EAc1468",
+   "tier": "labs-supported"
+  },
+  {
+   "id": "v3-nftdescriptor-robinhood-chain",
+   "protocol": "v3",
+   "contract": "NFTDescriptor",
+   "address": "0x2E9D45Bb7b30549F5216813aDA9a6b7982C5B3ED",
+   "tier": "labs-supported"
+  },
+  {
+   "id": "v3-nonfungibletokenpositiondescriptor-robinhood-chain",
+   "protocol": "v3",
+   "contract": "NonfungibleTokenPositionDescriptor",
+   "address": "0x6F84dAE9c064ff453E5C8af51EfB819f8f610225",
+   "tier": "labs-supported"
+  },
+  {
+   "id": "v3-uniswapinterfacemulticall-robinhood-chain",
+   "protocol": "v3",
+   "contract": "UniswapInterfaceMulticall",
+   "address": "0x282A3C4D320Cc7f0d5eaf56B8029e4B88338f0a3",
+   "tier": "labs-supported"
+  },
+  {
+   "id": "v3-swaprouter02-robinhood-chain",
+   "protocol": "v3",
+   "contract": "SwapRouter02",
+   "address": "0xCaf681a66D020601342297493863E78C959E5cb2",
+   "tier": "labs-supported"
+  },
+  {
+   "id": "v3-mixedroutequoterv2-robinhood-chain",
+   "protocol": "v3",
+   "contract": "MixedRouteQuoterV2",
+   "address": "0x7edd862aa08dD5Be664C21188E1A2A0E64e3A283",
+   "tier": "labs-supported"
+  },
+  {
+   "id": "v2-uniswapv2factory-robinhood-chain",
+   "protocol": "v2",
+   "contract": "UniswapV2Factory",
+   "address": "0x8bcEaA40B9AcdfAedF85AdF4FF01F5Ad6517937f",
+   "tier": "labs-supported"
+  },
+  {
+   "id": "v2-uniswapv2router02-robinhood-chain",
+   "protocol": "v2",
+   "contract": "UniswapV2Router02",
+   "address": "0x89e5DB8B5aA49aA85AC63f691524311AEB649eba",
+   "tier": "labs-supported"
+  },
+  {
+   "id": "uniswapx-dutchv3orderreactor-robinhood-chain",
+   "protocol": "uniswapx",
+   "contract": "DutchV3OrderReactor",
+   "address": "0x000000007A1C8e570011EeDF86A2A35593013cBA",
+   "tier": "labs-supported"
+  },
+  {
+   "id": "uniswapx-orderquoter-robinhood-chain",
+   "protocol": "uniswapx",
+   "contract": "OrderQuoter",
+   "address": "0x00000000a3db63Df9078cBF3dF88B4CAdD5a7F58",
+   "tier": "labs-supported"
+  },
+  {
+   "id": "uniswapx-erc20eth-robinhood-chain",
+   "protocol": "uniswapx",
+   "contract": "ERC20ETH",
+   "address": "0x00000000e20E49e6dCeE6e8283A0C090578F0fb9",
+   "tier": "labs-supported"
+  },
+  {
+   "id": "permit2-permit2-robinhood-chain",
+   "protocol": "permit2",
+   "contract": "Permit2",
+   "address": "0x000000000022D473030F116dDEE9F6B43aC78BA3",
+   "tier": "labs-supported"
+  },
+  {
+   "id": "tjar-factory-robinhood-chain",
+   "protocol": "tjar",
+   "contract": "Factory",
+   "address": "0xfAc70EEEE259F2140CBbB8e3157b75A52ce39fee",
+   "tier": "labs-supported"
+  },
+  {
+   "id": "tjar-feecontroller-robinhood-chain",
+   "protocol": "tjar",
+   "contract": "FeeController",
+   "address": "0xfEeC0FEE579Be52a5409cd75a42bCc9E6b149EF8",
+   "tier": "labs-supported"
+  },
+  {
+   "id": "volatile-pair-volatilepairhook-robinhood-chain",
+   "protocol": "volatile-pair",
+   "contract": "VolatilePairHook",
+   "address": "0x987E330F00B79864a07FE81dFaC344D0078ABCC0",
+   "tier": "labs-supported"
+  },
+  {
+   "id": "volatile-pair-volatilepairhook-implementation-robinhood-chain",
+   "protocol": "volatile-pair",
+   "contract": "VolatilePairHook (implementation)",
+   "address": "0x3328004Ae3B4eE272f25F3a2873F47C2Fb678000",
+   "tier": "labs-supported"
+  },
+  {
+   "id": "smart-wallet-caliburentry-robinhood-chain",
+   "protocol": "smart-wallet",
+   "contract": "CaliburEntry",
+   "address": "0x000000009B1D0aF20D8C6d0A44e162d11F9b8f00",
+   "tier": "labs-supported"
+  },
+  {
+   "id": "universal-router-universalrouter-robinhood-chain",
+   "protocol": "universal-router",
+   "contract": "UniversalRouter",
+   "address": "0x204FAca1764B154221e35c0d20aBb3c525710498",
+   "tier": "labs-supported"
+  },
+  {
+   "id": "universal-router-universalrouter-v2-1-2-robinhood-chain",
+   "protocol": "universal-router",
+   "contract": "UniversalRouter#v2.1.2",
+   "address": "0x204FAca1764B154221e35c0d20aBb3c525710498",
+   "tier": "labs-supported"
+  },
+  {
+   "id": "universal-router-swapproxy-robinhood-chain",
+   "protocol": "universal-router",
+   "contract": "SwapProxy",
+   "address": "0x0000000085E102724e78eCd2F45DC9cA239Affad",
+   "tier": "labs-supported"
+  },
+  {
+   "id": "liquidity-launchpad-continuousclearingauctionfactory-robinhood-chain",
+   "protocol": "liquidity-launchpad",
+   "contract": "ContinuousClearingAuctionFactory",
+   "address": "0x000000001F26a0044BaA66024e7b6599c61963F8",
+   "tier": "labs-supported"
+  },
+  {
+   "id": "liquidity-launchpad-continuousclearingauctionfactory-v2-0-0-robinhood-chain",
+   "protocol": "liquidity-launchpad",
+   "contract": "ContinuousClearingAuctionFactory#v2.0.0",
+   "address": "0x00cCa200BF124dBfA848937c553864f4B4CE0632",
+   "tier": "labs-supported"
+  },
+  {
+   "id": "liquidity-launchpad-liquiditylauncher-robinhood-chain",
+   "protocol": "liquidity-launchpad",
+   "contract": "LiquidityLauncher",
+   "address": "0x0000FffFBE8efE702c8703aE3477FF5dE3d319C0",
+   "tier": "labs-supported"
+  },
+  {
+   "id": "liquidity-launchpad-liquiditylauncher-v3-0-0-robinhood-chain",
+   "protocol": "liquidity-launchpad",
+   "contract": "LiquidityLauncher#v3.0.0",
+   "address": "0x00004c4ccc709Ef590F7C81102C0689F0263D4e9",
+   "tier": "labs-supported"
+  },
+  {
+   "id": "liquidity-launchpad-lbpstrategy-robinhood-chain",
+   "protocol": "liquidity-launchpad",
+   "contract": "LBPStrategy",
+   "address": "0xbf1aB81f7d534b2CC0Da76fcf4d541322bB0e000",
+   "tier": "labs-supported"
+  },
+  {
+   "id": "liquidity-launchpad-lbpstrategy-v3-1-1-robinhood-chain",
+   "protocol": "liquidity-launchpad",
+   "contract": "LBPStrategy#v3.1.1",
+   "address": "0x05d552391067389EE44fec3924157ed33F976000",
+   "tier": "labs-supported"
+  },
+  {
+   "id": "liquidity-launchpad-lbpstrategy-v3-0-0-robinhood-chain",
+   "protocol": "liquidity-launchpad",
+   "contract": "LBPStrategy#v3.0.0",
+   "address": "0x095e38a2135aeBcfFa98A5B6911591937f912000",
+   "tier": "labs-supported"
+  },
+  {
+   "id": "liquidity-launchpad-instantlaunchstrategy-creator-fees-robinhood-chain",
+   "protocol": "liquidity-launchpad",
+   "contract": "InstantLaunchStrategy#creator-fees",
+   "address": "0x23f8209572b4a1C2AD88A42749E830791Fb027f1",
+   "tier": "labs-supported"
+  },
+  {
+   "id": "liquidity-launchpad-instantlaunchstrategy-no-creator-fees-robinhood-chain",
+   "protocol": "liquidity-launchpad",
+   "contract": "InstantLaunchStrategy#no-creator-fees",
+   "address": "0xAD44D55E7f8337C3cE113fBb591486E85be104b2",
+   "tier": "labs-supported"
+  },
+  {
+   "id": "liquidity-launchpad-universalrouterstrategy-robinhood-chain",
+   "protocol": "liquidity-launchpad",
+   "contract": "UniversalRouterStrategy",
+   "address": "0x0A122717bc36E3C7A7958128a5C789E0b070b3Ae",
+   "tier": "labs-supported"
+  },
+  {
+   "id": "liquidity-launchpad-universalrouterstrategy-v3-2-0-robinhood-chain",
+   "protocol": "liquidity-launchpad",
+   "contract": "UniversalRouterStrategy#v3.2.0",
+   "address": "0x1242c9439d589cAE85E121B1f79f2aF51e91DCEE",
+   "tier": "labs-supported"
+  },
+  {
+   "id": "liquidity-launchpad-initializerhook-robinhood-chain",
+   "protocol": "liquidity-launchpad",
+   "contract": "InitializerHook",
+   "address": "0x5fB5229FBA341dFE5a7e6A14d4809D6Cf887a000",
+   "tier": "labs-supported"
+  },
+  {
+   "id": "liquidity-launchpad-initializerhook-v3-1-1-robinhood-chain",
+   "protocol": "liquidity-launchpad",
+   "contract": "InitializerHook#v3.1.1",
+   "address": "0xD462a559337859369EF271814851A18F496ba000",
+   "tier": "labs-supported"
+  },
+  {
+   "id": "liquidity-launchpad-tokensplitter-robinhood-chain",
+   "protocol": "liquidity-launchpad",
+   "contract": "TokenSplitter",
+   "address": "0x4F5E3FBb9745358A92Da5674305FAb8D2B8a73cE",
+   "tier": "labs-supported"
+  },
+  {
+   "id": "liquidity-launchpad-tokensplitter-v3-0-0-robinhood-chain",
+   "protocol": "liquidity-launchpad",
+   "contract": "TokenSplitter#v3.0.0",
+   "address": "0x8B7DCeb5639DB986FCf86606C74e6300C40FE3cd",
+   "tier": "labs-supported"
+  },
+  {
+   "id": "liquidity-launchpad-feesplitter-creator-fees-robinhood-chain",
+   "protocol": "liquidity-launchpad",
+   "contract": "FeeSplitter#creator-fees",
+   "address": "0xeFF166AAf189323c58dc27eD1206EB2C37FaACDf",
+   "tier": "labs-supported"
+  },
+  {
+   "id": "liquidity-launchpad-feesplitter-no-creator-fees-robinhood-chain",
+   "protocol": "liquidity-launchpad",
+   "contract": "FeeSplitter#no-creator-fees",
+   "address": "0x222D6d4f1ce59b0d48D5505114eC8Addc90A4359",
+   "tier": "labs-supported"
+  },
+  {
+   "id": "liquidity-launchpad-uerc20beneficiaryvault-robinhood-chain",
+   "protocol": "liquidity-launchpad",
+   "contract": "UERC20BeneficiaryVault",
+   "address": "0x26d2F7AcB07707034406a0dC458351Bb63C02553",
+   "tier": "labs-supported"
+  },
+  {
+   "id": "liquidity-launchpad-uerc20beneficiaryvault-v3-2-0-robinhood-chain",
+   "protocol": "liquidity-launchpad",
+   "contract": "UERC20BeneficiaryVault#v3.2.0",
+   "address": "0xd35E9CA72F64C7F93BE30fad67524323396B36D7",
+   "tier": "labs-supported"
+  },
+  {
+   "id": "liquidity-launchpad-compoundingclaimrecipient-robinhood-chain",
+   "protocol": "liquidity-launchpad",
+   "contract": "CompoundingClaimRecipient",
+   "address": "0xf585b5D728A8fdE743027307BF5F3556E3B9C58D",
+   "tier": "labs-supported"
+  },
+  {
+   "id": "liquidity-launchpad-compoundingclaimrecipient-v3-2-0-robinhood-chain",
+   "protocol": "liquidity-launchpad",
+   "contract": "CompoundingClaimRecipient#v3.2.0",
+   "address": "0xf9526Dd3361fe0ba6b7a99533ed471D3E808E99a",
+   "tier": "labs-supported"
+  },
+  {
+   "id": "liquidity-launchpad-buybackandburnclaimrecipient-robinhood-chain",
+   "protocol": "liquidity-launchpad",
+   "contract": "BuybackAndBurnClaimRecipient",
+   "address": "0xa1ba4CC12654D2b188e3ba77dc86c75cA47f1A4e",
+   "tier": "labs-supported"
+  },
+  {
+   "id": "liquidity-launchpad-vestingclaimrecipient-robinhood-chain",
+   "protocol": "liquidity-launchpad",
+   "contract": "VestingClaimRecipient",
+   "address": "0xeF451B293ED8C61d20f7d13ef336a496F0cc2c26",
+   "tier": "labs-supported"
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+# AFTERBELL Hermes profile (copied to $HERMES_HOME/config.yaml by `npm run hermes:check -- --init`).
+# Keep this profile separate from your personal Hermes profile: it registers only the
+# read-only AFTERBELL MCP server, so specialist processes cannot reach other tools.
+
+model:
+  # Pick any provider/model Hermes supports. Credentials go in $HERMES_HOME/.env
+  # (e.g. OPENROUTER_API_KEY=... or ANTHROPIC_API_KEY=...), never in this file.
+  provider: openrouter
+  default: anthropic/claude-sonnet-4.6
+
+mcp_servers:
+  afterbell:
+    command: "npx"
+    args: ["tsx", "mcp/server.ts"]
+    cwd: "__REPO_ROOT__"
+    env:
+      AFTERBELL_DB_PATH: "__DB_PATH__"
+      ANALYSIS_RPC_URL: "https://rpc.mainnet.chain.robinhood.com"
+    timeout: 180
+    connect_timeout: 60
+    supports_parallel_tool_calls: false
+
+agent:
+  max_turns: 12
+  clarify_timeout: 0
+
+delegation:
+  # AFTERBELL coordinates specialists itself (one `hermes chat --oneshot` process each),
+  # so in-process delegation is not used by the run coordinator.
+  max_spawn_depth: 1

@@ -1,0 +1,16 @@
+import { latestBlockNumber } from "@/lib/chain/rpc";
+import { candidateRoutes, quoteRoute, simulateRoute, estimateGas } from "@/lib/venues/exit";
+import { parseUnitsStrict } from "@/lib/math/units";
+import type { Address } from "viem";
+import { getAddress } from "viem";
+const RIPE = getAddress("0x4d3f37a965b21ab4122e92dd41d2693e742c883b"), NVDA = getAddress("0xd0601ce157db5bdc3162bbac2a2c8af5320d9eec"), PAIR = getAddress("0x9b8537be0fd5cf9b2ad495c5a85130d5bae4769d");
+const block = BigInt((await latestBlockNumber()) - 3);
+const size = parseUnitsStrict(process.argv[2] || "10000", 18);
+const routes = await candidateRoutes(RIPE, NVDA, PAIR, block);
+const quotes = await Promise.all(routes.map((r) => quoteRoute(r, size, block)));
+for (const q of quotes) console.log(q.route.id, q.ok ? q.amountOut : q.error);
+const best = quotes.filter((q) => q.ok).sort((a, b) => (b.amountOut > a.amountOut ? 1 : -1))[0];
+const t = Date.now();
+const sim = await simulateRoute(best.route, size, block, best);
+console.log("best", best.route.id, "sim", sim.status, sim.outputs, "gas", sim.gasUsed, sim.reason, Date.now() - t, "ms");
+console.log(await estimateGas(sim.gasUsed ?? null, ("0x" + "ab".repeat(400)) as `0x${string}`, block));
