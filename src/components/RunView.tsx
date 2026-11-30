@@ -23,6 +23,11 @@ interface RunPayload {
   hermesExecutions: { ok: boolean; detail: string; version: string | null };
 }
 
+interface LiveQuote {
+  status: string; reason: string | null; block: number | null; quotedAt: string | null; expiresAt: string | null; ttlSec: number | null;
+  netUsdg: string | null; netAfterGasUsdg: string | null; exitStatus: string; route: string | null; gasUsdWad: string | null; checkedAt: string;
+}
+
 async function fetchRun(id: string): Promise<RunPayload> {
   const r = await fetch(`/api/runs/${id}`, { cache: "no-store" });
   const j = await r.json();
@@ -66,6 +71,23 @@ export function RunView({ id }: { id: string }) {
     return () => { es.close(); if (pending) clearTimeout(pending); };
   }, [id, load]);
 
+  // Live quote: once a finished report's quote has expired, re-quote at the latest block (same code as the Exit agent).
+  const [live, setLive] = useState<{ loading: boolean; q: LiveQuote | null; error: string | null; tried: boolean }>({ loading: false, q: null, error: null, tried: false });
+  const refreshQuote = useCallback(async () => {
+    setLive((x) => ({ ...x, loading: true, error: null, tried: true }));
+    try {
+      const r = await fetch(`/api/runs/${id}/quote`, { cache: "no-store" });
+      const j = await r.json();
+      if (!r.ok) throw new Error(j.error || "Could not refresh the quote");
+      setLive({ loading: false, q: j as LiveQuote, error: null, tried: true });
+    } catch (e) {
+      setLive((x) => ({ ...x, loading: false, error: (e as Error).message }));
+    }
+  }, [id]);
+  const verifiedExpiry = data?.report?.headline?.expiresAt ? Date.parse(data.report.headline.expiresAt) : null;
+  const needsLive = data?.run.status === "succeeded" && !!data?.report?.headline?.netExitUsdg && verifiedExpiry !== null && now > verifiedExpiry;
+  useEffect(() => { if (needsLive && !live.tried) void refreshQuote(); }, [needsLive, live.tried, refreshQuote]);
+
   const evIndex = useMemo(() => new Map((data?.evidence ?? []).map((e) => [e.id, e])), [data?.evidence]);
 
   if (error) return <div className="ws"><div className="notice bad" role="alert"><strong>{error}.</strong> Runs started without signing in are visible only in the browser that started them. <Link href="/app">Start a new analysis</Link>.</div></div>;
@@ -75,8 +97,11 @@ export function RunView({ id }: { id: string }) {
   const m = report?.market;
   const h = report?.headline;
   const done = ["succeeded", "failed", "cancelled"].includes(run.status);
-  const expiresAt = h?.expiresAt ? Date.parse(h.expiresAt) : null;
+  const lq = live.q && live.q.status === "ok" && live.q.netUsdg ? live.q : null;
+  const expiresAt = lq?.expiresAt ? Date.parse(lq.expiresAt) : h?.expiresAt ? Date.parse(h.expiresAt) : null;
   const expired = expiresAt !== null && now > expiresAt;
+  const shownNet = lq?.netUsdg ?? h?.netExitUsdg ?? null;
+  const shownStatus = lq ? lq.exitStatus : h?.exitStatus;
   const cancel = async () => {
     await fetch(`/api/runs/${id}/cancel`, { method: "POST", headers: { "content-type": "application/json" }, body: "{}" });
     load();
@@ -108,14 +133,17 @@ export function RunView({ id }: { id: string }) {
         <div className="figure-row" aria-live="polite">
           <div className="figure lead">
             <p className="label">Estimated net exit{m ? ` for ${tok(m.sizeBase, m.traded.decimals, 2)} ${m.traded.symbol}` : ""}</p>
-            <div className="value">{h?.netExitUsdg ? `${usdg(h.netExitUsdg)} USDG` : done ? "Unavailable" : <span className="skeleton" style={{ display: "inline-block", width: 260, height: 40 }} />}</div>
-            {h?.netExitUsdg && (
-              <div className="delta" style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-                <span className={`tag ${h.exitStatus === "simulation-verified" ? "ok" : "warn"}`}>{h.exitStatus === "simulation-verified" ? "Simulation-verified" : "Quote only"}</span>
-                <span className={`tag ${expired ? "bad" : ""}`}>{expired ? `Quote expired ${ago((now - expiresAt!) / 1000)} ago` : expiresAt ? `Quote valid ${Math.max(0, Math.round((expiresAt - now) / 1000))}s` : ""}</span>
+            <div className="value">{shownNet ? `${usdg(shownNet)} USDG` : done ? "Unavailable" : <span className="skeleton" style={{ display: "inline-block", width: 260, height: 40 }} />}</div>
+            {shownNet && (
+              <div className="delta" style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
+                <span className={`tag ${shownStatus === "simulation-verified" ? "ok" : "warn"}`}>{shownStatus === "simulation-verified" ? "Simulation-verified" : "Quote only"}</span>
+                {lq && <span className="tag ok">Live quote</span>}
+                {live.loading ? <span className="tag">Refreshing quote…</span>
+                  : <span className={`tag ${expired ? "warn" : ""}`}>{expired ? `Quoted ${ago((now - expiresAt!) / 1000)} ago` : expiresAt ? `Quote valid ${Math.max(0, Math.round((expiresAt - now) / 1000))}s` : ""}</span>}
+                {done && run.status === "succeeded" && expired && !live.loading && <button className="btn small" onClick={() => void refreshQuote()}>Refresh quote</button>}
               </div>
             )}
-            <div className="note">{h?.exitRoute ?? (done ? "No supported route" : "Exit specialist working")}{h?.gasUsdWad ? `. Gas ≈ ${usdWad(h.gasUsdWad, 4)} itemized separately` : ""}{h?.requote ? `. Re-quoted at block ${h.requote.block.toLocaleString("en-US")} so it is current; the agents analysed block ${report?.pinned.block.toLocaleString("en-US") ?? "—"}${h.requote.pinnedNetExitUsdg ? ` (${usdg(h.requote.pinnedNetExitUsdg)} USDG there)` : ""}` : ""}</div>
+            <div className="note">{h?.exitRoute ?? (done ? "No supported route" : "Exit specialist working")}{h?.gasUsdWad ? `. Gas ≈ ${usdWad(h.gasUsdWad, 4)} itemized separately` : ""}{lq ? `. Live quote at block ${lq.block?.toLocaleString("en-US")} using the same code the Exit agent runs. The agents' verified report: ${h?.netExitUsdg ? usdg(h.netExitUsdg) : "—"} USDG at block ${(h?.requote?.block ?? report?.pinned.block)?.toLocaleString("en-US") ?? "—"}` : ""}{!lq && h?.requote ? `. Re-quoted at block ${h.requote.block.toLocaleString("en-US")} so it is current; the agents analysed block ${report?.pinned.block.toLocaleString("en-US") ?? "—"}${h.requote.pinnedNetExitUsdg ? ` (${usdg(h.requote.pinnedNetExitUsdg)} USDG there)` : ""}` : ""}</div>
           </div>
           <div className={`figure ${h?.usdMarkStale ? "stale" : ""}`}>
             <p className="label">USD mark</p>
@@ -130,7 +158,7 @@ export function RunView({ id }: { id: string }) {
             <div className="note">Pair-denominated, from pool reserves</div>
           </div>
         </div>
-        {expired && h?.netExitUsdg && <p className="dim" style={{ fontSize: 13 }}>This quote is older than its {report?.exit?.ttlSec}s validity window. <Link href={`/app?address=${run.input.address}&size=${run.input.size}`}>Request a fresh estimate</Link>.</p>}
+        {live.error && <p className="dim" style={{ fontSize: 13 }}>Could not refresh the quote ({live.error}). <Link href={`/app?address=${run.input.address}&size=${run.input.size}`}>Start a new analysis</Link> for a fresh estimate.</p>}
       </section>
 
       <section aria-labelledby="agents-h2" className="panel">
