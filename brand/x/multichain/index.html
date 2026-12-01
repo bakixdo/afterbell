@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<!-- Made with the Bang Motion skill (MIT). AFTERBELL goes multichain, 30 s. Concept: two horizons. -->
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AFTERBELL multichain</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=block" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<style>
+:root{--brass:#d8b66e;--brass-lit:#f3d79a;--lilac:#b9acff;--lilac-lit:#ddd6ff;--mint:#7ee2b8;--amber:#ffb86b;--text:#f3f3f4;--muted:#9c9ca4}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:Geist,system-ui,sans-serif;color:var(--text)}
+.mono{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums}
+#stage{position:fixed;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%);overflow:hidden;background:#000}
+#world{position:absolute;inset:0;transform-origin:50% 50%}
+.grain{position:absolute;inset:-60px;pointer-events:none;opacity:.08;mix-blend-mode:overlay;z-index:50;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
+.vig{position:absolute;inset:0;pointer-events:none;z-index:40;background:radial-gradient(ellipse 85% 75% at 50% 50%,transparent 55%,rgba(0,0,0,.6) 100%)}
+
+/* the two-chain world the camera travels: Robinhood 0–1920, Elysium 1920–3840 */
+#pan{position:absolute;left:0;top:0;width:3840px;height:1080px;transform-origin:0 50%}
+.region{position:absolute;top:0;width:1920px;height:1080px;overflow:visible}
+#rA{left:0}#rB{left:1920px}
+.wash{position:absolute;inset:-200px}
+#rA .wash{background:radial-gradient(42% 40% at 50% 100%,rgba(216,182,110,.22),transparent 70%)}
+#rB .wash{background:radial-gradient(42% 40% at 50% 100%,rgba(185,172,255,.24),transparent 70%)}
+.grid{position:absolute;inset:0;opacity:.4;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(48% 52% at 50% 55%,#000,transparent 80%);mask-image:radial-gradient(48% 52% at 50% 55%,#000,transparent 80%)}
+.hz{position:absolute;left:50%;top:820px;width:4000px;height:2200px;margin-left:-2000px;border-radius:50%;transform-origin:50% 0}
+#hzA{background:radial-gradient(closest-side,#000 98%,rgba(216,182,110,.55) 99.15%,rgba(243,215,154,1) 99.65%,transparent 100%)}
+#hzB{background:radial-gradient(closest-side,#000 98%,rgba(185,172,255,.55) 99.15%,rgba(221,214,255,1) 99.65%,transparent 100%)}
+.chainlabel{position:absolute;left:0;right:0;top:905px;text-align:center;font-family:"IBM Plex Mono",monospace;font-size:24px;letter-spacing:.22em;text-transform:uppercase}
+#rA .chainlabel{color:var(--brass)}#rB .chainlabel{color:var(--lilac)}
+
+/* rings */
+.ringc{position:absolute;left:960px;top:470px;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;border:2px solid var(--brass-lit);opacity:0}
+
+/* kinetic type */
+.k{position:absolute;left:0;right:0;text-align:center;font-weight:500;letter-spacing:-.04em;line-height:1.04}
+.k .w{display:inline-block;white-space:pre;opacity:0}
+.brass{color:var(--brass)}.lilac{color:var(--lilac)}.mint{color:var(--mint)}
+
+/* the bell mark (six bars = six agents) — a fixed overlay so it carries across chains */
+#mark{position:absolute;left:810px;top:230px;width:300px;height:300px;overflow:visible;transform-origin:50% 50%;opacity:0;z-index:10}
+#agents{position:absolute;left:0;right:0;top:600px;display:flex;justify-content:center;gap:34px;font-family:"IBM Plex Mono",monospace;font-size:30px;color:var(--muted);z-index:10}
+#agents span{opacity:0;display:inline-block}
+
+/* route */
+#route{position:absolute;inset:0;opacity:0;z-index:8}
+.node{position:absolute;width:220px;height:220px;margin:-110px 0 0 -110px;border-radius:50%;display:grid;place-items:center;text-align:center;
+  background:radial-gradient(circle at 50% 35%,#16141f,#07070a 70%);border:1.5px solid rgba(185,172,255,.45);box-shadow:0 0 60px rgba(185,172,255,.12)}
+.node b{display:block;font-size:44px;font-weight:600;letter-spacing:-.02em}
+.node small{display:block;font-family:"IBM Plex Mono",monospace;font-size:16px;color:var(--muted);letter-spacing:.12em;margin-top:6px}
+#rsvg{position:absolute;left:0;top:0;overflow:visible}
+#rsvg .lane{fill:none;stroke:rgba(185,172,255,.7);stroke-width:3}
+#rsvg .dead{fill:none;stroke:rgba(255,255,255,.18);stroke-width:2;stroke-dasharray:6 8}
+.chip{position:absolute;padding:12px 20px;border-radius:999px;font-family:"IBM Plex Mono",monospace;font-size:22px;white-space:nowrap;opacity:0;transform:translate(-50%,-50%)}
+.chip.v3{border:1.5px solid rgba(255,255,255,.18);color:#77777f;background:#0b0b0d}
+.chip.v4{border:1.5px solid rgba(185,172,255,.8);color:var(--lilac-lit);background:rgba(185,172,255,.1);box-shadow:0 0 30px rgba(185,172,255,.2)}
+.chip.hook{border:1.5px solid rgba(255,184,107,.8);color:var(--amber);background:rgba(255,184,107,.08)}
+.strike{position:absolute;height:2px;background:#ff7a7a;transform-origin:0 50%;transform:scaleX(0)}
+#pulse{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:var(--lilac-lit);box-shadow:0 0 24px 8px rgba(185,172,255,.7),0 0 70px 20px rgba(185,172,255,.35);opacity:0}
+#stamp{position:absolute;left:0;right:0;top:850px;text-align:center;font-size:40px;font-weight:500;letter-spacing:-.01em;opacity:0}
+#stamp .ck{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:50%;background:rgba(126,226,184,.14);border:1.5px solid rgba(126,226,184,.75);color:var(--mint);font-size:24px;margin-right:16px;vertical-align:-6px}
+#stamp .mono{color:var(--lilac-lit)}
+
+/* checks */
+#checks{position:absolute;inset:0;opacity:0;z-index:9}
+#clist{position:absolute;left:250px;top:250px;width:1000px}
+.crow{display:flex;align-items:center;gap:24px;height:88px;font-size:38px;letter-spacing:-.015em;color:#dcdce0;opacity:0}
+.crow .ck{width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-items:center;border:1.5px solid rgba(255,255,255,.22);color:transparent;font-size:22px}
+.crow.done .ck{border-color:rgba(126,226,184,.8);background:rgba(126,226,184,.14);color:var(--mint)}
+#ccount{position:absolute;left:1330px;top:360px;font-family:"IBM Plex Mono",monospace;font-size:220px;font-weight:500;letter-spacing:-.05em;color:var(--mint);text-shadow:0 0 60px rgba(126,226,184,.25)}
+#ccount span{color:#3c3c42}
+#chead{position:absolute;left:1340px;top:620px;font-family:"IBM Plex Mono",monospace;font-size:22px;letter-spacing:.2em;text-transform:uppercase;color:var(--lilac)}
+
+/* bridge */
+#bridge{position:absolute;left:0;top:0;overflow:visible;opacity:0;z-index:7}
+#bridge path{fill:none;stroke-width:3;stroke-linecap:round}
+</style>
+</head>
+<body>
+<div id="stage"><div id="world">
+
+  <div id="pan">
+    <div class="region" id="rA"><div class="wash"></div><div class="grid"></div><div class="hz" id="hzA"></div><div class="chainlabel" id="labA">Robinhood Chain · 4663</div></div>
+    <div class="region" id="rB"><div class="wash"></div><div class="grid"></div><div class="hz" id="hzB"></div><div class="chainlabel" id="labB">Elysium · 99901</div></div>
+  </div>
+
+  <svg id="bridge" width="1920" height="1080"><defs><linearGradient id="bgr" x1="0" x2="1"><stop offset="0" stop-color="#d8b66e"/><stop offset="1" stop-color="#b9acff"/></linearGradient></defs>
+    <path id="bpath" d="M480 700 C 760 430, 1160 430, 1440 700" stroke="url(#bgr)"/></svg>
+
+  <div class="ringc" id="rg1"></div><div class="ringc" id="rg2"></div><div class="ringc" id="rg3"></div>
+
+  <!-- S1 -->
+  <div class="k" id="k1a" style="top:400px;font-size:112px"></div>
+  <div class="k brass" id="k1b" style="top:530px;font-size:112px"></div>
+
+  <!-- the mark -->
+  <svg id="mark" viewBox="0 0 64 64">
+    <defs><linearGradient id="bars" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#b9b9bf"/></linearGradient>
+      <linearGradient id="gA" x1="0" x2="1"><stop offset="0" stop-color="#b8924a"/><stop offset=".5" stop-color="#f3d79a"/><stop offset="1" stop-color="#b8924a"/></linearGradient>
+      <linearGradient id="gB" x1="0" x2="1"><stop offset="0" stop-color="#8c7ee0"/><stop offset=".5" stop-color="#ddd6ff"/><stop offset="1" stop-color="#8c7ee0"/></linearGradient>
+      <filter id="gl" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="1.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+    <g fill="url(#bars)" id="mbars"><rect x="6" y="44" width="6" height="13" rx="3"/><rect x="15" y="32" width="6" height="25" rx="3"/><rect x="24" y="20" width="6" height="37" rx="3"/><rect x="34" y="20" width="6" height="37" rx="3"/><rect x="43" y="32" width="6" height="25" rx="3"/><rect x="52" y="44" width="6" height="13" rx="3"/></g>
+    <path id="arcA" d="M3 40 C16 38 20 8 32 8 S48 38 61 40" fill="none" stroke="url(#gA)" stroke-width="3.6" stroke-linecap="round" filter="url(#gl)"/>
+    <path id="arcB" d="M3 40 C16 38 20 8 32 8 S48 38 61 40" fill="none" stroke="url(#gB)" stroke-width="3.6" stroke-linecap="round" filter="url(#gl)" opacity="0"/>
+  </svg>
+  <div id="agents"><span>Pair</span><span>Stock</span><span>Flow</span><span>Exit</span><span>Replay</span><span>Verifier</span></div>
+
+  <!-- S3 title -->
+  <div class="k" id="k3a" style="top:600px;font-size:120px;font-weight:600"></div>
+  <div class="k" id="k3b" style="top:745px;font-size:44px;color:var(--muted)"></div>
+
+  <!-- S4 route -->
+  <div id="route">
+    <svg id="rsvg" width="1920" height="1080">
+      <path class="lane" id="lane1" d="M420 520 L 850 520"/>
+      <path class="lane" id="lane2" d="M1070 520 L 1500 520"/>
+      <path class="dead" id="dead" d="M1070 520 C 1180 300, 1390 300, 1500 520"/>
+    </svg>
+    <div class="node" style="left:310px;top:520px"><div><b>Token</b><small>YOU HOLD</small></div></div>
+    <div class="node" style="left:960px;top:520px"><div><b>HYPE</b><small>NATIVE</small></div></div>
+    <div class="node" style="left:1610px;top:520px"><div><b class="mint">USDC</b><small>WHAT YOU GET</small></div></div>
+    <div class="chip v3" id="cV3" style="left:1285px;top:300px">V3 pool · empty</div>
+    <div class="strike" id="strike" style="left:1150px;top:300px;width:270px"></div>
+    <div class="chip v4" id="cV4a" style="left:635px;top:640px">Uniswap V4</div>
+    <div class="chip v4" id="cV4b" style="left:1285px;top:640px">Uniswap V4</div>
+    <div class="chip hook" id="cHook" style="left:1285px;top:715px">hook flagged</div>
+    <div id="pulse"></div>
+    <div id="stamp"><span class="ck">✓</span>Executed at block <span class="mono">14,358,898</span></div>
+    <div class="k" id="k4" style="top:150px;font-size:64px"></div>
+  </div>
+
+  <!-- S5 checks -->
+  <div id="checks">
+    <div id="clist">
+      <div class="crow"><span class="ck">✓</span>Chain ID 99901, read from the RPC</div>
+      <div class="crow"><span class="ck">✓</span>Every contract has code onchain</div>
+      <div class="crow"><span class="ck">✓</span>Quoter points at the official factory</div>
+      <div class="crow"><span class="ck">✓</span>V4 pool IDs match the chain's events</div>
+      <div class="crow"><span class="ck">✓</span>Exit executed at a fixed block</div>
+      <div class="crow"><span class="ck">✓</span>Too-big sizes flagged, not faked</div>
+    </div>
+    <div id="ccount"><b id="cnum">0</b><span>/6</span></div>
+    <div id="chead">Verified on Elysium</div>
+  </div>
+
+  <!-- S6 / S7 type -->
+  <div class="k" id="k6a" style="top:150px;font-size:96px"></div>
+  <div class="k" id="k6b" style="top:270px;font-size:52px;color:var(--muted)"></div>
+  <div class="k" id="wordmark" style="top:600px;font-size:84px;font-weight:600;letter-spacing:.16em;padding-left:.16em;opacity:0">AFTERBELL</div>
+  <div class="k" id="k7" style="top:730px;font-size:48px"></div>
+  <div class="k mono" id="k7u" style="top:830px;font-size:30px;color:var(--muted);letter-spacing:.04em;opacity:0">afterbellagents.xyz</div>
+
+  <div class="vig"></div><div class="grain" id="grain"></div>
+</div></div>
+<audio id="music" src="music.wav" preload="auto"></audio>
+
+<script>
+const $=(s)=>document.querySelector(s);
+const DURATION=30, tl=gsap.timeline({paused:true});
+const words=(el,text)=>{el.innerHTML=text.split(' ').map((w,i,a)=>`<span class="w">${w}${i<a.length-1?' ':''}</span>`).join('');return el.querySelectorAll('.w');};
+const typeIn=(el,text,at,{st=.08,d=.55,cls={}}={})=>{const ws=words(el,text);Object.entries(cls).forEach(([i,c])=>ws[i]&&ws[i].classList.add(c));
+  tl.fromTo(ws,{opacity:0,y:40,filter:'blur(14px)'},{opacity:1,y:0,filter:'blur(0px)',duration:d,ease:'power3.out',stagger:st,immediateRender:false},at);return ws;};
+const outUp=(sel,at,d=.35)=>tl.to(sel,{opacity:0,y:-40,filter:'blur(12px)',duration:d,ease:'power2.in'},at);
+const draw=(sel,at,d,ease='power2.inOut')=>{const p=$(sel),L=p.getTotalLength();tl.set(p,{strokeDasharray:L,strokeDashoffset:L},0);tl.to(p,{strokeDashoffset:0,duration:d,ease},at);};
+
+/* camera breath on everything */
+tl.fromTo('#world',{scale:1},{scale:1.035,duration:DURATION,ease:'none',immediateRender:false},0);
+/* initial world: Robinhood horizon sunk below frame */
+tl.set('#pan',{x:0,y:0,scale:1},0);
+tl.set(['#hzA','#hzB'],{y:420},0);
+tl.set(['#labA','#labB'],{opacity:0},0);
+
+/* ---------- S1 0–3.6: the bell rings, the promise ---------- */
+['#rg1','#rg2','#rg3'].forEach((r,i)=>tl.fromTo(r,{width:10,height:10,marginLeft:-5,marginTop:-5,opacity:.9},{width:1500,height:1500,marginLeft:-750,marginTop:-750,opacity:0,duration:2.4,ease:'expo.out',immediateRender:false},.12+i*.22));
+typeIn($('#k1a'),'Every number,',.45);
+typeIn($('#k1b'),'proven onchain.',1.25);
+outUp('#k1a, #k1b',3.25);
+
+/* ---------- S2 3.6–8: Robinhood horizon + the six agents ---------- */
+tl.to('#hzA',{y:0,duration:1.6,ease:'expo.out'},3.55);
+tl.to('#labA',{opacity:1,duration:.6},4.3);
+tl.set('#mark',{opacity:1},3.7);
+tl.fromTo('#mbars rect',{scaleY:0,transformOrigin:'50% 100%'},{scaleY:1,duration:.5,ease:'back.out(1.9)',stagger:.11,immediateRender:false},3.8);
+draw('#arcA',4.55,.8);
+tl.fromTo('#agents span',{opacity:0,y:24,filter:'blur(10px)'},{opacity:1,y:0,filter:'blur(0px)',duration:.45,ease:'power3.out',stagger:.13,immediateRender:false},5.1);
+tl.to('#agents span',{color:'#d8b66e',duration:.25,stagger:.13},6.1);
+tl.to('#agents',{opacity:0,y:20,filter:'blur(10px)',duration:.35,ease:'power2.in'},7.35);
+
+/* ---------- S3 8–11: whip to the second chain ---------- */
+tl.to('#pan',{x:-1920,duration:.75,ease:'power4.inOut'},7.62);
+tl.fromTo('#world',{filter:'blur(0px)'},{filter:'blur(9px)',duration:.32,ease:'power2.in',yoyo:true,repeat:1,immediateRender:false},7.65);
+tl.to('#hzB',{y:0,duration:1.2,ease:'expo.out'},8.0);
+tl.to('#labB',{opacity:1,duration:.6},8.4);
+tl.to('#arcA',{opacity:0,duration:.3},7.95);
+tl.to('#hzA',{opacity:0,duration:.35},8.2);
+tl.to('#hzA',{opacity:1,duration:.8},22.2);
+tl.set('#arcB',{opacity:1},7.95);
+draw('#arcB',7.95,.55,'power3.out');
+tl.fromTo('#mark',{scale:1},{scale:1.18,duration:.18,yoyo:true,repeat:1,ease:'power2.out',immediateRender:false},8.0);
+typeIn($('#k3a'),'Elysium',8.25,{st:0,d:.7,cls:{0:'lilac'}});
+typeIn($('#k3b'),'Same six agents. Same proof.',8.85,{st:.07});
+outUp('#k3a, #k3b',10.6);
+/* mark moves to a small HUD position */
+tl.to('#mark',{x:-760,y:-170,scale:.32,duration:.8,ease:'power3.inOut'},10.65);
+tl.to('#labB',{opacity:0,duration:.4},10.7);
+tl.to('#hzB',{y:260,duration:1,ease:'power2.inOut'},10.7);
+
+/* ---------- S4 11–16.4: the real Elysium exit route ---------- */
+tl.set('#route',{opacity:1},11.0);
+typeIn($('#k4'),'Where the liquidity really is',11.05,{st:.06,cls:{2:'lilac'}});
+tl.fromTo('#route .node',{scale:.4,opacity:0,filter:'blur(12px)'},{scale:1,opacity:1,filter:'blur(0px)',duration:.55,ease:'back.out(1.6)',stagger:.18,immediateRender:false},11.25);
+draw('#dead',12.0,.6);
+tl.fromTo('#cV3',{opacity:0,y:16},{opacity:1,y:0,duration:.4,immediateRender:false},12.2);
+tl.to('#strike',{scaleX:1,duration:.35,ease:'power3.out'},12.75);
+tl.to(['#cV3','#dead'],{opacity:.28,duration:.4},13.0);
+draw('#lane1',13.0,.5);draw('#lane2',13.25,.5);
+tl.fromTo(['#cV4a','#cV4b'],{opacity:0,scale:.7},{opacity:1,scale:1,duration:.45,ease:'back.out(2)',stagger:.2,immediateRender:false},13.2);
+tl.fromTo('#cHook',{opacity:0,y:-10},{opacity:1,y:0,duration:.4,ease:'power3.out',immediateRender:false},13.75);
+tl.set('#pulse',{left:310,top:520,opacity:0},0);
+tl.to('#pulse',{opacity:1,duration:.12},14.0);
+tl.to('#pulse',{left:960,duration:.55,ease:'power2.inOut'},14.0);
+tl.to('#pulse',{left:1610,duration:.55,ease:'power2.inOut'},14.6);
+tl.to('#pulse',{scale:4,opacity:0,duration:.45,ease:'power2.out'},15.15);
+tl.fromTo('#route .node:nth-of-type(3)',{boxShadow:'0 0 60px rgba(185,172,255,.12)'},{boxShadow:'0 0 90px rgba(126,226,184,.55)',borderColor:'rgba(126,226,184,.8)',duration:.4,immediateRender:false},15.15);
+tl.fromTo('#stamp',{opacity:0,y:24,filter:'blur(10px)'},{opacity:1,y:0,filter:'blur(0px)',duration:.5,ease:'power3.out',immediateRender:false},15.25);
+tl.to('#route',{opacity:0,scale:1.08,filter:'blur(14px)',duration:.4,ease:'power2.in'},16.15);
+tl.set('#route',{display:'none'},16.6);
+
+/* ---------- S5 16.5–22: the checks (one per eighth note) ---------- */
+tl.set('#checks',{opacity:1},16.5);
+tl.fromTo('#ccount',{opacity:0,x:60},{opacity:1,x:0,duration:.5,ease:'power3.out',immediateRender:false},16.55);
+tl.fromTo('#chead',{opacity:0},{opacity:1,duration:.5,immediateRender:false},16.8);
+tl.fromTo('.crow',{opacity:0,x:-40},{opacity:.35,x:0,duration:.4,ease:'power3.out',stagger:.06,immediateRender:false},16.55);
+const cnum={v:0};
+document.querySelectorAll('.crow').forEach((r,i)=>{const t=17.0+i*.5;
+  tl.to(r,{opacity:1,duration:.15},t);
+  tl.call(()=>r.classList.add('done'),null,t);
+  tl.fromTo(r.querySelector('.ck'),{scale:1.5},{scale:1,duration:.3,ease:'back.out(3)',immediateRender:false},t);
+  tl.set(cnum,{v:i+1},t);
+});
+/* class toggles must be reversible for seeking: recompute every frame in applyWorld */
+tl.fromTo('#ccount',{scale:1},{scale:1.08,duration:.2,yoyo:true,repeat:1,ease:'power2.out',immediateRender:false},19.5);
+tl.to('#checks',{opacity:0,filter:'blur(14px)',duration:.4,ease:'power2.in'},21.6);
+
+/* ---------- S6 22–26: pull back, both chains, one layer ---------- */
+tl.to('#pan',{x:0,scale:.5,y:270,duration:1.6,ease:'power3.inOut'},21.9);
+tl.to(['#hzA','#hzB'],{y:0,duration:1.4,ease:'power3.inOut'},21.9);
+tl.to(['#labA','#labB'],{opacity:1,duration:.6},22.9);
+tl.to('#pan .chainlabel',{fontSize:44,duration:1.4,ease:'power3.inOut'},21.9);
+tl.to('#mark',{x:0,y:110,scale:.7,duration:1.4,ease:'power3.inOut'},21.95);
+tl.set('#bridge',{opacity:1},22.6);
+draw('#bpath',22.6,1.2,'power2.inOut');
+typeIn($('#k6a'),'One intelligence layer.',22.5,{st:.08});
+typeIn($('#k6b'),'Every chain, proven the same way.',24.0,{st:.06});
+tl.fromTo('#world',{scale:1.035*1},{scale:1.06,duration:.25,yoyo:true,repeat:1,ease:'power2.out',immediateRender:false},24.0);
+outUp('#k6a, #k6b',25.75);
+tl.to('#bridge',{opacity:0,duration:.4},25.8);
+tl.to('#pan',{opacity:.35,duration:.6},25.8);
+
+/* ---------- S7 26–30: the sign-off ---------- */
+tl.to('#mark',{x:0,y:-20,scale:1,duration:.7,ease:'power3.out'},25.9);
+['#rg1','#rg2','#rg3'].forEach((r,i)=>tl.fromTo(r,{width:10,height:10,marginLeft:-5,marginTop:-5,opacity:.8,borderColor:'#ddd6ff'},{width:1300,height:1300,marginLeft:-650,marginTop:-650,opacity:0,duration:2.2,ease:'expo.out',immediateRender:false},26.1+i*.2));
+tl.fromTo('#wordmark',{opacity:0,letterSpacing:'.5em',filter:'blur(16px)'},{opacity:1,letterSpacing:'.16em',filter:'blur(0px)',duration:.9,ease:'expo.out',immediateRender:false},26.3);
+typeIn($('#k7'),'Going multichain. Elysium first.',27.0,{st:.07,cls:{2:'lilac'}});
+tl.fromTo('#k7u',{opacity:0,y:16},{opacity:1,y:0,duration:.5,immediateRender:false},27.8);
+tl.to('#world',{opacity:0,duration:.6},29.4);
+tl.to({},{duration:.01},DURATION);
+
+/* glue (deterministic: everything below is a pure function of tl.time()) */
+function applyWorld(t){
+  const f=Math.floor(t*12);$('#grain').style.transform=`translate(${((f*73)%60)-30}px,${((f*151)%60)-30}px)`;
+  document.querySelectorAll('.crow').forEach((r,i)=>r.classList.toggle('done',t>=17.0+i*.5));
+  $('#cnum').textContent=String([0,1,2,3,4,5].filter(i=>t>=17.0+i*.5).length);
+}
+const stage=$('#stage');const fit=()=>{const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${s})`;};addEventListener('resize',fit);fit();
+(function frame(){applyWorld(tl.time());requestAnimationFrame(frame);})();
+const Q=new URLSearchParams(location.search),audio=$('#music');
+tl.eventCallback('onComplete',()=>{tl.play(0);try{audio.currentTime=0;audio.play();}catch(e){}});
+addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();tl.paused()?(tl.play(),audio.play()):(tl.pause(),audio.pause());}if(e.code==='KeyR'){tl.play(0);audio.currentTime=0;audio.play();}});
+const seek=t=>{tl.pause();tl.time(t,false);applyWorld(t);};
+window.OPENER={tl,DURATION,seek,W:1920,H:1080,ready:false};
+document.fonts.ready.then(()=>{window.OPENER.ready=true;if(Q.has('clean'))return;
+  audio.play().then(()=>tl.play(0)).catch(()=>{const go=()=>{removeEventListener('pointerdown',go);tl.play(0);audio.play().catch(()=>{});};addEventListener('pointerdown',go);});});
+</script>
+</body>
+</html>

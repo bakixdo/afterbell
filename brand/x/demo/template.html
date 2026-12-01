@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<!-- Made with the Bang Motion skill (MIT). AFTERBELL product demo built from real captures of the live product. -->
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AFTERBELL demo</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=block" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<style>
+:root{--brass:#d8b66e;--brass-lit:#f3d79a;--text:#f3f3f4;--muted:#a1a1a8;--mint:#7ee2b8}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:Geist,system-ui,sans-serif;color:var(--text)}
+#stage{position:fixed;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%);overflow:hidden;background:#000}
+.bg{position:absolute;inset:-200px;background:radial-gradient(45% 40% at 50% 100%,rgba(216,182,110,.22),transparent 70%),linear-gradient(180deg,#000,#050404 70%,#0a0805)}
+.grid{position:absolute;inset:-200px;opacity:.45;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:48px 48px;
+  -webkit-mask-image:radial-gradient(50% 50% at 50% 50%,#000,transparent 80%);mask-image:radial-gradient(50% 50% at 50% 50%,#000,transparent 80%)}
+.horizon{position:absolute;left:50%;top:1010px;width:4200px;height:2300px;margin-left:-2100px;border-radius:50%;
+  background:radial-gradient(closest-side,#000 97.8%,rgba(216,182,110,.55) 99.1%,rgba(243,215,154,1) 99.65%,transparent 100%)}
+.grain{position:absolute;inset:-60px;pointer-events:none;opacity:.10;mix-blend-mode:overlay;z-index:30;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
+/* browser window holding the real captures */
+#win{position:absolute;left:160px;top:66px;width:1600px;height:944px;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.14);
+  background:#000;box-shadow:0 40px 120px rgba(0,0,0,.8),0 0 80px rgba(216,182,110,.08);transform-origin:50% 50%;opacity:0}
+.bar{position:absolute;left:0;right:0;top:0;height:44px;background:#0d0d10;border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:center;gap:8px;padding:0 16px;z-index:5}
+.bar i{width:12px;height:12px;border-radius:50%;background:#2a2a2f;display:inline-block}
+.url{margin-left:18px;flex:1;max-width:760px;height:28px;border-radius:8px;background:#17171b;display:flex;align-items:center;gap:8px;padding:0 12px;font-family:"IBM Plex Mono",monospace;font-size:14px;color:#a1a1a8}
+.url b{color:#7ee2b8;font-weight:400}
+#view{position:absolute;left:0;top:44px;width:1600px;height:900px;overflow:hidden}
+#cam{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0}
+.shot{position:absolute;left:0;top:0;width:1600px;opacity:0;will-change:opacity}
+#cursor{position:absolute;left:0;top:0;width:30px;height:30px;z-index:6;opacity:0;filter:drop-shadow(0 3px 6px rgba(0,0,0,.6))}
+.ripple{position:absolute;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;border:2px solid var(--brass-lit);opacity:0;z-index:6}
+/* captions */
+#cap{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:14px;padding:14px 24px;border-radius:999px;
+  background:rgba(8,8,10,.92);border:1px solid rgba(216,182,110,.35);font-size:28px;font-weight:500;letter-spacing:-.01em;white-space:nowrap;opacity:0}
+#cap .n{font-family:"IBM Plex Mono",monospace;font-size:18px;color:var(--brass);letter-spacing:.08em}
+#badge{position:absolute;right:170px;top:16px;z-index:20;font-family:"IBM Plex Mono",monospace;font-size:16px;letter-spacing:.1em;color:var(--mint);
+  padding:8px 14px;border-radius:999px;background:rgba(8,10,9,.9);border:1px solid rgba(126,226,184,.4);opacity:0}
+/* title + outro */
+.center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;opacity:0;z-index:10}
+.center h1{font-size:96px;font-weight:600;letter-spacing:-.045em;line-height:1}
+.center h1 span{color:var(--brass)}
+.center p{font-size:34px;color:var(--muted);letter-spacing:-.01em}
+.center .u{font-family:"IBM Plex Mono",monospace;font-size:34px;color:var(--brass-lit)}
+#ui{display:none}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="bg"></div><div class="grid"></div><div class="horizon"></div>
+
+  <div class="center" id="title">
+    <svg viewBox="0 0 64 64" width="150" height="150"><g fill="#f3f3f4"><rect x="6" y="44" width="6" height="13" rx="3"/><rect x="15" y="32" width="6" height="25" rx="3"/><rect x="24" y="20" width="6" height="37" rx="3"/><rect x="34" y="20" width="6" height="37" rx="3"/><rect x="43" y="32" width="6" height="25" rx="3"/><rect x="52" y="44" width="6" height="13" rx="3"/></g><path d="M3 40 C16 38 20 8 32 8 S48 38 61 40" fill="none" stroke="#d8b66e" stroke-width="3.6" stroke-linecap="round"/></svg>
+    <h1>AFTERBELL</h1>
+    <p>A real run, start to finish</p>
+  </div>
+
+  <div id="win">
+    <div class="bar"><i></i><i></i><i></i><div class="url">🔒 <b>https://</b><span id="urltxt">afterbellagents.xyz</span></div></div>
+    <div id="view"><div id="cam">__SHOTS__
+      <svg id="cursor" viewBox="0 0 24 24"><path d="M3 2l7.5 19 2.6-7.4L20.5 11z" fill="#fff" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/></svg>
+      <div class="ripple" id="rip"></div></div>
+    </div>
+  </div>
+  <div id="badge">TIME-LAPSE</div>
+  <div id="cap"><span class="n" id="capn">01</span><span id="capt"></span></div>
+
+  <div class="center" id="outro">
+    <svg viewBox="0 0 64 64" width="170" height="170"><g fill="#f3f3f4"><rect x="6" y="44" width="6" height="13" rx="3"/><rect x="15" y="32" width="6" height="25" rx="3"/><rect x="24" y="20" width="6" height="37" rx="3"/><rect x="34" y="20" width="6" height="37" rx="3"/><rect x="43" y="32" width="6" height="25" rx="3"/><rect x="52" y="44" width="6" height="13" rx="3"/></g><path d="M3 40 C16 38 20 8 32 8 S48 38 61 40" fill="none" stroke="#d8b66e" stroke-width="3.6" stroke-linecap="round"/></svg>
+    <h1>Paste a token. <span>Get the real exit.</span></h1>
+    <div class="u">afterbellagents.xyz</div>
+  </div>
+  <div class="grain" id="grain"></div>
+</div>
+<audio id="score" src="demo-score.wav" preload="auto"></audio>
+
+<script>
+const $=(s)=>document.querySelector(s);
+const S=__PLAN__;                       // shot list + measured positions, injected by build.mjs
+const DURATION=44;
+const tl=gsap.timeline({paused:true});
+const img=(f)=>document.querySelector(`img[data-f="${f}"]`);
+const show=(f,at,d=.45)=>tl.fromTo(img(f),{opacity:0},{opacity:1,duration:d,ease:'sine.inOut',immediateRender:false},at);
+const hide=(f,at,d=.45)=>tl.to(img(f),{opacity:0,duration:d,ease:'sine.inOut'},at);
+const cam=(at,{x=0,y=0,s=1,d=1.2,ease='power2.inOut'})=>tl.to('#cam',{x,y,scale:s,duration:d,ease},at);
+const url=(at,txt)=>tl.call(()=>{$('#urltxt').textContent=txt;},null,at);
+const caption=(at,n,t,hold)=>{tl.call(()=>{$('#capn').textContent=n;$('#capt').textContent=t;},null,at);
+  tl.fromTo('#cap',{opacity:0,y:24},{opacity:1,y:0,duration:.5,ease:'power3.out',immediateRender:false},at);
+  tl.to('#cap',{opacity:0,y:-10,duration:.3,ease:'power2.in'},at+hold);};
+const cursorTo=(at,x,y,d=.8)=>tl.to('#cursor',{x,y,duration:d,ease:'power3.inOut'},at);
+const click=(at,x,y)=>{tl.fromTo('#rip',{x,y,scale:.3,opacity:.9},{scale:1.6,opacity:0,duration:.55,ease:'power2.out',immediateRender:false},at);
+  tl.fromTo('#cursor',{scale:1},{scale:.85,duration:.08,yoyo:true,repeat:1,immediateRender:false},at);};
+
+/* 0–3.2  title */
+tl.fromTo('#title',{opacity:0,scale:1.04},{opacity:1,scale:1,duration:1.1,ease:'power3.out',immediateRender:false},.2);
+tl.to('#title',{opacity:0,scale:.97,duration:.5,ease:'power2.in'},2.7);
+
+/* 3–7.4  homepage: type the token, press Run the agents */
+tl.fromTo('#win',{opacity:0,y:60,scale:.96},{opacity:1,y:0,scale:1,duration:.9,ease:'power3.out',immediateRender:false},3.0);
+tl.set(img(S.home),{opacity:1},3.0);
+caption(3.4,'01','Paste a token and your size',3.9);
+cam(3.5,{s:1.32,x:-1600*.32*.5,y:-900*.32*.72,d:1.4});
+tl.set('#cursor',{x:1150,y:760,opacity:0},3.0); tl.to('#cursor',{opacity:1,duration:.3},3.6);
+cursorTo(3.7,S.addr.x+40,S.addr.y+S.addr.h/2,.5);
+click(4.15,S.addr.x+40,S.addr.y+S.addr.h/2);
+show(S.typed,4.2,1.4);                                 // the typed address appears while the keys click
+cursorTo(5.7,S.btn.x+S.btn.w/2,S.btn.y+S.btn.h/2,.9);
+click(6.9,S.btn.x+S.btn.w/2,S.btn.y+S.btn.h/2);
+tl.to('#cursor',{opacity:0,duration:.25},7.2);
+
+/* 7.4–10.8  the app: start the analysis */
+cam(7.3,{s:1,x:0,y:0,d:.6,ease:'power2.out'});
+url(7.45,'app.afterbellagents.xyz/app/analyze');
+show(S.analyze,7.4,.4); hide(S.home,7.8,.1); hide(S.typed,7.8,.1);
+caption(7.9,'02','Sign in and start the analysis',2.6);
+cam(8.2,{s:1.18,x:-1600*.18*.35,y:-900*.18*.35,d:2.4,ease:'sine.inOut'});
+
+/* 10.8–27  six agents live: time-lapse of the real run */
+cam(10.7,{s:1,x:0,y:0,d:.5,ease:'power2.out'});
+url(10.8,'app.afterbellagents.xyz/app/runs/'+S.runId);
+{const fr=S.run, t0=10.8, t1=26.6, step=(t1-t0)/fr.length;
+ fr.forEach((f,i)=>{show(f,t0+i*step,Math.min(.35,step*.8)); if(i>0) hide(fr[i-1],t0+i*step+Math.min(.35,step*.8),.05);});
+ hide(S.analyze,t0+.4,.05);
+ tl.to('#badge',{opacity:1,duration:.4},11.2); tl.to('#badge',{opacity:0,duration:.3},26.4);
+ caption(11.3,'03','Six AI agents work in parallel',11.4);
+ caption(23.1,'04','The Verifier checks every number',3.5);
+ // frame the six specialist cards: page x ≈ 240–1520, y ≈ 160–880
+ cam(11.4,{s:1.25,x:-300,y:-200,d:3.2,ease:'power2.inOut'});
+ cam(19.0,{s:1.2,x:-270,y:-170,d:7,ease:'sine.inOut'});
+ hide(fr[fr.length-1],27.2,.3);}
+
+/* 27–33  the finished report: pan down the full page */
+tl.set(img(S.full),{opacity:1},26.9);
+cam(26.9,{s:1,x:0,y:0,d:.01});
+caption(27.2,'05','One verified exit, every claim cited',5.4);
+cam(28.4,{s:1,x:0,y:-Math.max(0,S.fullH-900)*.55,d:4.2,ease:'sine.inOut'});
+
+/* 33–37  watch */
+url(32.9,'app.afterbellagents.xyz/app/watch');
+show(S.watch,32.9,.45); hide(S.full,33.4,.05);
+cam(32.9,{s:1,x:0,y:0,d:.01});
+caption(33.2,'06','Set a watch: alerts when your exit drops',3.4);
+cam(33.4,{s:1.12,x:-1600*.12*.5,y:-900*.12*.3,d:3.4,ease:'sine.inOut'});
+
+/* 37–40.4  replay */
+url(36.9,'afterbellagents.xyz/replay');
+show(S.replay,36.9,.45); hide(S.watch,37.4,.05);
+cam(36.9,{s:1,x:0,y:0,d:.01});
+caption(37.2,'07','Replay the past week, rebuilt from chain',2.9);
+cam(37.4,{s:1.1,x:-1600*.1*.5,y:-900*.1*.4,d:3,ease:'sine.inOut'});
+
+/* 40.2–44  outro */
+tl.to('#win',{opacity:0,y:-40,scale:.96,duration:.6,ease:'power2.in'},40.1);
+tl.fromTo('#outro',{opacity:0,scale:1.04},{opacity:1,scale:1,duration:.9,ease:'power3.out',immediateRender:false},40.5);
+tl.to({},{duration:.01},DURATION);
+
+/* glue: deterministic grain, autoplay/loop, seek for export */
+function applyWorld(t){const f=Math.floor(t*12);$('#grain').style.transform=`translate(${((f*73)%60)-30}px,${((f*151)%60)-30}px)`;}
+const stage=$('#stage');const fit=()=>{const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${s})`;};addEventListener('resize',fit);fit();
+(function frame(){applyWorld(tl.time());requestAnimationFrame(frame);})();
+const Q=new URLSearchParams(location.search),audio=$('#score');
+tl.eventCallback('onComplete',()=>{tl.play(0);try{audio.currentTime=0;audio.play();}catch(e){}});
+addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();tl.paused()?(tl.play(),audio.play()):(tl.pause(),audio.pause());}});
+const seek=t=>{tl.pause();tl.time(t,false);applyWorld(t);};
+window.OPENER={tl,DURATION,seek,W:1920,H:1080,ready:false};
+Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode().catch(()=>{}))]).then(()=>{window.OPENER.ready=true;if(Q.has('clean'))return;
+  audio.play().then(()=>tl.play(0)).catch(()=>{const go=()=>{removeEventListener('pointerdown',go);tl.play(0);audio.play().catch(()=>{});};addEventListener('pointerdown',go);});});
+</script>
+</body>
+</html>
