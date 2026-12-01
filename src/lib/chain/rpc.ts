@@ -1,5 +1,6 @@
 import { createPublicClient, http, type Address, type Hex, type PublicClient, type Log } from "viem";
-import { analysisRpcUrl, ANALYSIS_NETWORK } from "@/lib/config/networks";
+import { ANALYSIS_NETWORK } from "@/lib/config/networks";
+import { DEFAULT_CHAIN, chainRpcUrl, type ChainProfile } from "@/lib/config/chains";
 
 /** Minimal chain definition for Robinhood Chain mainnet (viem doesn't need more for reads). */
 export const robinhoodMainnet = {
@@ -11,20 +12,36 @@ export const robinhoodMainnet = {
   contracts: { multicall3: { address: "0xcA11bde05977b3631167028862bE2a173976CA11" as Address } },
 } as const;
 
-let _client: PublicClient | null = null;
+const clients = new Map<number, PublicClient>();
 
-export function mainnetClient(): PublicClient {
-  if (_client) return _client;
-  _client = createPublicClient({
-    chain: robinhoodMainnet,
-    transport: http(analysisRpcUrl(), {
+/** Read-only client for an analysis chain profile (one per chain, shared). */
+export function chainClient(ch: ChainProfile = DEFAULT_CHAIN): PublicClient {
+  const hit = clients.get(ch.chainId);
+  if (hit) return hit;
+  const chain = {
+    id: ch.chainId,
+    name: ch.name,
+    nativeCurrency: { name: ch.native.name, symbol: ch.native.symbol, decimals: 18 },
+    rpcUrls: { default: { http: [ch.publicRpc] } },
+    blockExplorers: { default: { name: "Explorer", url: ch.explorer } },
+    contracts: { multicall3: { address: ch.multicall3 } },
+  } as const;
+  const c = createPublicClient({
+    chain,
+    transport: http(chainRpcUrl(ch), {
       retryCount: 5,
       retryDelay: 600,
       timeout: 45_000,
       batch: { batchSize: 20, wait: 8 },
     }),
   }) as PublicClient;
-  return _client;
+  clients.set(ch.chainId, c);
+  return c;
+}
+
+/** Robinhood Chain mainnet client (the default analysis chain). */
+export function mainnetClient(): PublicClient {
+  return chainClient(DEFAULT_CHAIN);
 }
 
 /** Tiny concurrency limiter so we stay under the public endpoint's rate limits. */
@@ -53,7 +70,7 @@ async function withBackoff<T>(fn: () => Promise<T>, tries = 6): Promise<T> {
     } catch (e) {
       lastErr = e;
       const msg = String((e as Error)?.message || e);
-      const retryable = /429|Too Many|timeout|ECONNRESET|fetch failed|503|502/i.test(msg);
+      const retryable = /429|Too Many|rate limit|timeout|ECONNRESET|fetch failed|503|502/i.test(msg);
       if (!retryable) throw e;
       await new Promise((r) => setTimeout(r, 700 * 2 ** i));
     }
@@ -79,8 +96,9 @@ export async function getLogsChunked(
   fromBlock: number,
   toBlock: number,
   step = 9_999_999,
+  ch: ChainProfile = DEFAULT_CHAIN,
 ): Promise<RawLog[]> {
-  const client = mainnetClient();
+  const client = chainClient(ch);
   const out: RawLog[] = [];
   for (let s = fromBlock; s <= toBlock; s += step + 1) {
     const e = Math.min(s + step, toBlock);
@@ -102,32 +120,34 @@ export async function getLogsChunked(
         });
     } catch (err) {
       const msg = String((err as Error)?.message || err);
-      if (/exceeds limit|too many|query returned more/i.test(msg) && step > 500) {
-        out.push(...(await getLogsChunked(filter, s, e, Math.floor(step / 8))));
+      if (/exceeds limit|exceeds defined limit|limit exceeded|too many|query returned more/i.test(msg) && step > 500) {
+        out.push(...(await getLogsChunked(filter, s, e, Math.floor(step / 8), ch)));
       } else throw err;
     }
   }
   return out;
 }
 
-const tsCache = new Map<number, number>();
-export async function blockTimestamp(block: number): Promise<number> {
-  const c = tsCache.get(block);
+const tsCache = new Map<string, number>();
+export async function blockTimestamp(block: number, ch: ChainProfile = DEFAULT_CHAIN): Promise<number> {
+  const k = `${ch.chainId}:${block}`;
+  const c = tsCache.get(k);
   if (c !== undefined) return c;
-  const b = await withBackoff(() => mainnetClient().getBlock({ blockNumber: BigInt(block) }));
+  const b = await withBackoff(() => chainClient(ch).getBlock({ blockNumber: BigInt(block) }));
   const ts = Number(b.timestamp);
-  tsCache.set(block, ts);
+  tsCache.set(k, ts);
+  if (tsCache.size > 50_000) tsCache.delete(tsCache.keys().next().value as string);
   return ts;
 }
 
-export async function blockTimestamps(blocks: number[]): Promise<Map<number, number>> {
+export async function blockTimestamps(blocks: number[], ch: ChainProfile = DEFAULT_CHAIN): Promise<Map<number, number>> {
   const uniq = [...new Set(blocks)];
-  await Promise.all(uniq.map((b) => blockTimestamp(b)));
-  return new Map(uniq.map((b) => [b, tsCache.get(b)!]));
+  const ts = await Promise.all(uniq.map((b) => blockTimestamp(b, ch)));
+  return new Map(uniq.map((b, i) => [b, ts[i]]));
 }
 
-export async function latestBlockNumber(): Promise<number> {
-  return Number(await withBackoff(() => mainnetClient().getBlockNumber()));
+export async function latestBlockNumber(ch: ChainProfile = DEFAULT_CHAIN): Promise<number> {
+  return Number(await withBackoff(() => chainClient(ch).getBlockNumber()));
 }
 
 export { withBackoff };
