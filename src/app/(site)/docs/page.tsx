@@ -229,13 +229,15 @@ export default async function DocsPage() {
         <section id="networks">
           <h2>Networks and data sources</h2>
           <table className="docs-table"><tbody>
-            <tr><td>Analysis</td><td>Robinhood Chain mainnet, chain ID 4663, read-only.</td></tr>
+            <tr><td>Analysis</td><td>Robinhood Chain mainnet, chain ID 4663, read-only: full six-agent reports.</td></tr>
+            <tr><td>Elysium</td><td>Live: the exit engine on Elysium (Kinetiq), chain ID 99901, read-only. Any token into USDC across the official Uniswap V2, V3 and V4 deployments, best route executed at a pinned block, hooked pools flagged. <Link href="/elysium">Open the Elysium exit checker</Link>. The other agents follow.</td></tr>
             <tr><td>Payments</td><td>{pay ? `${pay.networkName}, chain ID ${pay.chainId}, in ${pay.tokenSymbol}` : "Shown in the app before you pay"}.</td></tr>
             <tr><td>Chain data</td><td>Robinhood Chain RPC ({ext("https://docs.robinhood.com/chain/connecting/", "docs")}).</td></tr>
             <tr><td>Stock prices</td><td>{ext("https://docs.chain.link/data-feeds/tokenized-equity-feeds/robinhood", "Chainlink Robinhood feeds")} (24/5 and 24/7).</td></tr>
             <tr><td>Stock Token registry</td><td>{ext("https://api.robinhood.com/rhj/assets", "Robinhood RHJ assets")}.</td></tr>
             <tr><td>DEX contracts</td><td>{ext("https://developers.uniswap.org/deployments.json", "Uniswap deployments")} (V2 factory, V3 factory, QuoterV2).</td></tr>
-            <tr><td>Explorer</td><td>{ext(explorer, "Robinhood Chain Blockscout")}.</td></tr>
+            <tr><td>Explorer</td><td>{ext(explorer, "Robinhood Chain Blockscout")}; {ext("https://elysium.kinetiq.xyz/explorer", "Elysium explorer")}.</td></tr>
+            <tr><td>Elysium contracts</td><td>{ext("https://github.com/Uniswap/sdks/pull/782", "Uniswap deployments for chain 99901")} (V2 and V3 factories, QuoterV2, V4 PoolManager, StateView, V4Quoter), each verified onchain; USDC and WHYPE read onchain.</td></tr>
           </tbody></table>
         </section>
 

@@ -70,7 +70,7 @@ async function withBackoff<T>(fn: () => Promise<T>, tries = 6): Promise<T> {
     } catch (e) {
       lastErr = e;
       const msg = String((e as Error)?.message || e);
-      const retryable = /429|Too Many|rate limit|timeout|ECONNRESET|fetch failed|503|502/i.test(msg);
+      const retryable = /\b(429|502|503)\b|Too Many|rate limit|timed? ?out|ECONNRESET|fetch failed/i.test(msg) && !/revert/i.test(msg);
       if (!retryable) throw e;
       await new Promise((r) => setTimeout(r, 700 * 2 ** i));
     }

@@ -74,16 +74,15 @@ const V3_FEES = [100, 500, 3000, 10000];
 async function legsBetween(x: Address, y: Address, block: bigint, ch: ChainProfile): Promise<RouteLegSpec[]> {
   const legs: RouteLegSpec[] = [];
   const native = x === NATIVE || y === NATIVE;
-  if (!native) {
-    for (const f of V3_FEES) {
-      const pool = await v3GetPool(x, y, f, block, ch);
-      if (pool) legs.push({ venue: "uniswap-v3", pool, tokenIn: x, tokenOut: y, feePips: f });
-    }
-    const v2 = await v2GetPair(x, y, block, ch);
-    if (v2) legs.push({ venue: "uniswap-v2", pool: v2, tokenIn: x, tokenOut: y, feePips: 3000 });
-  }
+  const [v3, v2, v4] = await Promise.all([
+    native ? Promise.resolve([] as (Address | null)[]) : Promise.all(V3_FEES.map((f) => v3GetPool(x, y, f, block, ch))),
+    native ? Promise.resolve(null) : v2GetPair(x, y, block, ch),
+    ch.uniswap.v4 ? liquidV4Pools(x, y, block, ch) : Promise.resolve([]),
+  ]);
+  v3.forEach((pool, i) => { if (pool) legs.push({ venue: "uniswap-v3", pool, tokenIn: x, tokenOut: y, feePips: V3_FEES[i] }); });
+  if (v2) legs.push({ venue: "uniswap-v2", pool: v2, tokenIn: x, tokenOut: y, feePips: 3000 });
   if (ch.uniswap.v4)
-    for (const p of await liquidV4Pools(x, y, block, ch))
+    for (const p of v4)
       legs.push({ venue: "uniswap-v4", pool: ch.uniswap.v4.poolManager, tokenIn: x, tokenOut: y, feePips: p.lpFee, v4: { id: p.id, keyFee: p.fee, dynamicFee: p.dynamicFee, tickSpacing: p.tickSpacing, hooks: p.hooks, currency0: p.currency0, currency1: p.currency1 } });
   return legs;
 }
@@ -97,18 +96,41 @@ const legId = (l: RouteLegSpec) => (l.venue === "uniswap-v2" ? "v2" : l.venue ==
  * direct pools, then one hop through the wrapped native token (or native, on V4).
  * Every pool comes from the chain's official Uniswap factories / PoolManager.
  */
+const routeCache = new Map<string, { at: number; routes: RouteSpec[] }>();
+const ROUTE_TTL_MS = 5 * 60_000;
+
+/**
+ * Generic exit routes, cached per chain + token for 5 minutes: which pools exist changes rarely,
+ * and every quote is still taken fresh at the caller's block (a pool created after the cached
+ * lookup is picked up on the next refresh).
+ */
 export async function tokenExitRoutes(token: Address, block: bigint, ch: ChainProfile = DEFAULT_CHAIN, maxRoutes = 40): Promise<RouteSpec[]> {
+  const k = `${ch.chainId}:${token.toLowerCase()}`;
+  const hit = routeCache.get(k);
+  if (hit && Date.now() - hit.at < ROUTE_TTL_MS) return hit.routes;
+  const routes = await discoverExitRoutes(token, block, ch, maxRoutes);
+  routeCache.set(k, { at: Date.now(), routes });
+  if (routeCache.size > 2000) routeCache.delete(routeCache.keys().next().value as string);
+  return routes;
+}
+
+async function discoverExitRoutes(token: Address, block: bigint, ch: ChainProfile, maxRoutes: number): Promise<RouteSpec[]> {
   const Q = ch.quote.address, W = ch.wrappedNative.address;
   const lc = token.toLowerCase();
   if (lc === Q.toLowerCase()) return [];
   const sym = (a: Address) => (a === NATIVE ? ch.native.symbol : a.toLowerCase() === W.toLowerCase() ? ch.wrappedNative.symbol : a.toLowerCase() === Q.toLowerCase() ? ch.quote.symbol : "Token");
   const routes: RouteSpec[] = [];
-  for (const l of await legsBetween(token, Q, block, ch)) routes.push({ id: legId(l), label: `${sym(token)} → ${ch.quote.symbol} (${legTag(l)})`, legs: [l] });
+  const mids0 = [W, ...(ch.uniswap.v4 ? [NATIVE] : [])].filter((m) => m.toLowerCase() !== lc);
+  // warm every pair lookup in parallel (results are reused below)
+  const pairs = new Map<string, Promise<RouteLegSpec[]>>();
+  const between = (a: Address, b: Address) => { const key = `${a}:${b}`; if (!pairs.has(key)) pairs.set(key, legsBetween(a, b, block, ch)); return pairs.get(key)!; };
+  await Promise.all([between(token, Q), ...mids0.flatMap((m) => [between(token, m), between(m, Q)])]);
+  for (const l of await between(token, Q)) routes.push({ id: legId(l), label: `${sym(token)} → ${ch.quote.symbol} (${legTag(l)})`, legs: [l] });
   const mids = [W, ...(ch.uniswap.v4 ? [NATIVE] : [])].filter((m) => m.toLowerCase() !== lc);
   for (const mid of mids) {
-    const ins = await legsBetween(token, mid, block, ch);
+    const ins = await between(token, mid);
     if (!ins.length) continue;
-    const outs = await legsBetween(mid, Q, block, ch);
+    const outs = await between(mid, Q);
     for (const a of ins) for (const b of outs) routes.push({ id: `${legId(a)}-${sym(mid).toLowerCase()}-${legId(b)}`, label: `${sym(token)} → ${sym(mid)} (${legTag(a)}) → ${ch.quote.symbol} (${legTag(b)})`, legs: [a, b] });
   }
   return routes.slice(0, maxRoutes);
@@ -265,16 +287,19 @@ async function nativeUsd(block: bigint, ch: ChainProfile): Promise<{ answer: big
   }
   // Best official route for one wrapped native token into the quote asset (quote asset taken at $1).
   const one = 10n ** BigInt(ch.wrappedNative.decimals);
+  const cached = nativeUsdCache.get(ch.chainId);
+  if (cached && Date.now() - cached.at < 60_000) return cached.v;
   const routes = await tokenExitRoutes(ch.wrappedNative.address, block, ch).catch(() => [] as RouteSpec[]);
   let q: { amountOut: bigint } | null = null;
-  for (const r of routes) {
-    const rq = await quoteRoute(r, one, block, ch);
+  for (const rq of await Promise.all(routes.map((r) => quoteRoute(r, one, block, ch))))
     if (rq.ok && (!q || rq.amountOut > q.amountOut)) q = rq;
-  }
   if (!q) return null;
   const blk = await withBackoff(() => chainClient(ch).getBlock({ blockNumber: block })).catch(() => null);
-  return { answer: q.amountOut, decimals: ch.quote.decimals, updatedAt: blk ? Number(blk.timestamp) : 0 };
+  const v = { answer: q.amountOut, decimals: ch.quote.decimals, updatedAt: blk ? Number(blk.timestamp) : 0 };
+  nativeUsdCache.set(ch.chainId, { at: Date.now(), v });
+  return v;
 }
+const nativeUsdCache = new Map<number, { at: number; v: { answer: bigint; decimals: number; updatedAt: number } }>();
 
 export async function estimateGas(swapGas: bigint | null, sampleCalldata: Hex, block: bigint, ch: ChainProfile = DEFAULT_CHAIN): Promise<GasEstimate | null> {
   if (swapGas === null) return null;

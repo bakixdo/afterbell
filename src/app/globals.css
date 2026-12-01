@@ -555,3 +555,39 @@ a.ptile-v:hover { color: var(--brass); }
   .docs-gloss dd { margin-bottom: 10px; }
   .docs-table td:first-child { white-space: normal; }
 }
+
+/* Elysium exit checker */
+.cx-page { max-width: 980px; margin: 0 auto; padding-top: clamp(28px, 6vw, 64px); padding-bottom: 64px; }
+.cx-page h1 { font-size: clamp(30px, 5vw, 52px); letter-spacing: -0.03em; line-height: 1.05; margin: 10px 0 14px; }
+.cx { margin-top: 26px; }
+.cx-form { max-width: 820px; }
+.cx-try { margin-top: 12px; color: var(--muted); font-size: 14px; }
+.cx-wait { margin-top: 16px; font-size: 14px; }
+.cx-out { margin-top: 28px; border: 1px solid var(--line-2); border-radius: var(--r-l); background: var(--panel); padding: clamp(18px, 3vw, 28px); }
+.cx-k { color: var(--muted); font-size: 15px; }
+.cx-big { font-size: clamp(36px, 7vw, 64px); letter-spacing: -0.03em; color: var(--up); margin: 6px 0 12px; overflow-wrap: anywhere; }
+.cx-big span { font-size: 0.4em; color: var(--muted); margin-left: 6px; }
+.cx-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.cx-tags a.tag { text-decoration: none; }
+.cx-hook { border-color: rgba(255, 184, 107, 0.6) !important; color: #ffb86b !important; }
+.cx-route { margin-top: 14px; font-size: 14px; line-height: 1.5; }
+.cx-table { margin-top: 20px; font-size: 14px; }
+.cx-table td:first-child { overflow-wrap: anywhere; }
+.cx-notes { margin-top: 16px; font-size: 13px; line-height: 1.6; padding-left: 18px; }
+p.cx-notes { padding-left: 0; overflow-wrap: anywhere; }
+.cx-about { margin-top: 48px; }
+.cx-about h2 { font-size: 24px; margin-bottom: 12px; }
+.cx-about ul { padding-left: 18px; display: grid; gap: 10px; color: var(--muted); line-height: 1.55; margin-bottom: 18px; }
+.cx-about b { color: var(--text); font-weight: 500; }
+.cx-rh { font-size: 15px; font-weight: 500; margin: 26px 0 8px; }
+.cx-routes { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+.cx-routes li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.cx-routes li.off { color: var(--muted); }
+.cx-rl { min-width: 0; overflow-wrap: anywhere; }
+.cx-rl small { display: block; color: var(--dim); font-size: 12px; margin-top: 3px; }
+.cx-ra { flex: none; text-align: right; }
+.cx-routes li:not(.off) .cx-ra { color: var(--text); }
+/* hero: Elysium announcement */
+.hero-new { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 18px; padding: 6px 14px 6px 6px; border: 1px solid rgba(185, 172, 255, 0.45); border-radius: 999px; background: rgba(185, 172, 255, 0.08); color: var(--text); font-size: 14px; text-decoration: none; transition: border-color 0.2s, background 0.2s; }
+.hero-new:hover { border-color: rgba(185, 172, 255, 0.8); background: rgba(185, 172, 255, 0.14); }
+.hero-new-k { background: #b9acff; color: #120e24; border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 600; }

@@ -9,6 +9,7 @@ import { CopyCA } from "./CopyCA";
 const LINKS = [
   { href: "/#replay", label: "Replay" },
   { href: "/agents", label: "Agents" },
+  { href: "/elysium", label: "Elysium" },
   { href: "/markets", label: "Markets" },
   { href: "/#watch", label: "Watch" },
   { href: "/docs", label: "Docs" },
